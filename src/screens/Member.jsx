@@ -3,7 +3,7 @@ import {useHomeReveal} from '../HomeMotion'
 export default function Member() {
   const revealRoot=useHomeReveal()
   return (
-    <div className="content-stretch flex flex-col items-center relative size-full" style={{ backgroundImage: "linear-gradient(90deg, rgb(248, 250, 252) 0%, rgb(248, 250, 252) 100%), linear-gradient(90deg, rgb(255, 255, 255) 0%, rgb(255, 255, 255) 100%)" }} data-name="[LIGHT] Trang chủ khi đã đăng nhập">
+    <div className="bg-[#f8faf8] content-stretch flex flex-col items-center relative size-full" data-name="[LIGHT] Trang chủ khi đã đăng nhập">
       <div ref={revealRoot} className="content-stretch flex flex-col gap-[40px] items-start pb-[96px] pt-[48px] px-[120px] relative shrink-0 w-[1920px]" data-name="Main - MAIN BODY CONTENT CONTAINER: 1920px width, 120px side padding, 12-column grid system">
         <div className="bg-white border border-[#e2e8f0] border-solid content-stretch flex items-center justify-between overflow-clip p-[33px] relative rounded-[16px] shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)] shrink-0 w-full" data-name="Section - 1. PERSONALIZED WELCOME BLOCK">
           <div className="absolute bg-[rgba(236,253,245,0.8)] blur-[64px] right-[-64px] rounded-[9999px] size-[320px] top-[-64px]" data-name="Background Ambient Glow" />
@@ -610,7 +610,7 @@ export default function Member() {
               </div>
             </div>
             <div data-action="detail" role="button" tabIndex={0} aria-label={"Card 4"} className="bg-white border border-[#e2e8f0] border-solid content-stretch flex flex-[1_0_0] flex-col isolate items-start min-w-px overflow-clip p-px relative rounded-[16px] shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]" data-name="Card 4">
-              <TitleCover variant="solar" tag="Miễn phí" title="Git & GitHub" meta="18 bài · 10h" subtitle="Học qua thực hành" />
+              <TitleCover variant="solar" tag="Thực hành" title="Git & GitHub" meta="18 bài · 10h" subtitle="Học qua thực hành" />
               <div className="relative shrink-0 w-full z-[1]" data-name="Body Content">
                 <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col gap-[16px] items-start p-[20px] relative size-full">
                   <div className="content-stretch flex flex-col gap-[5.5px] items-start pt-[5.5px] relative shrink-0 w-full" data-name="Container">
@@ -651,7 +651,7 @@ export default function Member() {
                       <div className="relative shrink-0" data-name="Paragraph">
                         <div className="[word-break:break-word] bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex gap-[8px] items-baseline leading-[0] not-italic relative size-full whitespace-nowrap">
                           <div className="flex flex-col font-['Inter:Bold'] font-bold justify-center relative shrink-0 text-[#047857] text-[18px]">
-                            <p className="leading-[28px]">Miễn phí</p>
+                            <p className="leading-[28px]">299.000đ</p>
                           </div>
                           <div className="flex flex-col font-['Inter:Regular'] font-normal justify-center relative shrink-0 text-[#64748b] text-[12px]">
                             <p className="leading-[16px]">Học trọn đời</p>

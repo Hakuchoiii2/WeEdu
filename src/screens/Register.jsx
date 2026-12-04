@@ -2,8 +2,8 @@ import { FieldControl } from '../controls.jsx'
 
 export default function Register() {
   return (
-    <div className="bg-white border border-[#e2e8f0] border-solid content-stretch flex flex-col gap-[20px] items-start p-[33px] relative size-full" data-name="[LIGHT] Đăng ký">
-      <div className="absolute bg-[rgba(255,255,255,0)] bottom-[-1.5px] left-[-1px] shadow-[0px_20px_25px_-5px_rgba(0,0,0,0.1),0px_8px_10px_-6px_rgba(0,0,0,0.1)] top-[-1px] w-[480px]" data-name="Standalone Register Modal Container (480px width, 32px padding, 0px border radius, white card with b...:shadow" />
+    <div className="bg-white border border-[#e2e8f0] border-solid content-stretch flex flex-col gap-[20px] items-start p-[33px] relative rounded-[22px] size-full" data-name="[LIGHT] Đăng ký">
+      <div className="absolute bg-[rgba(255,255,255,0)] bottom-[-1.5px] left-[-1px] rounded-[22px] shadow-[0px_20px_25px_-5px_rgba(0,0,0,0.1),0px_8px_10px_-6px_rgba(0,0,0,0.1)] top-[-1px] w-[480px] pointer-events-none" data-name="Standalone Register Modal Container (480px width, 32px padding, 0px border radius, white card with b...:shadow" />
       <div className="border-[#e2e8f0] border-b border-solid relative shrink-0 w-full" data-name="Modal Header">
         <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-start justify-between pb-[21px] relative size-full">
           <div className="relative shrink-0" data-name="Container">
@@ -20,7 +20,7 @@ export default function Register() {
               </div>
             </div>
           </div>
-          <div data-action="close" role="button" tabIndex={0} aria-label={"Đóng"} className="relative shrink-0 size-[32px]" data-name="Button - Đóng">
+          <div data-action="close" role="button" tabIndex={0} aria-label={"Đóng"} className="bg-[#f1f5f9] relative rounded-[8px] shrink-0 size-[32px]" data-name="Button - Đóng">
             <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-center justify-center relative size-full">
               <div className="relative shrink-0 size-[20px]" data-name="SVG">
                 <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/59249.svg" />
@@ -141,7 +141,7 @@ export default function Register() {
       </div>
       <div className="relative shrink-0 w-full" data-name="Social Login Buttons Row">
         <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex gap-[12px] items-start pt-[4px] relative size-full">
-          <div data-action="social" role="button" tabIndex={0} aria-label={"Google"} className="bg-white border border-[#e2e8f0] border-solid content-stretch drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)] flex items-center justify-center pl-[32.5px] pr-[32.52px] py-[11px] relative shrink-0" data-name="Button - Google">
+          <div data-action="social" role="button" tabIndex={0} aria-label={"Google"} className="bg-white border border-[#e2e8f0] border-solid content-stretch drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)] flex items-center justify-center pl-[32.5px] pr-[32.52px] py-[11px] relative rounded-[10px] shrink-0" data-name="Button - Google">
             <div className="relative shrink-0 size-[16px]" data-name="SVG">
               <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/f7830.svg" />
             </div>
@@ -155,7 +155,7 @@ export default function Register() {
               </div>
             </div>
           </div>
-          <div data-action="social" role="button" tabIndex={0} aria-label={"Facebook"} className="bg-white border border-[#e2e8f0] border-solid content-stretch drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)] flex items-center justify-center pl-[24.88px] pr-[24.89px] py-[11px] relative shrink-0" data-name="Button - Facebook">
+          <div data-action="social" role="button" tabIndex={0} aria-label={"Facebook"} className="bg-white border border-[#e2e8f0] border-solid content-stretch drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)] flex items-center justify-center pl-[24.88px] pr-[24.89px] py-[11px] relative rounded-[10px] shrink-0" data-name="Button - Facebook">
             <div className="relative shrink-0 size-[16px]" data-name="SVG">
               <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/1bd36.svg" />
             </div>
@@ -169,7 +169,7 @@ export default function Register() {
               </div>
             </div>
           </div>
-          <div data-action="social" role="button" tabIndex={0} aria-label={"GitHub"} className="bg-white border border-[#e2e8f0] border-solid content-stretch drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)] flex items-center justify-center pl-[33.16px] pr-[33.17px] py-[11px] relative shrink-0" data-name="Button - GitHub">
+          <div data-action="social" role="button" tabIndex={0} aria-label={"GitHub"} className="bg-white border border-[#e2e8f0] border-solid content-stretch drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)] flex items-center justify-center pl-[33.16px] pr-[33.17px] py-[11px] relative rounded-[10px] shrink-0" data-name="Button - GitHub">
             <div className="relative shrink-0 size-[16px]" data-name="SVG">
               <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/fc749.svg" />
             </div>

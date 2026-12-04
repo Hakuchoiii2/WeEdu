@@ -1,342 +1,70 @@
-import {HeaderAccount} from '../Account'
-import {CartIcon} from '../Shop'
-import ThemeSwitch from '../ThemeSwitch'
-import { FieldControl } from '../controls.jsx'
+import React, { useContext, useEffect, useRef, useState } from 'react'
+import { FieldControl, State } from '../controls.jsx'
+import { LightHeader } from '../SiteChrome'
+import Footer from './Footer.jsx'
 
-function Footer({ className }) {
-  return (
-    <div className={className || "border-[#355e3b] border-solid border-t content-stretch flex flex-col items-start pt-px relative w-[1920px]"} style={{ backgroundImage: "linear-gradient(90deg, rgb(1, 50, 32) 0%, rgb(1, 50, 32) 100%), linear-gradient(90deg, rgb(11, 21, 16) 0%, rgb(11, 21, 16) 100%), linear-gradient(90deg, rgb(255, 255, 255) 0%, rgb(255, 255, 255) 100%)" }} data-name="FOOTER">
-      <div className="max-w-[1920px] relative shrink-0 w-full" data-name="Outer Container constrained to 1920px with explicit 120px horizontal padding on large screens">
-        <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start max-w-[inherit] px-[120px] py-[40px] relative size-full">
-          <div className="gap-x-[40px] gap-y-[40px] grid grid-cols-[repeat(12,minmax(0,1fr))] grid-rows-[_272.25px] pb-[32px] relative shrink-0 w-full" data-name="Top Section: 4-Column Main Grid">
-            <div className="col-[1/span_4] content-stretch flex flex-col items-start justify-between justify-self-stretch relative row-1 self-start shrink-0" data-name="Column 1: Brand Info & Support (Span 4 cols)">
-              <div className="content-stretch flex flex-col gap-[16px] items-start relative shrink-0 w-full" data-name="Container">
-                <div data-action="home" role="button" tabIndex={0} aria-label={"Link - WeEdu Trang chủ → WeEdu Logo"} className="h-[68px] max-h-[72px] max-w-[533.3300170898438px] relative shrink-0 w-[120.88px]" data-name="Link - WeEdu Trang chủ → WeEdu Logo">
-                  <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                    <img alt="" className="absolute h-[99.99%] left-0 max-w-none top-0 w-full" src="/assets/30160.png" />
-                  </div>
-                </div>
-                <div className="content-stretch flex flex-col items-start max-w-[384px] pt-[0.75px] relative shrink-0 w-[384px]" data-name="Container">
-                  <div className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#d8dcd0] text-[14px] whitespace-nowrap">
-                    <p className="leading-[22.75px] mb-0">Nền tảng học trực tuyến thực chiến — Học đi đôi với làm.</p>
-                    <p className="leading-[22.75px] mb-0">Khởi đầu hành trình nâng tầm tri thức và sự nghiệp cùng</p>
-                    <p className="leading-[22.75px]">cộng đồng học tập chủ động.</p>
-                  </div>
-                </div>
-                <div className="content-stretch flex gap-[8px] items-center relative shrink-0 w-full" data-name="Container">
-                  <div className="relative shrink-0 size-[12px]" data-name="Container">
-                    <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/9b7ab.svg" />
-                  </div>
-                  <div className="content-stretch flex flex-col items-start relative shrink-0" data-name="Container">
-                    <div className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#bcb88a] text-[12px] whitespace-nowrap">
-                      <p>
-                        <span className="leading-[16px]">{`Hotline hỗ trợ: `}</span>
-                        <span className="[word-break:break-word] font-['Inter:Semi_Bold'] font-semibold leading-[16px] not-italic text-white tracking-[0.3px]">1900 1234</span>
-                        <span className="leading-[16px]">{` (8:00 - 17:00)`}</span>
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div className="content-stretch flex flex-col items-start pt-[16px] relative shrink-0 w-full" data-name="Social Media Icons:margin">
-                <div className="content-stretch flex flex-col gap-[10px] items-start relative shrink-0 w-full" data-name="Social Media Icons">
-                  <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Heading 4">
-                    <div className="[word-break:break-word] flex flex-col font-['Inter:Semi_Bold'] font-semibold justify-center leading-[0] not-italic relative shrink-0 text-[#bcb88a] text-[12px] tracking-[0.6px] uppercase w-full">
-                      <p className="leading-[16px]">KẾT NỐI VỚI CHÚNG TÔI</p>
-                    </div>
-                  </div>
-                  <div className="content-stretch flex items-center relative shrink-0 w-full" data-name="Container">
-                    <div className="bg-[rgba(1,40,26,0.5)] border border-[#355e3b] border-solid content-stretch flex items-center justify-center p-px relative rounded-[9999px] shrink-0 size-[36px]" data-name="Link - Facebook">
-                      <div className="relative shrink-0 size-[16px]" data-name="SVG">
-                        <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/6a4d1.svg" />
-                      </div>
-                    </div>
-                    <div className="content-stretch flex flex-col h-[36px] items-start pl-[12px] relative shrink-0 w-[48px]" data-name="Link - YouTube:margin">
-                      <div className="bg-[rgba(1,40,26,0.5)] border border-[#355e3b] border-solid content-stretch flex items-center justify-center p-px relative rounded-[9999px] shrink-0 size-[36px]" data-name="Link - YouTube">
-                        <div className="relative shrink-0 size-[16px]" data-name="SVG">
-                          <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/411cb.svg" />
-                        </div>
-                      </div>
-                    </div>
-                    <div className="content-stretch flex flex-col h-[36px] items-start pl-[12px] relative shrink-0 w-[48px]" data-name="LinkedIn:margin">
-                      <div className="bg-[rgba(1,40,26,0.5)] border border-[#355e3b] border-solid content-stretch flex items-center justify-center p-px relative rounded-[9999px] shrink-0 size-[36px]" data-name="LinkedIn">
-                        <div className="relative shrink-0 size-[16px]" data-name="SVG">
-                          <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/87040.svg" />
-                        </div>
-                      </div>
-                    </div>
-                    <div className="content-stretch flex flex-col h-[36px] items-start pl-[12px] relative shrink-0 w-[48px]" data-name="Link - GitHub:margin">
-                      <div className="bg-[rgba(1,40,26,0.5)] border border-[#355e3b] border-solid content-stretch flex items-center justify-center p-px relative rounded-[9999px] shrink-0 size-[36px]" data-name="Link - GitHub">
-                        <div className="relative shrink-0 size-[16px]" data-name="SVG">
-                          <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/ca45d.svg" />
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="col-[5/span_2] content-stretch flex flex-col gap-[16px] items-start justify-self-stretch pb-[110.25px] relative row-1 self-start shrink-0" data-name="Column 2: Navigation Links - KHÁM PHÁ (Span 2 or 3 cols)">
-              <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Heading 3">
-                <div className="[word-break:break-word] flex flex-col font-['Inter:Semi_Bold'] font-semibold justify-center leading-[0] not-italic relative shrink-0 text-[#bcb88a] text-[14px] tracking-[0.7px] uppercase w-full">
-                  <p className="leading-[20px]">KHÁM PHÁ</p>
-                </div>
-              </div>
-              <div className="content-stretch flex flex-col gap-[10px] items-start relative shrink-0 w-full" data-name="List">
-                <div className="content-stretch flex flex-col items-start pb-px pt-[3px] relative shrink-0 w-full" data-name="Item">
-                  <div className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#d8dcd0] text-[14px] w-full">
-                    <a className="footer-link leading-[20px]" href="#Web">Lập trình Web</a>
-                  </div>
-                </div>
-                <div className="content-stretch flex flex-col items-start pb-px pt-[3px] relative shrink-0 w-full" data-name="Item">
-                  <div className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#d8dcd0] text-[14px] w-full">
-                    <a className="footer-link leading-[20px]" href="#Design">Thiết kế UI/UX</a>
-                  </div>
-                </div>
-                <div className="content-stretch flex flex-col items-start pb-px pt-[3px] relative shrink-0 w-full" data-name="Item">
-                  <div className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#d8dcd0] text-[14px] w-full">
-                    <a className="footer-link leading-[20px]" href="#Data">Khoa học dữ liệu</a>
-                  </div>
-                </div>
-                <div className="content-stretch flex flex-col items-start pb-px pt-[3px] relative shrink-0 w-full" data-name="Item">
-                  <div className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#d8dcd0] text-[14px] w-full">
-                    <a className="footer-link leading-[20px]" href="#Skills">Kỹ năng mềm</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="col-[7/span_2] content-stretch flex flex-col gap-[16px] items-start justify-self-stretch pb-[110.25px] relative row-1 self-start shrink-0" data-name="Column 3: Navigation Links - VỀ WEEDU (Span 2 cols)">
-              <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Heading 3">
-                <div className="[word-break:break-word] flex flex-col font-['Inter:Semi_Bold'] font-semibold justify-center leading-[0] not-italic relative shrink-0 text-[#bcb88a] text-[14px] tracking-[0.7px] uppercase w-full">
-                  <p className="leading-[20px]">VỀ WEEDU</p>
-                </div>
-              </div>
-              <div className="content-stretch flex flex-col gap-[10px] items-start relative shrink-0 w-full" data-name="List">
-                <div className="content-stretch flex flex-col items-start pb-px pt-[3px] relative shrink-0 w-full" data-name="Item">
-                  <div className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#d8dcd0] text-[14px] w-full">
-                    <a className="footer-link leading-[20px]" href="#About">Giới thiệu</a>
-                  </div>
-                </div>
-                <div className="content-stretch flex flex-col items-start pb-px pt-[3px] relative shrink-0 w-full" data-name="Item">
-                  <div className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#d8dcd0] text-[14px] w-full">
-                    <a className="footer-link leading-[20px]" href="#Team">Đội ngũ giảng viên</a>
-                  </div>
-                </div>
-                <div className="content-stretch flex flex-col items-start pb-px pt-[3px] relative shrink-0 w-full" data-name="Item">
-                  <div className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#d8dcd0] text-[14px] w-full">
-                    <a className="footer-link leading-[20px]" href="#Terms">Điều khoản sử dụng</a>
-                  </div>
-                </div>
-                <div className="content-stretch flex flex-col items-start pb-px pt-[3px] relative shrink-0 w-full" data-name="Item">
-                  <div className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#d8dcd0] text-[14px] w-full">
-                    <a className="footer-link leading-[20px]" href="#Privacy">Chính sách bảo mật</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="col-[9/span_4] content-stretch flex flex-col gap-[32.25px] items-start justify-self-stretch relative row-1 self-start shrink-0" data-name="Column 4: Navigation Links - HỖ TRỢ HỌC VIÊN + ĐĂNG KÝ (Span 4 cols)">
-              <div className="content-stretch flex flex-col gap-[16px] items-start relative shrink-0 w-full" data-name="Container">
-                <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Heading 3">
-                  <div className="[word-break:break-word] flex flex-col font-['Inter:Semi_Bold'] font-semibold justify-center leading-[0] not-italic relative shrink-0 text-[#bcb88a] text-[14px] tracking-[0.7px] uppercase w-full">
-                    <p className="leading-[20px]">HỖ TRỢ HỌC VIÊN</p>
-                  </div>
-                </div>
-                <div className="content-stretch flex flex-col gap-[10px] items-start relative shrink-0 w-full" data-name="List">
-                  <div className="content-stretch flex flex-col items-start pb-px pt-[3px] relative shrink-0 w-full" data-name="Item">
-                    <div className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#d8dcd0] text-[14px] w-full">
-                      <a className="footer-link leading-[20px]" href="#Help">Trung tâm trợ giúp</a>
-                    </div>
-                  </div>
-                  <div className="content-stretch flex flex-col items-start pb-px pt-[3px] relative shrink-0 w-full" data-name="Item">
-                    <div className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#d8dcd0] text-[14px] w-full">
-                      <a className="footer-link leading-[20px]" href="#Payment">Hướng dẫn thanh toán</a>
-                    </div>
-                  </div>
-                  <div className="content-stretch flex flex-col items-start pb-px pt-[3px] relative shrink-0 w-full" data-name="Item">
-                    <div className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#d8dcd0] text-[14px] w-full">
-                      <a className="footer-link leading-[20px]" href="#FAQ">Câu hỏi thường gặp</a>
-                    </div>
-                  </div>
-                  <div className="content-stretch flex flex-col items-start pb-px pt-[3px] relative shrink-0 w-full" data-name="Item">
-                    <div className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#d8dcd0] text-[14px] w-full">
-                      <a className="footer-link leading-[20px]" href="#Contact">Liên hệ</a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div className="content-stretch flex flex-col items-start pt-[16px] relative shrink-0 w-full" data-name="Email Subscription Form:margin">
-                <div className="content-stretch flex flex-col gap-[8px] items-start pt-[4px] relative shrink-0 w-full" data-name="Email Subscription Form">
-                  <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container">
-                    <div className="[word-break:break-word] flex flex-col font-['Inter:Medium'] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#bcb88a] text-[12px] w-full">
-                      <p className="leading-[16px]">Nhận tin khóa học mới nhất</p>
-                    </div>
-                  </div>
-                  <div className="content-stretch flex items-center max-w-[384px] relative shrink-0 w-[384px]" data-name="Form">
-                    <div className="bg-[rgba(1,40,26,0.8)] border border-[#355e3b] border-solid content-stretch flex flex-[1_0_0] flex-col items-start min-w-px overflow-clip pb-[10px] pl-[15px] pr-[81px] pt-[9px] relative rounded-[9999px]" data-name="Input">
-                      <div className="relative shrink-0 w-full" data-name="Container">
-                        <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start overflow-clip relative rounded-[inherit] size-full">
-                          <div className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[12px] text-[rgba(163,168,153,0.7)] w-full">
-                            <p className="leading-[normal]">Nhập email của bạn...</p>
-                          </div>
-                        </div>
-                      </div>
-                    <FieldControl field={"newsletter"} label={"Nhập email của bạn..."} hint={"Nhập email của bạn..."} /></div>
-                    <div data-action="subscribe" role="button" tabIndex={0} aria-label={"Đăng ký"} className="absolute bg-[#8a9a5b] bottom-[4px] content-stretch flex items-center justify-center pb-[5.5px] pt-[4.5px] px-[14px] right-[4.01px] rounded-[9999px] top-[4px]" data-name="Button">
-                      <div className="[word-break:break-word] flex flex-col font-['Inter:Semi_Bold'] font-semibold justify-center leading-[0] not-italic relative shrink-0 text-[#013220] text-[12px] text-center whitespace-nowrap">
-                        <p className="leading-[16px]">Đăng ký</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className="border-[#355e3b] border-solid border-t content-stretch flex items-center justify-between pt-[21px] relative shrink-0 w-full" data-name="Bottom Bar: Divider & Legal / Language Pill">
-            <div className="relative shrink-0" data-name="Container">
-              <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start relative size-full">
-                <div className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#a3a899] text-[12px] tracking-[0.3px] whitespace-nowrap">
-                  <p className="leading-[16px]">© 2026 WeEdu. Nền tảng học trực tuyến hàng đầu - Đồng hành cùng tri thức Việt.</p>
-                </div>
-              </div>
-            </div>
-            <div className="bg-[rgba(1,40,26,0.6)] border border-[#355e3b] border-solid relative rounded-[9999px] shrink-0" data-name="Button">
-              <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex gap-[6.01px] items-center px-[13px] py-[5px] relative size-full">
-                <div className="relative shrink-0" data-name="Container">
-                  <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-center relative size-full">
-                    <div className="[word-break:break-word] flex flex-col font-['FreeSans:Regular'] justify-center leading-[0] not-italic relative shrink-0 text-[#d8dcd0] text-[14px] text-center whitespace-nowrap">
-                      <p className="leading-[14px]">🌐</p>
-                    </div>
-                  </div>
-                </div>
-                <div className="relative shrink-0" data-name="Container">
-                  <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-center relative size-full">
-                    <div className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#d8dcd0] text-[12px] text-center whitespace-nowrap">
-                      <p className="leading-[16px]">Tiếng Việt</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
+const TOTAL_SECONDS = 645
 
-function Component1920PxDesktopContainerCanvasFrame({ className }) {
-  return (
-    <div className={className || "h-[137px] relative w-[1920px]"} data-name="1920px Desktop Container / Canvas Frame">
-      <div className="absolute bg-[#08542c] border-[#1b6338] border-b border-solid content-stretch flex h-[40px] items-center justify-between left-0 pb-px pl-[120px] pr-[119.99px] right-0 top-0" data-name="Header Component">
-        <div className="relative shrink-0" data-name="Container">
-          <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex gap-[8px] items-center relative size-full">
-            <div className="relative shrink-0 size-[14px]" data-name="SVG">
-              <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/3918d.svg" />
-            </div>
-            <div className="content-stretch flex flex-col items-start relative shrink-0" data-name="Container">
-              <div className="[word-break:break-word] flex flex-col font-['Inter:Medium'] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[12px] text-[rgba(245,245,240,0.8)] whitespace-nowrap">
-                <p className="leading-[16px]">Đồ án môn học IE106 - Trường Đại học Công nghệ Thông tin (UIT) | Website học trực tuyến</p>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="relative shrink-0" data-name="Link">
-          <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex gap-[6px] items-center relative size-full">
-            <div className="relative shrink-0 size-[14px]" data-name="SVG">
-              <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/edba5.svg" />
-            </div>
-            <div className="content-stretch flex flex-col items-start relative shrink-0" data-name="Container">
-              <div className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[12px] text-[rgba(245,245,240,0.9)] whitespace-nowrap">
-                <p>
-                  <span className="leading-[16px] text-[#bcb88a]">Liên hệ:</span>
-                  <span className="leading-[16px]">{` `}</span>
-                  <span className="[word-break:break-word] font-['Inter:Semi_Bold'] font-semibold leading-[16px] not-italic text-white">1900 1234</span>
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className="absolute bg-[#014421] border-[#355e3b] border-b border-solid content-stretch flex gap-[84.1px] items-center left-0 min-h-[80px] pb-px px-[120px] right-0 top-[40px]" data-name="Header">
-        <div className="relative shrink-0" data-name="Left Section: Logo & Main Navigation">
-          <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex gap-[40px] items-center relative size-full">
-            <div data-action="home" role="button" tabIndex={0} aria-label={"Link - Logo"} className="content-stretch flex items-center py-[4px] relative shrink-0" data-name="Link - Logo">
-              <div className="h-[88px] max-h-[92px] max-w-[156.44000244140625px] relative shrink-0 w-[156.44px]" data-name="WeEdu Logo">
-                <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                  <img alt="" className="absolute left-0 max-w-none size-full top-0" src="/assets/ed919.png" />
-                </div>
-              </div>
-            </div>
-            <div className="content-stretch flex gap-[32px] items-center relative shrink-0" data-name="Navigation Links">
-              <div data-action="home" role="button" tabIndex={0} aria-label={"Trang chủ"} className="content-stretch flex items-center py-[8px] relative shrink-0" data-name="Link">
-                <div className="[word-break:break-word] flex flex-col font-['Inter:Medium'] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#f5f5f0] text-[15px] whitespace-nowrap">
-                  <p className="leading-[22.5px]">Trang chủ</p>
-                </div>
-              </div>
-              <div data-action="explore" role="button" tabIndex={0} aria-label={"Danh mục"} className="content-stretch flex flex-col items-start relative shrink-0" data-name="Dropdown: Danh mục">
-                <div data-action="explore" role="button" tabIndex={0} aria-label={"Danh mục"} className="content-stretch flex gap-[5.99px] items-center py-[8px] relative shrink-0" data-name="Button">
-                  <div className="h-[22.5px] relative shrink-0 w-[72.41px]" data-name="Container">
-                    <div className="-translate-x-1/2 -translate-y-1/2 [word-break:break-word] absolute flex flex-col font-['Inter:Medium'] font-medium justify-center leading-[0] left-1/2 not-italic text-[#bcb88a] text-[15px] text-center top-[10.5px] whitespace-nowrap">
-                      <p className="leading-[22.5px]">Danh mục</p>
-                    </div>
-                  </div>
-                  <div className="relative shrink-0 size-[16px]" data-name="SVG">
-                    <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/5d852.svg" />
-                  </div>
-                </div>
-              </div>
-              <div data-action="catalog" role="button" tabIndex={0} aria-label={"Khóa học"} className="content-stretch flex items-center py-[8px] relative shrink-0" data-name="Link">
-                <div className="[word-break:break-word] flex flex-col font-['Inter:Medium'] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#bcb88a] text-[15px] whitespace-nowrap">
-                  <p className="leading-[22.5px]">Khóa học</p>
-                </div>
-              </div>
-              <div data-action="dashboard" role="button" tabIndex={0} aria-label={"Lộ trình"} className="content-stretch flex items-center py-[8px] relative shrink-0" data-name="Link">
-                <div className="[word-break:break-word] flex flex-col font-['Inter:Medium'] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#bcb88a] text-[15px] whitespace-nowrap">
-                  <p className="leading-[22.5px]">Lộ trình</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="flex-[1_0_0] max-w-[544px] min-w-px relative" data-name="Center Section: Prominent Search Bar:margin">
-          <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start max-w-[inherit] px-[32px] relative size-full">
-            <div className="content-stretch flex flex-col items-start max-w-[480px] relative shrink-0 w-full" data-name="Center Section: Prominent Search Bar">
-              <div className="border border-[#355e3b] border-solid content-stretch flex h-[44px] items-start justify-center overflow-clip pl-[45px] pr-[17px] py-[13.5px] relative rounded-[9999px] shrink-0 w-full" data-name="Input">
-                <div aria-hidden className="absolute bg-[#013220] inset-0 pointer-events-none rounded-[9999px]" />
-                <div className="flex-[1_0_0] min-w-px relative" data-name="Container">
-                  <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start overflow-clip relative rounded-[inherit] size-full">
-                    <div className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[14px] text-[rgba(188,184,138,0.6)] w-full">
-                      <p className="leading-[normal]">Tìm kiếm khóa học, kỹ năng...</p>
-                    </div>
-                  </div>
-                </div>
-                <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_2px_4px_1px_rgba(0,0,0,0.05)]" />
-              <FieldControl field={"search"} label={"Tìm kiếm khóa học, kỹ năng..."} hint={"Tìm kiếm khóa học, kỹ năng..."} /></div>
-              <div className="absolute bottom-0 content-stretch flex items-center left-0 pl-[16px] top-0" data-name="Container">
-                <div className="relative shrink-0 size-[20px]" data-name="SVG">
-                  <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/4cf4c.svg" />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="relative shrink-0" data-name="Right Section: Actions & Utilities">
-          <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex gap-[24px] items-center relative size-full">
-            <ThemeSwitch />
-            <CartIcon />
-            <div className="bg-[#355e3b] h-[24px] relative shrink-0 w-px" data-name="Divider" />
-            <HeaderAccount />
-          </div>
-        </div>
-      </div>
-    </div>
-  );
+function formatClock(sec) {
+  const m = Math.floor(sec / 60)
+  const s = sec % 60
+  return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0')
 }
 
 export default function Lesson() {
+  const { profile } = useContext(State)
+  const playerRef = useRef(null)
+  const [playing, setPlaying] = useState(false)
+  const [time, setTime] = useState(285)
+  const [speed, setSpeed] = useState(1)
+  const [centerTab, setCenterTab] = useState('transcript')
+  const [sideTab, setSideTab] = useState('notes')
+  const [quizChoice, setQuizChoice] = useState('B')
+  const [notes, setNotes] = useState([
+    { id: 1, stamp: '01:45', seconds: 105, text: 'Cần chú ý cơ chế rollback tự động khi server trả về lỗi, đảm bảo tính nhất quán dữ liệu người dùng.' },
+    { id: 2, stamp: '02:35', seconds: 155, text: 'Cách kết hợp useTransition với Server Actions để bắt trạng thái isPending chính xác.' }
+  ])
+  const [comments, setComments] = useState([
+    { id: 1, author: 'Nguyễn Hoàng Long', initial: 'L', ago: '10 phút trước', text: 'Có ai thử dùng React 19 useOptimistic với form có upload ảnh lớn chưa ạ? Có bị lag bộ nhớ không?', likes: 12 }
+  ])
+
+  useEffect(() => {
+    if (!playing) return
+    const t = setInterval(() => {
+      setTime(prev => (prev >= TOTAL_SECONDS ? 0 : prev + 1))
+    }, 1000 / speed)
+    return () => clearInterval(t)
+  }, [playing, speed])
+
+  function handleSaveNote() {
+    const input = document.querySelector('input[name="note"]')
+    const text = input?.value.trim()
+    if (!text) return
+    setNotes(prev => [{ id: Date.now(), stamp: formatClock(time), seconds: time, text }, ...prev])
+    input.value = ''
+  }
+
+  function handleSendComment() {
+    const input = document.querySelector('input[name="discussion"]')
+    const text = input?.value.trim()
+    if (!text) return
+    const author = profile.name || profile.email?.split('@')[0] || 'Học viên'
+    setComments(prev => [{ id: Date.now(), author, initial: author.charAt(0).toUpperCase(), ago: 'Vừa xong', text, likes: 0 }, ...prev])
+    input.value = ''
+    setSideTab('discuss')
+  }
+
+  function toggleFullscreen() {
+    if (document.fullscreenElement) document.exitFullscreen?.()
+    else playerRef.current?.requestFullscreen?.()
+  }
+
+  const progressPct = Math.min(100, Math.max(0, (time / TOTAL_SECONDS) * 100))
+
   return (
-    <div className="relative size-full" style={{ backgroundImage: "linear-gradient(90deg, rgb(248, 250, 252) 0%, rgb(248, 250, 252) 100%), linear-gradient(90deg, rgb(255, 255, 255) 0%, rgb(255, 255, 255) 100%)" }} data-name="WeEdu - Màn hình học Video tương tác (Light Mode)">
-      <div className="-translate-x-1/2 absolute grid grid-cols-[repeat(12,minmax(0,1fr))] grid-rows-[_1025.94px] left-[calc(50%+1px)] overflow-clip top-[137px] w-[1908px]" data-name="MainContentLayout (3 Cột)">
+    <div className="bg-[#f8faf8] content-stretch flex flex-col items-start relative w-[1920px]" data-name="WeEdu - Màn hình học Video tương tác (Light Mode)">
+      <LightHeader />
+      <div className="grid grid-cols-[repeat(12,minmax(0,1fr))] grid-rows-[_1025.94px] overflow-clip relative shrink-0 w-[1920px]" data-name="MainContentLayout (3 Cột)">
         <div className="bg-white border-[#e2e8f0] border-r border-solid col-[1/span_3] content-stretch flex flex-col items-start justify-self-stretch overflow-auto pr-px relative row-1 self-start shrink-0" data-name="Aside">
           <div className="bg-[#f8fafc] border-[#e2e8f0] border-b border-solid relative shrink-0 w-full" data-name="Background+HorizontalBorder">
             <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col gap-[4px] items-start pb-[17px] pt-[16px] px-[16px] relative size-full">
@@ -704,148 +432,117 @@ export default function Lesson() {
             <div className="bg-white border border-[#e2e8f0] border-solid content-stretch flex flex-col items-start overflow-clip p-px relative rounded-[12px] shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)] shrink-0 w-full" data-name="Background+Border+Shadow">
               <div className="bg-[#f8fafc] border-[#e2e8f0] border-b border-solid relative shrink-0 w-full" data-name="Background+HorizontalBorder">
                 <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-center overflow-auto pb-px px-[16px] relative rounded-[inherit] size-full">
-                  <div data-action="lesson-tab" role="button" tabIndex={0} aria-label={"Bản ghi lời"} className="bg-white border-[#059669] border-b-2 border-solid relative shrink-0" data-name="Button">
-                    <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-center pb-[14px] pt-[12px] px-[16px] relative size-full">
-                      <div className="h-[12px] relative shrink-0 w-[9px]" data-name="Container">
-                        <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/d7992.svg" />
-                      </div>
-                      <div className="relative shrink-0" data-name="Margin">
-                        <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start pl-[8px] relative size-full">
-                          <div className="content-stretch flex flex-col items-center relative shrink-0" data-name="Container">
-                            <div className="[word-break:break-word] flex flex-col font-['Inter:Semi_Bold'] font-semibold justify-center leading-[0] not-italic relative shrink-0 text-[#047857] text-[12px] text-center whitespace-nowrap">
-                              <p className="leading-[16px]">Bản ghi lời</p>
+                  {[
+                    ['transcript', 'Bản ghi lời', '/assets/d7992.svg', 'h-[12px] w-[9px]'],
+                    ['docs', 'Tài liệu (2)', '/assets/f432a.svg', 'h-[10.5px] w-[13.5px]'],
+                    ['overview', 'Tổng quan', '/assets/0e91a.svg', 'size-[12px]'],
+                    ['faq', 'Câu hỏi thường gặp', '/assets/8915f.svg', 'size-[12px]']
+                  ].map(([id, label, icon, iconSize]) => {
+                    const active = centerTab === id
+                    return (
+                      <div key={id} data-action="lesson-tab" role="button" tabIndex={0} aria-label={label} onClick={() => setCenterTab(id)} className={`${active ? 'bg-white border-[#059669]' : 'border-[rgba(0,0,0,0)]'} border-b-2 border-solid relative shrink-0`} data-name="Button">
+                        <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-center pb-[14px] pt-[12px] px-[16px] relative size-full">
+                          <div className={`${iconSize} relative shrink-0`} data-name="Container">
+                            <img alt="" className="absolute block inset-0 max-w-none size-full" src={icon} />
+                          </div>
+                          <div className="relative shrink-0" data-name="Margin">
+                            <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start pl-[8px] relative size-full">
+                              <div className="content-stretch flex flex-col items-center relative shrink-0" data-name="Container">
+                                <div className={`[word-break:break-word] flex flex-col font-['Inter:Semi_Bold'] font-semibold justify-center leading-[0] not-italic relative shrink-0 ${active ? 'text-[#047857]' : 'text-[#64748b]'} text-[12px] text-center whitespace-nowrap`}>
+                                  <p className="leading-[16px]">{label}</p>
+                                </div>
+                              </div>
                             </div>
                           </div>
                         </div>
                       </div>
-                    </div>
-                  </div>
-                  <div data-action="lesson-tab" role="button" tabIndex={0} aria-label={"Tài liệu (2)"} className="border-[rgba(0,0,0,0)] border-b-2 border-solid relative shrink-0" data-name="Button">
-                    <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-center pb-[14px] pt-[12px] px-[16px] relative size-full">
-                      <div className="h-[10.5px] relative shrink-0 w-[13.5px]" data-name="Container">
-                        <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/f432a.svg" />
-                      </div>
-                      <div className="relative shrink-0" data-name="Margin">
-                        <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start pl-[8px] relative size-full">
-                          <div className="content-stretch flex flex-col items-center relative shrink-0" data-name="Container">
-                            <div className="[word-break:break-word] flex flex-col font-['Inter:Semi_Bold'] font-semibold justify-center leading-[0] not-italic relative shrink-0 text-[#64748b] text-[12px] text-center whitespace-nowrap">
-                              <p className="leading-[16px]">Tài liệu (2)</p>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div data-action="lesson-tab" role="button" tabIndex={0} aria-label={"Tổng quan"} className="border-[rgba(0,0,0,0)] border-b-2 border-solid relative shrink-0" data-name="Button">
-                    <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-center pb-[14px] pt-[12px] px-[16px] relative size-full">
-                      <div className="relative shrink-0 size-[12px]" data-name="Container">
-                        <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/0e91a.svg" />
-                      </div>
-                      <div className="relative shrink-0" data-name="Margin">
-                        <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start pl-[8px] relative size-full">
-                          <div className="content-stretch flex flex-col items-center relative shrink-0" data-name="Container">
-                            <div className="[word-break:break-word] flex flex-col font-['Inter:Semi_Bold'] font-semibold justify-center leading-[0] not-italic relative shrink-0 text-[#64748b] text-[12px] text-center whitespace-nowrap">
-                              <p className="leading-[16px]">Tổng quan</p>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div data-action="lesson-tab" role="button" tabIndex={0} aria-label={"Câu hỏi thường gặp"} className="border-[rgba(0,0,0,0)] border-b-2 border-solid relative shrink-0" data-name="Button">
-                    <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-center pb-[14px] pt-[12px] px-[16px] relative size-full">
-                      <div className="relative shrink-0 size-[12px]" data-name="Container">
-                        <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/8915f.svg" />
-                      </div>
-                      <div className="relative shrink-0" data-name="Margin">
-                        <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start pl-[8px] relative size-full">
-                          <div className="content-stretch flex flex-col items-center relative shrink-0" data-name="Container">
-                            <div className="[word-break:break-word] flex flex-col font-['Inter:Semi_Bold'] font-semibold justify-center leading-[0] not-italic relative shrink-0 text-[#64748b] text-[12px] text-center whitespace-nowrap">
-                              <p className="leading-[16px]">Câu hỏi thường gặp</p>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+                    )
+                  })}
                 </div>
               </div>
               <div className="bg-white relative shrink-0 w-full" data-name="Background">
                 <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start overflow-auto p-[20px] relative rounded-[inherit] size-full">
-                  <div className="content-stretch flex flex-col gap-[12px] items-start relative shrink-0 w-full" data-name="Container">
-                    <div className="border-[#e2e8f0] border-b border-solid content-stretch flex items-center justify-between pb-[5px] relative shrink-0 w-full" data-name="HorizontalBorder">
-                      <div className="relative shrink-0" data-name="Container">
-                        <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start relative size-full">
-                          <div className="[word-break:break-word] flex flex-col font-['Inter:Medium'] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#475569] text-[12px] whitespace-nowrap">
-                            <p className="leading-[16px]">Nội dung bài giảng đồng bộ theo thời gian thực</p>
+                  {centerTab === 'transcript' && (
+                    <div className="content-stretch flex flex-col gap-[12px] items-start relative shrink-0 w-full" data-name="Container">
+                      <div className="border-[#e2e8f0] border-b border-solid content-stretch flex items-center justify-between pb-[5px] relative shrink-0 w-full" data-name="HorizontalBorder">
+                        <div className="relative shrink-0" data-name="Container">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start relative size-full">
+                            <div className="[word-break:break-word] flex flex-col font-['Inter:Medium'] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#475569] text-[12px] whitespace-nowrap">
+                              <p className="leading-[16px]">Nội dung bài giảng đồng bộ theo thời gian thực</p>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="bg-[#ecfdf5] border border-[#a7f3d0] border-solid relative rounded-[4px] shrink-0" data-name="Background+Border">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start px-[9px] py-[3px] relative size-full">
+                            <div className="[word-break:break-word] flex flex-col font-['JetBrains_Mono:Medium'] font-medium justify-center leading-[0] relative shrink-0 text-[#047857] text-[11px] whitespace-nowrap">
+                              <p className="leading-[16.5px]">Auto-scroll on</p>
+                            </div>
                           </div>
                         </div>
                       </div>
-                      <div className="bg-[#ecfdf5] border border-[#a7f3d0] border-solid relative rounded-[4px] shrink-0" data-name="Background+Border">
-                        <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start px-[9px] py-[3px] relative size-full">
-                          <div className="[word-break:break-word] flex flex-col font-['JetBrains_Mono:Medium'] font-medium justify-center leading-[0] relative shrink-0 text-[#047857] text-[11px] whitespace-nowrap">
-                            <p className="leading-[16.5px]">Auto-scroll on</p>
+                      {[
+                        { sec: 0, stamp: '00:00', active: time < 45, lines: ['Chào mừng các bạn đến với bài học xử lý Optimistic UI trong React 19 và Next.js App Router. Trong bài này, chúng ta sẽ tối ưu hóa trải', 'nghiệm người dùng tức thì mà không cần chờ phản hồi mạng.'] },
+                        { sec: 45, stamp: '00:45', active: time >= 45 && time < 85, lines: ['Chúng ta sẽ tìm hiểu cơ chế hook useOptimistic() và cách nó cập nhật giao diện người dùng tức thì trước khi server hoàn tất phản hồi.', 'Điều này giúp loại bỏ hoàn toàn độ trễ thị giác khi bấm nút gửi.'] },
+                        { sec: 85, stamp: '01:25', active: time >= 85, lines: ['Xem xét ví dụ thực tế: khi gửi một bình luận trong ứng dụng e-learning này, phản hồi hiển thị ngay lập tức trong luồng bình luận với', 'trạng thái "đang xử lý".'] }
+                      ].map(row => (
+                        <div key={row.stamp} role="button" tabIndex={0} onClick={() => setTime(row.sec)} className={`${row.active ? 'bg-[rgba(236,253,245,0.6)] border-[#059669] border-l-4 pl-[16px] pr-[13px]' : 'bg-[rgba(248,250,252,0.6)] border-[#e2e8f0] p-[13px]'} border border-solid content-stretch flex items-start py-[13px] relative rounded-[8px] shrink-0 w-full cursor-pointer`} data-name="Overlay+Border">
+                          <div className={`${row.active ? 'bg-[#059669] border-[#059669]' : 'bg-[#d1fae5] border-[#a7f3d0]'} border border-solid relative rounded-[4px] shrink-0`} data-name="Background+Border">
+                            <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start px-[11px] py-[5px] relative size-full">
+                              <div className={`[word-break:break-word] flex flex-col font-['JetBrains_Mono:Medium'] font-medium justify-center leading-[0] relative shrink-0 ${row.active ? 'text-white' : 'text-[#047857]'} text-[12px] whitespace-nowrap`}>
+                                <p className="leading-[16px]">{row.stamp}</p>
+                              </div>
+                            </div>
+                          </div>
+                          <div className="relative shrink-0" data-name="Margin">
+                            <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start pl-[16px] relative size-full">
+                              <div className={`[word-break:break-word] flex flex-col ${row.active ? "font-['Inter:Medium'] font-medium text-[#0f172a]" : "font-['Inter:Regular'] font-normal text-[#334155]"} justify-center leading-[0] not-italic relative shrink-0 text-[12px] whitespace-nowrap`}>
+                                <p className="leading-[19.5px] mb-0">{row.lines[0]}</p>
+                                <p className="leading-[19.5px]">{row.lines[1]}</p>
+                              </div>
+                            </div>
                           </div>
                         </div>
+                      ))}
+                    </div>
+                  )}
+                  {centerTab === 'docs' && (
+                    <div className="flex flex-col gap-[12px] w-full text-[13px] text-[#334155]">
+                      <p className="font-semibold text-[#0f172a]">Tài liệu đính kèm bài học (2 tệp)</p>
+                      <div className="flex items-center justify-between p-[12px] rounded-[8px] border border-[#e2e8f0] bg-[#f8fafc]">
+                        <span>Slide bài giảng: React 19 Optimistic UI &amp; Server Actions (PDF · 2.4 MB)</span>
+                        <span className="text-[#047857] font-semibold">Sẵn sàng tải</span>
+                      </div>
+                      <div className="flex items-center justify-between p-[12px] rounded-[8px] border border-[#e2e8f0] bg-[#f8fafc]">
+                        <span>Mã nguồn mẫu: CommentThread với useOptimistic &amp; rollback (ZIP · 180 KB)</span>
+                        <span className="text-[#047857] font-semibold">Sẵn sàng tải</span>
                       </div>
                     </div>
-                    <div className="bg-[rgba(248,250,252,0.6)] border border-[#e2e8f0] border-solid content-stretch flex items-start p-[13px] relative rounded-[8px] shrink-0 w-full" data-name="Overlay+Border">
-                      <div className="bg-[#d1fae5] border border-[#a7f3d0] border-solid relative rounded-[4px] shrink-0" data-name="Background+Border">
-                        <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start px-[11px] py-[5px] relative size-full">
-                          <div className="[word-break:break-word] flex flex-col font-['JetBrains_Mono:Medium'] font-medium justify-center leading-[0] relative shrink-0 text-[#047857] text-[12px] whitespace-nowrap">
-                            <p className="leading-[16px]">00:00</p>
-                          </div>
-                        </div>
+                  )}
+                  {centerTab === 'overview' && (
+                    <div className="flex flex-col gap-[10px] w-full text-[13px] text-[#334155] leading-[20px]">
+                      <p className="font-semibold text-[#0f172a]">Mục tiêu bài học: Xử lý Optimistic UI &amp; Streaming</p>
+                      <p>• Hiểu cách hook <code className="text-[#047857]">useOptimistic()</code> quản lý state tạm thời trong React 19 khi chờ Server Action phản hồi.</p>
+                      <p>• Phân biệt cơ chế cập nhật lạc quan (optimistic) và cơ chế tự động hoàn tác (rollback) khi xảy ra lỗi mạng.</p>
+                      <p>• Áp dụng vào luồng bình luận thời gian thực trong dự án Next.js App Router.</p>
+                    </div>
+                  )}
+                  {centerTab === 'faq' && (
+                    <div className="flex flex-col gap-[10px] w-full text-[13px] text-[#334155] leading-[20px]">
+                      <div className="p-[12px] rounded-[8px] border border-[#e2e8f0] bg-[#f8fafc]">
+                        <p className="font-semibold text-[#0f172a]">Khi Server Action bị lỗi, state tạm có tự xóa không?</p>
+                        <p>Có. React tự đồng bộ lại về state gốc từ server ngay khi transition kết thúc mà không có cập nhật thành công.</p>
                       </div>
-                      <div className="relative shrink-0" data-name="Margin">
-                        <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start pl-[16px] pr-[10.77px] relative size-full">
-                          <div className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#334155] text-[12px] whitespace-nowrap">
-                            <p className="leading-[19.5px] mb-0">Chào mừng các bạn đến với bài học xử lý Optimistic UI trong React 19 và Next.js App Router. Trong bài này, chúng ta sẽ tối ưu hóa trải</p>
-                            <p className="leading-[19.5px]">nghiệm người dùng tức thì mà không cần chờ phản hồi mạng.</p>
-                          </div>
-                        </div>
+                      <div className="p-[12px] rounded-[8px] border border-[#e2e8f0] bg-[#f8fafc]">
+                        <p className="font-semibold text-[#0f172a]">Có cần dùng kèm useTransition không?</p>
+                        <p>Nên bọc action trong transition hoặc dùng trực tiếp thuộc tính action của form để React theo dõi trạng thái pending.</p>
                       </div>
                     </div>
-                    <div className="bg-[rgba(236,253,245,0.6)] border-[#059669] border-b border-l-4 border-r border-solid border-t content-stretch flex items-start pl-[16px] pr-[13px] py-[13px] relative rounded-[8px] shrink-0 w-full" data-name="Overlay+Border">
-                      <div className="bg-[#059669] border border-[#059669] border-solid relative rounded-[4px] shrink-0" data-name="Background+Border">
-                        <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start px-[11px] py-[5px] relative size-full">
-                          <div className="[word-break:break-word] flex flex-col font-['JetBrains_Mono:Medium'] font-medium justify-center leading-[0] relative shrink-0 text-[12px] text-white whitespace-nowrap">
-                            <p className="leading-[16px]">00:45</p>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="relative shrink-0" data-name="Margin">
-                        <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start pl-[16px] pr-[2.98px] relative size-full">
-                          <div className="[word-break:break-word] flex flex-col font-['Inter:Medium'] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#0f172a] text-[12px] whitespace-nowrap">
-                            <p className="leading-[19.5px] mb-0">Chúng ta sẽ tìm hiểu cơ chế hook useOptimistic() và cách nó cập nhật giao diện người dùng tức thì trước khi server hoàn tất phản hồi.</p>
-                            <p className="leading-[19.5px]">Điều này giúp loại bỏ hoàn toàn độ trễ thị giác khi bấm nút gửi.</p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="bg-[rgba(248,250,252,0.6)] border border-[#e2e8f0] border-solid content-stretch flex items-start p-[13px] relative rounded-[8px] shrink-0 w-full" data-name="Overlay+Border">
-                      <div className="bg-[#d1fae5] border border-[#a7f3d0] border-solid relative rounded-[4px] shrink-0" data-name="Background+Border">
-                        <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start px-[11px] py-[5px] relative size-full">
-                          <div className="[word-break:break-word] flex flex-col font-['JetBrains_Mono:Medium'] font-medium justify-center leading-[0] relative shrink-0 text-[#047857] text-[12px] whitespace-nowrap">
-                            <p className="leading-[16px]">01:25</p>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="relative shrink-0" data-name="Margin">
-                        <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start pl-[16px] pr-[31.84px] relative size-full">
-                          <div className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#334155] text-[12px] whitespace-nowrap">
-                            <p className="leading-[19.5px] mb-0">Xem xét ví dụ thực tế: khi gửi một bình luận trong ứng dụng e-learning này, phản hồi hiển thị ngay lập tức trong luồng bình luận với</p>
-                            <p className="leading-[19.5px]">{`trạng thái "đang xử lý".`}</p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+                  )}
                 </div>
               </div>
             </div>
           </div>
-          <div className="absolute aspect-video bg-[#020617] content-stretch flex flex-col items-start justify-end left-0 overflow-clip pt-[453.44px] right-0 shadow-[0px_4px_6px_-1px_rgba(0,0,0,0.1),0px_2px_4px_-2px_rgba(0,0,0,0.1)] top-[95px]" data-name="Background+Shadow">
+          <div ref={playerRef} className="absolute aspect-video bg-[#020617] content-stretch flex flex-col items-start justify-end left-0 overflow-clip pt-[453.44px] right-0 shadow-[0px_4px_6px_-1px_rgba(0,0,0,0.1),0px_2px_4px_-2px_rgba(0,0,0,0.1)] top-[95px]" data-name="Background+Shadow">
             <div className="absolute bg-[#0c141f] content-stretch flex inset-0 items-center justify-center overflow-clip" data-name="Background">
               <div className="flex-[1_0_0] h-full min-w-px opacity-95 relative" style={{ backgroundImage: "linear-gradient(150.48822641729672deg, rgb(11, 19, 32) 0%, rgb(9, 24, 26) 50%, rgb(2, 6, 23) 100%)" }} data-name="Background">
                 <div className="absolute content-stretch flex flex-col items-start left-[32px] right-[32px] top-[31px]" data-name="Container">
@@ -879,34 +576,38 @@ export default function Lesson() {
                     <span className="[word-break:break-word] font-['JetBrains_Mono:Regular'] font-normal leading-[19.5px] text-[rgba(52,211,153,0.9)]">{`({ initialComments }) {`}</span>
                   </p>
                   <p className="mb-0 whitespace-pre">
-                    <span className="[word-break:break-word] font-['JetBrains_Mono:Regular'] font-normal leading-[19.5px] text-[rgba(52,211,153,0.9)]">{`  `}</span>
+                    <span className="[word-break:break-word] font-['JetBrains_Mono:Regular'] font-normal leading-[19.5px] text-[rgba(52,211,153,0.9)]">{`  `}</span>
                     <span className="leading-[19.5px]">const</span>
                     <span className="[word-break:break-word] font-['JetBrains_Mono:Regular'] font-normal leading-[19.5px] text-[rgba(52,211,153,0.9)]">{` [optimisticComments, addOptimisticComment] = `}</span>
                     <span className="[word-break:break-word] font-['JetBrains_Mono:Regular'] font-normal leading-[19.5px] text-[#fde047]">useOptimistic</span>
                     <span className="[word-break:break-word] font-['JetBrains_Mono:Regular'] font-normal leading-[19.5px] text-[rgba(52,211,153,0.9)]">(</span>
                   </p>
-                  <p className="leading-[19.5px] mb-0 text-[rgba(52,211,153,0.9)] whitespace-pre">{`    initialComments,`}</p>
+                  <p className="leading-[19.5px] mb-0 text-[rgba(52,211,153,0.9)] whitespace-pre">{`    initialComments,`}</p>
                   <p className="mb-0 whitespace-pre">
-                    <span className="leading-[19.5px] text-[rgba(52,211,153,0.9)]">{`    (state, newComment) => [...state, { ...newComment, pending: `}</span>
+                    <span className="leading-[19.5px] text-[rgba(52,211,153,0.9)]">{`    (state, newComment) => [...state, { ...newComment, pending: `}</span>
                     <span className="leading-[19.5px] text-[#fb7185]">true</span>
-                    <span className="leading-[19.5px] text-[rgba(52,211,153,0.9)]">{` }]`}</span>
+                    <span className="[word-break:break-word] font-['JetBrains_Mono:Regular'] font-normal leading-[19.5px] text-[rgba(52,211,153,0.9)]">{` }]`}</span>
                   </p>
-                  <p className="leading-[19.5px] mb-0 text-[rgba(52,211,153,0.9)] whitespace-pre">{`  );`}</p>
+                  <p className="leading-[19.5px] mb-0 text-[rgba(52,211,153,0.9)] whitespace-pre">{`  );`}</p>
                   <p className="whitespace-pre">
-                    <span className="leading-[19.5px] text-[rgba(52,211,153,0.9)]">{`  `}</span>
-                    <span className="leading-[19.5px] text-[#94a3b8]">{`// Đang phát trực tiếp bài giảng tại mốc thời lượng 04:45...`}</span>
+                    <span className="leading-[19.5px] text-[rgba(52,211,153,0.9)]">{`  `}</span>
+                    <span className="leading-[19.5px] text-[#94a3b8]">{`// ${playing ? 'Đang phát' : 'Tạm dừng'} bài giảng tại mốc thời lượng ${formatClock(time)}...`}</span>
                   </p>
                 </div>
               </div>
-              <div data-action="play" role="button" tabIndex={0} aria-label={"Play video"} className="absolute bg-[rgba(5,150,105,0.9)] border-2 border-[#6ee7b7] border-solid content-stretch flex items-center justify-center left-[439.5px] p-[2px] rounded-[9999px] size-[80px] top-[229.72px]" data-name="Button - Play video">
+              <div data-action="play" role="button" tabIndex={0} aria-label={playing ? 'Tạm dừng video' : 'Phát video'} onClick={() => setPlaying(p => !p)} className="absolute bg-[rgba(5,150,105,0.9)] border-2 border-[#6ee7b7] border-solid content-stretch flex items-center justify-center left-[439.5px] p-[2px] rounded-[9999px] size-[80px] top-[229.72px]" data-name="Button - Play video">
                 <div className="absolute bg-[rgba(255,255,255,0)] left-[-2px] rounded-[9999px] shadow-[0px_25px_50px_-12px_rgba(0,0,0,0.25)] size-[80px] top-[-2px]" data-name="Button - Play video:shadow" />
-                <div className="h-[21.024px] relative shrink-0 w-[22px]" data-name="Container">
-                  <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/11ef4.svg" />
-                </div>
+                {playing ? (
+                  <span className="text-white font-bold text-[22px]">Ⅱ</span>
+                ) : (
+                  <div className="h-[21.024px] relative shrink-0 w-[22px]" data-name="Container">
+                    <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/11ef4.svg" />
+                  </div>
+                )}
               </div>
             </div>
             <div className="absolute backdrop-blur-[12px] bg-[rgba(255,255,255,0.95)] border-2 border-[#10b981] border-solid content-stretch flex flex-col gap-[8px] items-start p-[18px] right-[16px] rounded-[12px] top-[16px] w-[320px]" data-name="Background+Border+OverlayBlur">
-              <div className="absolute bg-[rgba(255,255,255,0)] bottom-[-2px] right-[-2px] rounded-[12px] shadow-[0px_20px_25px_-5px_rgba(0,0,0,0.1),0px_8px_10px_-6px_rgba(0,0,0,0.1)] top-[-2px] w-[320px]" data-name="Overlay+Shadow" />
+              <div className="absolute bg-[rgba(255,255,255,0)] bottom-[-2px] right-[-2px] rounded-[12px] shadow-[0px_20px_25px_-5px_rgba(0,0,0,0.1),0px_8px_10px_-6px_rgba(0,0,0,0.1)] top-[-2px] w-[320px] pointer-events-none" data-name="Overlay+Shadow" />
               <div className="border-[#e2e8f0] border-b border-solid relative shrink-0 w-full" data-name="HorizontalBorder">
                 <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-center justify-between pb-[9px] relative size-full">
                   <div className="relative shrink-0" data-name="Container">
@@ -940,74 +641,49 @@ export default function Lesson() {
               </div>
               <div className="relative shrink-0 w-full" data-name="Container">
                 <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col gap-[6px] items-start pt-[4px] relative size-full">
-                  <div data-action="quiz" role="button" tabIndex={0} aria-label={"A useTransition()"} className="bg-[#f8fafc] border border-[#e2e8f0] border-solid content-stretch flex items-center p-[9px] relative rounded-[4px] shrink-0 w-full" data-name="Button">
-                    <div className="h-[20px] relative shrink-0 w-[28px]" data-name="Margin">
-                      <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start pr-[8px] relative size-full">
-                        <div className="bg-[#e2e8f0] content-stretch flex items-center justify-center relative rounded-[9999px] shrink-0 size-[20px]" data-name="Background">
-                          <div className="[word-break:break-word] flex flex-col font-['Inter:Bold'] font-bold justify-center leading-[0] not-italic relative shrink-0 text-[#334155] text-[11px] text-center whitespace-nowrap">
-                            <p className="leading-[16px]">A</p>
+                  {[
+                    ['A', 'useTransition()'],
+                    ['B', 'useOptimistic()'],
+                    ['C', 'useDeferredValue()']
+                  ].map(([letter, text]) => {
+                    const picked = quizChoice === letter
+                    return (
+                      <div key={letter} data-action="quiz" role="button" tabIndex={0} aria-label={`${letter} ${text}`} onClick={() => setQuizChoice(letter)} className={`${picked ? 'bg-[#ecfdf5] border-[#10b981]' : 'bg-[#f8fafc] border-[#e2e8f0]'} border border-solid content-stretch flex items-center p-[9px] relative rounded-[4px] shrink-0 w-full`} data-name="Button">
+                        <div className="h-[20px] relative shrink-0 w-[28px]" data-name="Margin">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start pr-[8px] relative size-full">
+                            <div className={`${picked ? 'bg-[#059669]' : 'bg-[#e2e8f0]'} content-stretch flex items-center justify-center relative rounded-[9999px] shrink-0 size-[20px]`} data-name="Background">
+                              <div className={`[word-break:break-word] flex flex-col font-['Inter:Bold'] font-bold justify-center leading-[0] not-italic relative shrink-0 ${picked ? 'text-white' : 'text-[#334155]'} text-[11px] text-center whitespace-nowrap`}>
+                                <p className="leading-[16px]">{letter}</p>
+                              </div>
+                            </div>
                           </div>
                         </div>
-                      </div>
-                    </div>
-                    <div className="relative shrink-0" data-name="Container">
-                      <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start relative size-full">
-                        <div className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#334155] text-[12px] whitespace-nowrap">
-                          <p className="leading-[16px]">useTransition()</p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div data-action="quiz" role="button" tabIndex={0} aria-label={"B useOptimistic()"} className="bg-[#ecfdf5] border border-[#10b981] border-solid content-stretch flex items-center p-[9px] relative rounded-[4px] shrink-0 w-full" data-name="Button">
-                    <div className="h-[20px] relative shrink-0 w-[28px]" data-name="Margin">
-                      <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start pr-[8px] relative size-full">
-                        <div className="bg-[#059669] content-stretch flex items-center justify-center relative rounded-[9999px] shrink-0 size-[20px]" data-name="Background">
-                          <div className="[word-break:break-word] flex flex-col font-['Inter:Bold'] font-bold justify-center leading-[0] not-italic relative shrink-0 text-[11px] text-center text-white whitespace-nowrap">
-                            <p className="leading-[16px]">B</p>
+                        <div className="relative shrink-0" data-name="Container">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start relative size-full">
+                            <div className={`[word-break:break-word] flex flex-col ${picked ? "font-['Inter:Semi_Bold'] font-semibold text-[#022c22]" : "font-['Inter:Regular'] font-normal text-[#334155]"} justify-center leading-[0] not-italic relative shrink-0 text-[12px] whitespace-nowrap`}>
+                              <p className="leading-[16px]">{text}</p>
+                            </div>
                           </div>
                         </div>
-                      </div>
-                    </div>
-                    <div className="relative shrink-0" data-name="Container">
-                      <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start relative size-full">
-                        <div className="[word-break:break-word] flex flex-col font-['Inter:Semi_Bold'] font-semibold justify-center leading-[0] not-italic relative shrink-0 text-[#022c22] text-[12px] whitespace-nowrap">
-                          <p className="leading-[16px]">useOptimistic()</p>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="flex-[1_0_0] min-w-[10.5px] relative" data-name="Margin">
-                      <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-end min-w-[inherit] pl-[138.516px] relative size-full">
-                        <div className="h-[7.5px] relative shrink-0 w-[10.5px]" data-name="Container">
-                          <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/66f48.svg" />
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div data-action="quiz" role="button" tabIndex={0} aria-label={"C useDeferredValue()"} className="bg-[#f8fafc] border border-[#e2e8f0] border-solid content-stretch flex items-center p-[9px] relative rounded-[4px] shrink-0 w-full" data-name="Button">
-                    <div className="h-[20px] relative shrink-0 w-[28px]" data-name="Margin">
-                      <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start pr-[8px] relative size-full">
-                        <div className="bg-[#e2e8f0] content-stretch flex items-center justify-center relative rounded-[9999px] shrink-0 size-[20px]" data-name="Background">
-                          <div className="[word-break:break-word] flex flex-col font-['Inter:Bold'] font-bold justify-center leading-[0] not-italic relative shrink-0 text-[#334155] text-[11px] text-center whitespace-nowrap">
-                            <p className="leading-[16px]">C</p>
+                        {picked && letter === 'B' && (
+                          <div className="flex-[1_0_0] min-w-[10.5px] relative" data-name="Margin">
+                            <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-end min-w-[inherit] relative size-full">
+                              <div className="h-[7.5px] relative shrink-0 w-[10.5px]" data-name="Container">
+                                <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/66f48.svg" />
+                              </div>
+                            </div>
                           </div>
-                        </div>
+                        )}
                       </div>
-                    </div>
-                    <div className="relative shrink-0" data-name="Container">
-                      <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start relative size-full">
-                        <div className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#334155] text-[12px] whitespace-nowrap">
-                          <p className="leading-[16px]">useDeferredValue()</p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+                    )
+                  })}
                 </div>
               </div>
             </div>
             <div className="bg-gradient-to-t content-stretch flex flex-col from-[#020617] gap-[8px] items-start pb-[12px] pt-[32px] px-[16px] relative shrink-0 to-[rgba(15,23,42,0)] via-1/2 via-[rgba(15,23,42,0.8)] w-full" data-name="Background">
               <div className="content-stretch flex h-[12px] items-center relative shrink-0 w-full" data-name="Container">
                 <div className="bg-[#334155] content-stretch flex flex-[1_0_0] flex-col h-[6px] items-start justify-center min-w-px relative rounded-[9999px]" data-name="Background">
-                  <div className="bg-[#10b981] flex-[1_0_0] min-h-px relative rounded-[9999px] w-[412.5px]" data-name="Background">
+                  <div className="bg-[#10b981] flex-[1_0_0] min-h-px relative rounded-[9999px]" style={{ width: `${progressPct}%` }} data-name="Background">
                     <div className="-translate-y-1/2 absolute bg-white border-2 border-[#10b981] border-solid content-stretch flex flex-col items-end justify-center p-[2px] right-[-2px] rounded-[9999px] size-[18px] top-1/2" data-name="Background+Border">
                       <div className="bg-[rgba(255,255,255,0)] relative rounded-[9999px] shadow-[0px_4px_6px_-1px_rgba(0,0,0,0.1),0px_2px_4px_-2px_rgba(0,0,0,0.1)] shrink-0 size-[14px]" data-name="Overlay+Shadow" />
                     </div>
@@ -1021,22 +697,22 @@ export default function Lesson() {
               </div>
               <div className="content-stretch flex items-center justify-between relative shrink-0 w-full" data-name="Container">
                 <div className="content-stretch flex items-center relative shrink-0" data-name="Container">
-                  <div data-action="play" role="button" tabIndex={0} aria-label={"Pause"} className="h-[12.264px] relative shrink-0 w-[10.5px]" data-name="Button - Pause">
-                    <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/09a4e.svg" />
+                  <div data-action="play" role="button" tabIndex={0} aria-label={playing ? 'Tạm dừng' : 'Phát'} onClick={() => setPlaying(p => !p)} className="h-[12.264px] relative shrink-0 w-[10.5px] flex items-center justify-center text-white text-[11px]" data-name="Button - Pause">
+                    {playing ? <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/09a4e.svg" /> : '▶'}
                   </div>
                   <div className="content-stretch flex flex-col items-start pl-[14px] relative shrink-0" data-name="Button - Tua lại 10 giây:margin">
-                    <div data-action="rewind" role="button" tabIndex={0} aria-label={"Tua lại 10 giây"} className="h-[10.5px] relative shrink-0 w-[10.875px]" data-name="Button - Tua lại 10 giây">
+                    <div data-action="rewind" role="button" tabIndex={0} aria-label={"Tua lại 10 giây"} onClick={() => setTime(t => Math.max(0, t - 10))} className="h-[10.5px] relative shrink-0 w-[10.875px]" data-name="Button - Tua lại 10 giây">
                       <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/21317.svg" />
                     </div>
                   </div>
                   <div className="content-stretch flex flex-col items-start pl-[14px] relative shrink-0" data-name="Button - Tua tới 10 giây:margin">
-                    <div data-action="forward" role="button" tabIndex={0} aria-label={"Tua tới 10 giây"} className="h-[10.5px] relative shrink-0 w-[10.875px]" data-name="Button - Tua tới 10 giây">
+                    <div data-action="forward" role="button" tabIndex={0} aria-label={"Tua tới 10 giây"} onClick={() => setTime(t => Math.min(TOTAL_SECONDS, t + 10))} className="h-[10.5px] relative shrink-0 w-[10.875px]" data-name="Button - Tua tới 10 giây">
                       <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/05338.svg" />
                     </div>
                   </div>
                   <div className="content-stretch flex flex-col items-start pl-[14px] relative shrink-0" data-name="Margin">
                     <div className="[word-break:break-word] flex flex-col font-['JetBrains_Mono:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[#34d399] text-[12px] tracking-[0.3px] whitespace-nowrap">
-                      <p className="leading-[16px]">04:45 / 10:45</p>
+                      <p className="leading-[16px]">{formatClock(time)} / 10:45</p>
                     </div>
                   </div>
                 </div>
@@ -1045,11 +721,11 @@ export default function Lesson() {
                     <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/130f4.svg" />
                   </div>
                   <div className="content-stretch flex flex-col items-start pl-[16px] relative shrink-0" data-name="Button:margin">
-                    <div className="bg-[#1e293b] border border-[#475569] border-solid content-stretch flex flex-col items-center justify-center px-[9px] py-[3px] relative rounded-[4px] shrink-0" data-name="Button">
+                    <button type="button" onClick={() => setSpeed(s => (s === 2 ? 1 : s + 0.5))} className="bg-[#1e293b] border border-[#475569] border-solid content-stretch flex flex-col items-center justify-center px-[9px] py-[3px] relative rounded-[4px] shrink-0" data-name="Button">
                       <div className="[word-break:break-word] flex flex-col font-['JetBrains_Mono:Medium'] font-medium justify-center leading-[0] relative shrink-0 text-[#e2e8f0] text-[12px] text-center whitespace-nowrap">
-                        <p className="leading-[16px]">1.0x</p>
+                        <p className="leading-[16px]">{speed.toFixed(1)}x</p>
                       </div>
-                    </div>
+                    </button>
                   </div>
                   <div className="content-stretch flex flex-col items-start pl-[16px] relative shrink-0" data-name="Button - Cài đặt chất lượng:margin">
                     <div className="h-[12px] relative shrink-0 w-[11.304px]" data-name="Button - Cài đặt chất lượng">
@@ -1057,7 +733,7 @@ export default function Lesson() {
                     </div>
                   </div>
                   <div className="content-stretch flex flex-col items-start pl-[16px] relative shrink-0" data-name="Button - Toàn màn hình:margin">
-                    <div data-action="fullscreen" role="button" tabIndex={0} aria-label={"Toàn màn hình"} className="relative shrink-0 size-[10.5px]" data-name="Button - Toàn màn hình">
+                    <div data-action="fullscreen" role="button" tabIndex={0} aria-label={"Toàn màn hình"} onClick={toggleFullscreen} className="relative shrink-0 size-[10.5px]" data-name="Button - Toàn màn hình">
                       <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/f9bf7.svg" />
                     </div>
                   </div>
@@ -1066,31 +742,26 @@ export default function Lesson() {
             </div>
           </div>
         </div>
-        <div className="bg-white col-[10/span_3] content-stretch flex flex-col items-start justify-self-stretch overflow-auto relative row-1 self-start shrink-0" data-name="Aside">
+        <div className="bg-white col-[10/span_3] content-stretch flex flex-col h-[1025.94px] items-start justify-between justify-self-stretch overflow-auto relative row-1 self-start shrink-0" data-name="Aside">
           <div className="bg-[#f8fafc] border-[#e2e8f0] border-b border-solid content-stretch flex items-start pb-px relative shrink-0 w-full" data-name="Background+HorizontalBorder">
-            <div data-action="lesson-tab" role="button" tabIndex={0} aria-label={"Ghi chú"} className="bg-white border-[#059669] border-b-2 border-solid relative shrink-0" data-name="Button">
-              <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-center justify-center pb-[14px] pl-[57.91px] pr-[57.9px] pt-[12px] relative size-full">
-                <div className="[word-break:break-word] flex flex-col font-['Inter:Semi_Bold'] font-semibold justify-center leading-[0] not-italic relative shrink-0 text-[#065f46] text-[12px] text-center whitespace-nowrap">
-                  <p className="leading-[16px]">Ghi chú</p>
+            {[
+              ['notes', 'Ghi chú', 'pl-[57.91px] pr-[57.9px]'],
+              ['questions', 'Câu hỏi (3)', 'pl-[48.23px] pr-[48.25px]'],
+              ['discuss', 'Trao đổi', 'px-[56.47px]']
+            ].map(([id, label, pad]) => {
+              const active = sideTab === id
+              return (
+                <div key={id} data-action="lesson-tab" role="button" tabIndex={0} aria-label={label} onClick={() => setSideTab(id)} className={`${active ? 'bg-white border-[#059669]' : 'border-[rgba(0,0,0,0)]'} border-b-2 border-solid relative shrink-0`} data-name="Button">
+                  <div className={`bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-center justify-center pb-[14px] pt-[12px] ${pad} relative size-full`}>
+                    <div className={`[word-break:break-word] flex flex-col font-['Inter:Semi_Bold'] font-semibold justify-center leading-[0] not-italic relative shrink-0 ${active ? 'text-[#065f46]' : 'text-[#64748b]'} text-[12px] text-center whitespace-nowrap`}>
+                      <p className="leading-[16px]">{label}</p>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </div>
-            <div data-action="lesson-tab" role="button" tabIndex={0} aria-label={"Câu hỏi (3)"} className="border-[rgba(0,0,0,0)] border-b-2 border-solid relative shrink-0" data-name="Button">
-              <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-center justify-center pb-[14px] pl-[48.23px] pr-[48.25px] pt-[12px] relative size-full">
-                <div className="[word-break:break-word] flex flex-col font-['Inter:Semi_Bold'] font-semibold justify-center leading-[0] not-italic relative shrink-0 text-[#64748b] text-[12px] text-center whitespace-nowrap">
-                  <p className="leading-[16px]">Câu hỏi (3)</p>
-                </div>
-              </div>
-            </div>
-            <div data-action="lesson-tab" role="button" tabIndex={0} aria-label={"Trao đổi"} className="border-[rgba(0,0,0,0)] border-b-2 border-solid relative shrink-0" data-name="Button">
-              <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-center justify-center pb-[14px] pt-[12px] px-[56.47px] relative size-full">
-                <div className="[word-break:break-word] flex flex-col font-['Inter:Semi_Bold'] font-semibold justify-center leading-[0] not-italic relative shrink-0 text-[#64748b] text-[12px] text-center whitespace-nowrap">
-                  <p className="leading-[16px]">Trao đổi</p>
-                </div>
-              </div>
-            </div>
+              )
+            })}
           </div>
-          <div className="bg-white content-stretch flex flex-col items-start pb-[288.44px] pt-[16px] px-[16px] relative shrink-0 w-full" data-name="Background">
+          <div className="bg-white content-stretch flex flex-[1_0_0] flex-col items-start overflow-auto pb-[24px] pt-[16px] px-[16px] relative shrink-0 w-full" data-name="Background">
             <div className="content-stretch flex flex-col gap-[2px] items-start relative shrink-0 w-full" data-name="Container">
               <div className="content-stretch flex items-center justify-between relative shrink-0 w-full" data-name="Heading 3">
                 <div className="content-stretch flex flex-col items-start relative shrink-0" data-name="Container">
@@ -1100,7 +771,7 @@ export default function Lesson() {
                 </div>
                 <div className="content-stretch flex flex-col items-start relative shrink-0" data-name="Container">
                   <div className="[word-break:break-word] flex flex-col font-['JetBrains_Mono:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[#64748b] text-[11px] whitespace-nowrap">
-                    <p className="leading-[16px]">Auto-sync @ 04:45</p>
+                    <p className="leading-[16px]">Auto-sync @ {formatClock(time)}</p>
                   </div>
                 </div>
               </div>
@@ -1151,7 +822,7 @@ export default function Lesson() {
                           <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start pl-[4px] relative size-full">
                             <div className="content-stretch flex flex-col items-center relative shrink-0" data-name="Container">
                               <div className="[word-break:break-word] flex flex-col font-['JetBrains_Mono:Medium'] font-medium justify-center leading-[0] relative shrink-0 text-[#047857] text-[11px] text-center whitespace-nowrap">
-                                <p className="leading-[16px]">@ 04:45</p>
+                                <p className="leading-[16px]">@ {formatClock(time)}</p>
                               </div>
                             </div>
                           </div>
@@ -1184,7 +855,7 @@ export default function Lesson() {
                         </div>
                       </div>
                     </div>
-                    <div data-action="save-note" role="button" tabIndex={0} aria-label={"Đăng"} className="bg-[#059669] drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)] relative rounded-[4px] shrink-0" data-name="Button">
+                    <div data-action="save-note" role="button" tabIndex={0} aria-label={"Đăng"} onClick={handleSaveNote} className="bg-[#059669] drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)] relative rounded-[4px] shrink-0" data-name="Button">
                       <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-center justify-center px-[16px] py-[6px] relative size-full">
                         <div className="[word-break:break-word] flex flex-col font-['Inter:Bold'] font-bold justify-center leading-[0] not-italic relative shrink-0 text-[12px] text-center text-white whitespace-nowrap">
                           <p className="leading-[16px]">Đăng</p>
@@ -1195,163 +866,131 @@ export default function Lesson() {
                 </div>
               </div>
             </div>
-            <div className="content-stretch flex flex-col items-start pt-[16px] relative shrink-0 w-full" data-name="Margin">
-              <div className="content-stretch flex flex-col gap-[12px] items-start pt-[8px] relative shrink-0 w-full" data-name="Container">
-                <div className="content-stretch flex items-center justify-between relative shrink-0 w-full" data-name="Container">
-                  <div className="content-stretch flex flex-col items-start relative shrink-0" data-name="Container">
-                    <div className="[word-break:break-word] flex flex-col font-['Inter:Bold'] font-bold justify-center leading-[0] not-italic relative shrink-0 text-[#475569] text-[12px] tracking-[0.6px] uppercase whitespace-nowrap">
-                      <p className="leading-[16px]">GHI CHÚ ĐÃ LƯU - 2</p>
-                    </div>
+            {sideTab === 'questions' && (
+              <div className="flex flex-col gap-[10px] pt-[16px] w-full text-[12px] text-[#334155]">
+                <p className="font-bold text-[#475569] uppercase tracking-[0.6px]">CÂU HỎI TRONG BÀI HỌC (3)</p>
+                {[
+                  ['01:20', 'Tại sao không dùng useState thay cho useOptimistic?'],
+                  ['04:45', 'Hàm nào cho phép hiển thị giá trị dự kiến trước khi Server Action xong?'],
+                  ['07:15', 'Làm sao xử lý lỗi khi optimistic update thất bại?']
+                ].map(([stamp, q]) => (
+                  <div key={stamp} className="p-[12px] rounded-[8px] border border-[#e2e8f0] bg-[#f8fafc] flex flex-col gap-[6px]">
+                    <span className="text-[#047857] font-['JetBrains_Mono:Medium'] text-[11px]">Mốc {stamp}</span>
+                    <p className="font-medium text-[#0f172a]">{q}</p>
                   </div>
-                  <div className="h-[10.5px] relative shrink-0 w-[13.315px]" data-name="Container">
-                    <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/238de.svg" />
-                  </div>
-                </div>
-                <div className="bg-[#f8fafc] border border-[#e2e8f0] border-solid content-stretch flex flex-col gap-[6px] items-start p-[13px] relative rounded-[8px] shrink-0 w-full" data-name="Background+Border">
-                  <div className="relative shrink-0 w-full" data-name="Container">
-                    <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-center justify-between relative size-full">
-                      <div className="bg-[#d1fae5] border border-[#a7f3d0] border-solid content-stretch flex gap-[4px] items-center px-[9px] py-[3px] relative rounded-[4px] shrink-0" data-name="Background+Border">
-                        <div className="h-[7.884px] relative shrink-0 w-[6.75px]" data-name="Container">
-                          <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/4bf8c.svg" />
-                        </div>
-                        <div className="[word-break:break-word] flex flex-col font-['JetBrains_Mono:Medium'] font-medium justify-center leading-[0] relative shrink-0 text-[#047857] text-[11px] whitespace-nowrap">
-                          <p className="leading-[16.5px]">01:45</p>
-                        </div>
-                      </div>
-                      <div className="content-stretch flex items-center relative shrink-0" data-name="Container">
-                        <div className="h-[19.906px] relative shrink-0 w-[11.906px]" data-name="Button - Sửa ghi chú">
-                          <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/7e8ad.svg" />
-                        </div>
-                        <div className="content-stretch flex flex-col items-start pl-[8px] relative shrink-0" data-name="Button - Xóa ghi chú:margin">
-                          <div className="h-[20px] relative shrink-0 w-[10.5px]" data-name="Button - Xóa ghi chú">
-                            <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/64c98.svg" />
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="relative shrink-0 w-full" data-name="Container">
-                    <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start relative size-full">
-                      <div className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#334155] text-[12px] w-full">
-                        <p className="leading-[18px] mb-0">Cần chú ý cơ chế rollback tự động khi server trả về lỗi, đảm bảo tính nhất</p>
-                        <p className="leading-[18px]">quán dữ liệu người dùng.</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div className="bg-[#f8fafc] border border-[#e2e8f0] border-solid content-stretch flex flex-col gap-[6px] items-start p-[13px] relative rounded-[8px] shrink-0 w-full" data-name="Background+Border">
-                  <div className="relative shrink-0 w-full" data-name="Container">
-                    <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-center justify-between relative size-full">
-                      <div className="bg-[#d1fae5] border border-[#a7f3d0] border-solid content-stretch flex gap-[4px] items-center px-[9px] py-[3px] relative rounded-[4px] shrink-0" data-name="Background+Border">
-                        <div className="h-[7.884px] relative shrink-0 w-[6.75px]" data-name="Container">
-                          <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/4bf8c.svg" />
-                        </div>
-                        <div className="[word-break:break-word] flex flex-col font-['JetBrains_Mono:Medium'] font-medium justify-center leading-[0] relative shrink-0 text-[#047857] text-[11px] whitespace-nowrap">
-                          <p className="leading-[16.5px]">02:35</p>
-                        </div>
-                      </div>
-                      <div className="content-stretch flex items-center relative shrink-0" data-name="Container">
-                        <div className="h-[19.906px] relative shrink-0 w-[11.906px]" data-name="Button - Sửa ghi chú">
-                          <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/7e8ad.svg" />
-                        </div>
-                        <div className="content-stretch flex flex-col items-start pl-[8px] relative shrink-0" data-name="Button - Xóa ghi chú:margin">
-                          <div className="h-[20px] relative shrink-0 w-[10.5px]" data-name="Button - Xóa ghi chú">
-                            <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/64c98.svg" />
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="relative shrink-0 w-full" data-name="Container">
-                    <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start relative size-full">
-                      <div className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#334155] text-[12px] w-full">
-                        <p className="leading-[18px] mb-0">Cách kết hợp useTransition với Server Actions để bắt trạng thái isPending</p>
-                        <p className="leading-[18px]">chính xác.</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                ))}
               </div>
-            </div>
-            <div className="content-stretch flex flex-col items-start pt-[16px] relative shrink-0 w-full" data-name="Margin">
-              <div className="border-[#e2e8f0] border-solid border-t content-stretch flex flex-col gap-[8px] items-start pt-[17px] relative shrink-0 w-full" data-name="HorizontalBorder">
-                <div className="relative shrink-0 w-full" data-name="Container">
-                  <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-center justify-between relative size-full">
-                    <div className="content-stretch flex flex-col items-start relative shrink-0" data-name="Container">
-                      <div className="[word-break:break-word] flex flex-col font-['Inter:Bold'] font-bold justify-center leading-[0] not-italic relative shrink-0 text-[#475569] text-[12px] tracking-[0.6px] uppercase whitespace-nowrap">
-                        <p className="leading-[16px]">TRAO ĐỔI CỘNG ĐỒNG GẦN ĐÂY</p>
+            )}
+            {sideTab !== 'questions' && (
+              <>
+                <div className="content-stretch flex flex-col items-start pt-[16px] relative shrink-0 w-full" data-name="Margin">
+                  <div className="content-stretch flex flex-col gap-[12px] items-start pt-[8px] relative shrink-0 w-full" data-name="Container">
+                    <div className="content-stretch flex items-center justify-between relative shrink-0 w-full" data-name="Container">
+                      <div className="content-stretch flex flex-col items-start relative shrink-0" data-name="Container">
+                        <div className="[word-break:break-word] flex flex-col font-['Inter:Bold'] font-bold justify-center leading-[0] not-italic relative shrink-0 text-[#475569] text-[12px] tracking-[0.6px] uppercase whitespace-nowrap">
+                          <p className="leading-[16px]">GHI CHÚ ĐÃ LƯU - {notes.length}</p>
+                        </div>
+                      </div>
+                      <div className="h-[10.5px] relative shrink-0 w-[13.315px]" data-name="Container">
+                        <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/238de.svg" />
                       </div>
                     </div>
-                    <div className="bg-[#ecfdf5] border border-[#a7f3d0] border-solid content-stretch flex flex-col items-start px-[9px] py-[3px] relative rounded-[4px] shrink-0" data-name="Background+Border">
-                      <div className="[word-break:break-word] flex flex-col font-['Inter:Semi_Bold'] font-semibold justify-center leading-[0] not-italic relative shrink-0 text-[#047857] text-[10px] tracking-[0.6px] uppercase whitespace-nowrap">
-                        <p className="leading-[16px]">TRỰC TUYẾN (14)</p>
+                    {notes.map(n => (
+                      <div key={n.id} className="bg-[#f8fafc] border border-[#e2e8f0] border-solid content-stretch flex flex-col gap-[6px] items-start p-[13px] relative rounded-[8px] shrink-0 w-full" data-name="Background+Border">
+                        <div className="relative shrink-0 w-full" data-name="Container">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-center justify-between relative size-full">
+                            <button type="button" onClick={() => setTime(n.seconds)} className="bg-[#d1fae5] border border-[#a7f3d0] border-solid content-stretch flex gap-[4px] items-center px-[9px] py-[3px] relative rounded-[4px] shrink-0" data-name="Background+Border">
+                              <div className="h-[7.884px] relative shrink-0 w-[6.75px]" data-name="Container">
+                                <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/4bf8c.svg" />
+                              </div>
+                              <div className="[word-break:break-word] flex flex-col font-['JetBrains_Mono:Medium'] font-medium justify-center leading-[0] relative shrink-0 text-[#047857] text-[11px] whitespace-nowrap">
+                                <p className="leading-[16.5px]">{n.stamp}</p>
+                              </div>
+                            </button>
+                            <div className="content-stretch flex items-center relative shrink-0" data-name="Container">
+                              <button type="button" aria-label="Xóa ghi chú" onClick={() => setNotes(prev => prev.filter(x => x.id !== n.id))} className="h-[20px] relative shrink-0 w-[10.5px]" data-name="Button - Xóa ghi chú">
+                                <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/64c98.svg" />
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="relative shrink-0 w-full" data-name="Container">
+                          <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start relative size-full">
+                            <div className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal justify-center leading-[18px] not-italic relative shrink-0 text-[#334155] text-[12px] w-full">
+                              <p>{n.text}</p>
+                            </div>
+                          </div>
+                        </div>
                       </div>
-                    </div>
+                    ))}
                   </div>
                 </div>
-                <div className="bg-[#f8fafc] border border-[#e2e8f0] border-solid relative rounded-[8px] shrink-0 w-full" data-name="Background+Border">
-                  <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col gap-[6px] items-start p-[11px] relative size-full">
+                <div className="content-stretch flex flex-col items-start pt-[16px] relative shrink-0 w-full" data-name="Margin">
+                  <div className="border-[#e2e8f0] border-solid border-t content-stretch flex flex-col gap-[8px] items-start pt-[17px] relative shrink-0 w-full" data-name="HorizontalBorder">
                     <div className="relative shrink-0 w-full" data-name="Container">
-                      <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-center relative size-full">
-                        <div className="bg-[#059669] content-stretch flex items-center justify-center relative rounded-[9999px] shrink-0 size-[20px]" data-name="Background">
-                          <div className="[word-break:break-word] flex flex-col font-['Inter:Bold'] font-bold justify-center leading-[0] not-italic relative shrink-0 text-[10px] text-center text-white whitespace-nowrap">
-                            <p className="leading-[16px]">A</p>
+                      <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-center justify-between relative size-full">
+                        <div className="content-stretch flex flex-col items-start relative shrink-0" data-name="Container">
+                          <div className="[word-break:break-word] flex flex-col font-['Inter:Bold'] font-bold justify-center leading-[0] not-italic relative shrink-0 text-[#475569] text-[12px] tracking-[0.6px] uppercase whitespace-nowrap">
+                            <p className="leading-[16px]">TRAO ĐỔI CỘNG ĐỒNG GẦN ĐÂY</p>
                           </div>
                         </div>
-                        <div className="content-stretch flex flex-col items-start pl-[8px] relative shrink-0" data-name="Margin">
-                          <div className="[word-break:break-word] flex flex-col font-['Inter:Semi_Bold'] font-semibold justify-center leading-[0] not-italic relative shrink-0 text-[#0f172a] text-[12px] whitespace-nowrap">
-                            <p className="leading-[16px]">Nguyễn Hoàng Long</p>
-                          </div>
-                        </div>
-                        <div className="content-stretch flex flex-col items-start pl-[8px] relative shrink-0" data-name="Margin">
-                          <div className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#94a3b8] text-[10px] whitespace-nowrap">
-                            <p className="leading-[16px]">10 phút trước</p>
+                        <div className="bg-[#ecfdf5] border border-[#a7f3d0] border-solid content-stretch flex flex-col items-start px-[9px] py-[3px] relative rounded-[4px] shrink-0" data-name="Background+Border">
+                          <div className="[word-break:break-word] flex flex-col font-['Inter:Semi_Bold'] font-semibold justify-center leading-[0] not-italic relative shrink-0 text-[#047857] text-[10px] tracking-[0.6px] uppercase whitespace-nowrap">
+                            <p className="leading-[16px]">TRỰC TUYẾN (14)</p>
                           </div>
                         </div>
                       </div>
                     </div>
-                    <div className="relative shrink-0 w-full" data-name="Container">
-                      <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start relative size-full">
-                        <div className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#334155] text-[11px] w-full">
-                          <p className="leading-[16px] mb-0">Có ai thử dùng React 19 useOptimistic với form có upload ảnh lớn chưa ạ? Có bị</p>
-                          <p className="leading-[16px]">lag bộ nhớ không?</p>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="relative shrink-0 w-full" data-name="Container">
-                      <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-center pt-[4px] relative size-full">
-                        <div className="content-stretch flex items-center relative shrink-0" data-name="Button">
-                          <div className="h-[9.623px] relative shrink-0 w-[11px]" data-name="Container">
-                            <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/445d2.svg" />
-                          </div>
-                          <div className="content-stretch flex flex-col items-start pl-[4px] relative shrink-0" data-name="Margin">
-                            <div className="content-stretch flex flex-col items-center relative shrink-0" data-name="Container">
-                              <div className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#64748b] text-[11px] text-center whitespace-nowrap">
-                                <p className="leading-[16px]">12</p>
+                    {comments.map(c => (
+                      <div key={c.id} className="bg-[#f8fafc] border border-[#e2e8f0] border-solid relative rounded-[8px] shrink-0 w-full" data-name="Background+Border">
+                        <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col gap-[6px] items-start p-[11px] relative size-full">
+                          <div className="relative shrink-0 w-full" data-name="Container">
+                            <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-center relative size-full">
+                              <div className="bg-[#059669] content-stretch flex items-center justify-center relative rounded-[9999px] shrink-0 size-[20px]" data-name="Background">
+                                <div className="[word-break:break-word] flex flex-col font-['Inter:Bold'] font-bold justify-center leading-[0] not-italic relative shrink-0 text-[10px] text-center text-white whitespace-nowrap">
+                                  <p className="leading-[16px]">{c.initial}</p>
+                                </div>
+                              </div>
+                              <div className="content-stretch flex flex-col items-start pl-[8px] relative shrink-0" data-name="Margin">
+                                <div className="[word-break:break-word] flex flex-col font-['Inter:Semi_Bold'] font-semibold justify-center leading-[0] not-italic relative shrink-0 text-[#0f172a] text-[12px] whitespace-nowrap">
+                                  <p className="leading-[16px]">{c.author}</p>
+                                </div>
+                              </div>
+                              <div className="content-stretch flex flex-col items-start pl-[8px] relative shrink-0" data-name="Margin">
+                                <div className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#94a3b8] text-[10px] whitespace-nowrap">
+                                  <p className="leading-[16px]">{c.ago}</p>
+                                </div>
                               </div>
                             </div>
                           </div>
-                        </div>
-                        <div className="content-stretch flex flex-col items-start pl-[16px] relative shrink-0" data-name="Button:margin">
-                          <div className="content-stretch flex items-center relative shrink-0" data-name="Button">
-                            <div className="h-[9.623px] relative shrink-0 w-[11px]" data-name="Container">
-                              <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/a4e60.svg" />
+                          <div className="relative shrink-0 w-full" data-name="Container">
+                            <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start relative size-full">
+                              <div className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal justify-center leading-[16px] not-italic relative shrink-0 text-[#334155] text-[11px] w-full">
+                                <p>{c.text}</p>
+                              </div>
                             </div>
                           </div>
-                        </div>
-                        <div className="content-stretch flex flex-col items-start pl-[16px] relative shrink-0" data-name="Button:margin">
-                          <div className="content-stretch flex flex-col items-center justify-center relative shrink-0" data-name="Button">
-                            <div className="[word-break:break-word] flex flex-col font-['Inter:Semi_Bold'] font-semibold justify-center leading-[0] not-italic relative shrink-0 text-[#047857] text-[11px] text-center whitespace-nowrap">
-                              <p className="leading-[16px]">Trả lời</p>
+                          <div className="relative shrink-0 w-full" data-name="Container">
+                            <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-center pt-[4px] relative size-full">
+                              <button type="button" onClick={() => setComments(prev => prev.map(x => x.id === c.id ? { ...x, likes: x.likes + 1 } : x))} className="content-stretch flex items-center relative shrink-0" data-name="Button">
+                                <div className="h-[9.623px] relative shrink-0 w-[11px]" data-name="Container">
+                                  <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/445d2.svg" />
+                                </div>
+                                <div className="content-stretch flex flex-col items-start pl-[4px] relative shrink-0" data-name="Margin">
+                                  <div className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#64748b] text-[11px] text-center whitespace-nowrap">
+                                    <p className="leading-[16px]">{c.likes}</p>
+                                  </div>
+                                </div>
+                              </button>
                             </div>
                           </div>
                         </div>
                       </div>
-                    </div>
+                    ))}
                   </div>
                 </div>
-              </div>
-            </div>
+              </>
+            )}
           </div>
           <div className="bg-[#f8fafc] border-[#e2e8f0] border-solid border-t content-stretch flex flex-col items-start pb-[12px] pt-[13px] px-[12px] relative shrink-0 w-full" data-name="Background+HorizontalBorder">
             <div className="relative shrink-0 w-full" data-name="Container">
@@ -1366,7 +1005,7 @@ export default function Lesson() {
                   </div>
                 <FieldControl field={"discussion"} label={"Thảo luận cùng giảng viên & học viên..."} hint={"Thảo luận cùng giảng viên & học viên..."} /></div>
                 <div className="content-stretch flex flex-col items-start pl-[8px] relative shrink-0" data-name="Button:margin">
-                  <div data-action="send-comment" role="button" tabIndex={0} aria-label={"Gửi"} className="bg-[#059669] border border-[#059669] border-solid content-stretch flex flex-col items-center justify-center px-[13px] py-[7px] relative rounded-[8px] shrink-0" data-name="Button">
+                  <div data-action="send-comment" role="button" tabIndex={0} aria-label={"Gửi"} onClick={handleSendComment} className="bg-[#059669] border border-[#059669] border-solid content-stretch flex flex-col items-center justify-center px-[13px] py-[7px] relative rounded-[8px] shrink-0" data-name="Button">
                     <div className="[word-break:break-word] flex flex-col font-['Inter:Bold'] font-bold justify-center leading-[0] not-italic relative shrink-0 text-[12px] text-center text-white whitespace-nowrap">
                       <p className="leading-[16px]">Gửi</p>
                     </div>
@@ -1377,10 +1016,7 @@ export default function Lesson() {
           </div>
         </div>
       </div>
-      <div className="absolute content-stretch flex flex-col items-center left-0 top-0 w-[1920px]" style={{ backgroundImage: "linear-gradient(90deg, rgb(11, 21, 16) 0%, rgb(11, 21, 16) 100%), linear-gradient(90deg, rgb(255, 255, 255) 0%, rgb(255, 255, 255) 100%)" }} data-name="HEADER">
-        <Component1920PxDesktopContainerCanvasFrame className="h-[137px] relative shrink-0 w-[1920px]" />
-      </div>
-      <Footer className="absolute border-[#355e3b] border-solid border-t content-stretch flex flex-col items-start left-0 pt-px top-[1209px] w-[1910px]" />
+      <Footer />
     </div>
   );
 }

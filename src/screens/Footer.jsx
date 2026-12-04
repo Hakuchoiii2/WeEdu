@@ -2,13 +2,13 @@ import { FieldControl } from '../controls.jsx'
 
 export default function Footer() {
   return (
-    <div className="border-[#355e3b] border-solid border-t content-stretch flex flex-col items-start pt-px relative size-full" style={{ backgroundImage: "linear-gradient(90deg, rgb(1, 50, 32) 0%, rgb(1, 50, 32) 100%), linear-gradient(90deg, rgb(11, 21, 16) 0%, rgb(11, 21, 16) 100%), linear-gradient(90deg, rgb(255, 255, 255) 0%, rgb(255, 255, 255) 100%)" }} data-name="FOOTER">
+    <footer className="border-[#355e3b] border-solid border-t content-stretch flex flex-col items-start pt-px relative shrink-0 w-[1920px]" style={{ backgroundImage: "linear-gradient(90deg, rgb(1, 50, 32) 0%, rgb(1, 50, 32) 100%), linear-gradient(90deg, rgb(11, 21, 16) 0%, rgb(11, 21, 16) 100%), linear-gradient(90deg, rgb(255, 255, 255) 0%, rgb(255, 255, 255) 100%)" }} data-name="FOOTER">
       <div className="max-w-[1920px] relative shrink-0 w-full" data-name="Outer Container constrained to 1920px with explicit 120px horizontal padding on large screens">
         <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start max-w-[inherit] px-[120px] py-[40px] relative size-full">
           <div className="gap-x-[40px] gap-y-[40px] grid grid-cols-[repeat(12,minmax(0,1fr))] grid-rows-[_272.25px] pb-[32px] relative shrink-0 w-full" data-name="Top Section: 4-Column Main Grid">
             <div className="col-[1/span_4] content-stretch flex flex-col items-start justify-between justify-self-stretch relative row-1 self-start shrink-0" data-name="Column 1: Brand Info & Support (Span 4 cols)">
               <div className="content-stretch flex flex-col gap-[16px] items-start relative shrink-0 w-full" data-name="Container">
-                <div data-action="home" role="button" tabIndex={0} aria-label={"Link - WeEdu Trang chủ → WeEdu Logo"} className="h-[68px] max-h-[72px] max-w-[533.3300170898438px] relative shrink-0 w-[120.88px]" data-name="Link - WeEdu Trang chủ → WeEdu Logo">
+                <div data-action="home" role="button" tabIndex={0} aria-label={"Link - WeEdu Trang chủ → WeEdu Logo"} className="h-[88px] max-h-[92px] max-w-[156.44px] relative shrink-0 w-[156.44px]" data-name="Link - WeEdu Trang chủ → WeEdu Logo">
                   <div className="absolute inset-0 overflow-hidden pointer-events-none">
                     <img alt="" className="absolute h-[99.99%] left-0 max-w-none top-0 w-full" src="/assets/30160.png" />
                   </div>
@@ -43,27 +43,27 @@ export default function Footer() {
                     </div>
                   </div>
                   <div className="content-stretch flex items-center relative shrink-0 w-full" data-name="Container">
-                    <div className="bg-[rgba(1,40,26,0.5)] border border-[#355e3b] border-solid content-stretch flex items-center justify-center p-px relative rounded-[9999px] shrink-0 size-[36px]" data-name="Link - Facebook">
+                    <div data-action="social" role="button" tabIndex={0} aria-label="Facebook WeEdu" className="footer-social bg-[rgba(1,40,26,0.5)] border border-[#355e3b] border-solid content-stretch flex items-center justify-center p-px relative rounded-[9999px] shrink-0 size-[36px]" data-name="Link - Facebook">
                       <div className="relative shrink-0 size-[16px]" data-name="SVG">
                         <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/6a4d1.svg" />
                       </div>
                     </div>
                     <div className="content-stretch flex flex-col h-[36px] items-start pl-[12px] relative shrink-0 w-[48px]" data-name="Link - YouTube:margin">
-                      <div className="bg-[rgba(1,40,26,0.5)] border border-[#355e3b] border-solid content-stretch flex items-center justify-center p-px relative rounded-[9999px] shrink-0 size-[36px]" data-name="Link - YouTube">
+                      <div data-action="social" role="button" tabIndex={0} aria-label="YouTube WeEdu" className="footer-social bg-[rgba(1,40,26,0.5)] border border-[#355e3b] border-solid content-stretch flex items-center justify-center p-px relative rounded-[9999px] shrink-0 size-[36px]" data-name="Link - YouTube">
                         <div className="relative shrink-0 size-[16px]" data-name="SVG">
                           <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/411cb.svg" />
                         </div>
                       </div>
                     </div>
                     <div className="content-stretch flex flex-col h-[36px] items-start pl-[12px] relative shrink-0 w-[48px]" data-name="LinkedIn:margin">
-                      <div className="bg-[rgba(1,40,26,0.5)] border border-[#355e3b] border-solid content-stretch flex items-center justify-center p-px relative rounded-[9999px] shrink-0 size-[36px]" data-name="LinkedIn">
+                      <div data-action="social" role="button" tabIndex={0} aria-label="LinkedIn WeEdu" className="footer-social bg-[rgba(1,40,26,0.5)] border border-[#355e3b] border-solid content-stretch flex items-center justify-center p-px relative rounded-[9999px] shrink-0 size-[36px]" data-name="LinkedIn">
                         <div className="relative shrink-0 size-[16px]" data-name="SVG">
                           <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/87040.svg" />
                         </div>
                       </div>
                     </div>
                     <div className="content-stretch flex flex-col h-[36px] items-start pl-[12px] relative shrink-0 w-[48px]" data-name="Link - GitHub:margin">
-                      <div className="bg-[rgba(1,40,26,0.5)] border border-[#355e3b] border-solid content-stretch flex items-center justify-center p-px relative rounded-[9999px] shrink-0 size-[36px]" data-name="Link - GitHub">
+                      <div data-action="social" role="button" tabIndex={0} aria-label="GitHub WeEdu" className="footer-social bg-[rgba(1,40,26,0.5)] border border-[#355e3b] border-solid content-stretch flex items-center justify-center p-px relative rounded-[9999px] shrink-0 size-[36px]" data-name="Link - GitHub">
                         <div className="relative shrink-0 size-[16px]" data-name="SVG">
                           <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/ca45d.svg" />
                         </div>
@@ -217,6 +217,6 @@ export default function Footer() {
           </div>
         </div>
       </div>
-    </div>
+    </footer>
   );
 }

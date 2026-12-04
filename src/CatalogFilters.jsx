@@ -19,7 +19,7 @@ export function FilterMenu({title,options,value,onChange}){
   return ()=>document.removeEventListener('pointerdown',outside)
  },[open])
  return <div className="filter-menu" ref={root} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setOpen(false)}} onKeyDown={e=>{if(e.key==='Escape'){setOpen(false);trigger.current.focus()}}}>
-  <button ref={trigger} aria-expanded={open} onClick={()=>setOpen(!open)}>{title}: {options[value]} <span aria-hidden="true">⌄</span></button>
+  <button ref={trigger} aria-expanded={open} onClick={()=>setOpen(!open)}>{title}: {options[value]} <span aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></span></button>
   {open&&<div className="filter-options" role="group" aria-label={title}>{options.map((text,i)=><button key={text} aria-pressed={value===i} onClick={()=>{onChange(i);setOpen(false);trigger.current.focus()}}>{text}</button>)}</div>}
  </div>
 }

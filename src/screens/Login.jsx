@@ -2,8 +2,8 @@ import { FieldControl } from '../controls.jsx'
 
 export default function Login() {
   return (
-    <div className="bg-white border border-[#e2e8f0] border-solid content-stretch flex flex-col gap-[24px] items-start p-[33px] relative size-full" data-name="[LIGHT] Đăng nhập">
-      <div className="absolute bg-[rgba(255,255,255,0)] bottom-[-1px] left-[-1px] shadow-[0px_20px_25px_-5px_rgba(0,0,0,0.1),0px_8px_10px_-6px_rgba(0,0,0,0.1)] top-[-1px] w-[460px]" data-name="STANDALONE LOGIN MODAL CARD COMPONENT:shadow" />
+    <div className="bg-white border border-[#e2e8f0] border-solid content-stretch flex flex-col gap-[24px] items-start p-[33px] relative rounded-[22px] size-full" data-name="[LIGHT] Đăng nhập">
+      <div className="absolute bg-[rgba(255,255,255,0)] bottom-[-1px] left-[-1px] rounded-[22px] shadow-[0px_20px_25px_-5px_rgba(0,0,0,0.1),0px_8px_10px_-6px_rgba(0,0,0,0.1)] top-[-1px] w-[460px] pointer-events-none" data-name="STANDALONE LOGIN MODAL CARD COMPONENT:shadow" />
       <div className="relative shrink-0 w-full" data-name="Modal Header">
         <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-start justify-between relative size-full">
           <div className="content-stretch flex flex-col gap-[6px] items-start relative shrink-0" data-name="Container">
@@ -18,7 +18,7 @@ export default function Login() {
               </div>
             </div>
           </div>
-          <button data-action="close" type="button" aria-label={"Đóng modal"} className="bg-[#f1f5f9] content-stretch cursor-pointer flex items-center justify-center relative shrink-0 size-[32px]" data-name="Button - Đóng modal">
+          <button data-action="close" type="button" aria-label={"Đóng modal"} className="bg-[#f1f5f9] content-stretch cursor-pointer flex items-center justify-center relative rounded-[8px] shrink-0 size-[32px]" data-name="Button - Đóng modal">
             <div className="relative shrink-0 size-[20px]" data-name="SVG">
               <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/59249.svg" />
             </div>
@@ -89,7 +89,7 @@ export default function Login() {
       </div>
       <div className="relative shrink-0 w-full" data-name="Social Login Buttons (Google, Facebook, GitHub)">
         <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex gap-[10px] items-start relative size-full">
-          <div data-action="social" role="button" tabIndex={0} aria-label={"Google"} className="bg-white border border-[#e2e8f0] border-solid content-stretch flex gap-[6px] h-[40px] items-center justify-center pl-[30.83px] pr-[30.85px] py-px relative shrink-0" data-name="Button - Google">
+          <div data-action="social" role="button" tabIndex={0} aria-label={"Google"} className="bg-white border border-[#e2e8f0] border-solid content-stretch flex gap-[6px] h-[40px] items-center justify-center pl-[30.83px] pr-[30.85px] py-px relative rounded-[10px] shrink-0" data-name="Button - Google">
             <div className="relative shrink-0 size-[16px]" data-name="SVG">
               <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/a82cd.svg" />
             </div>
@@ -101,7 +101,7 @@ export default function Login() {
               </div>
             </div>
           </div>
-          <div data-action="social" role="button" tabIndex={0} aria-label={"Facebook"} className="bg-white border border-[#e2e8f0] border-solid content-stretch flex gap-[6px] h-[40px] items-center justify-center px-[23.22px] py-px relative shrink-0" data-name="Button - Facebook">
+          <div data-action="social" role="button" tabIndex={0} aria-label={"Facebook"} className="bg-white border border-[#e2e8f0] border-solid content-stretch flex gap-[6px] h-[40px] items-center justify-center px-[23.22px] py-px relative rounded-[10px] shrink-0" data-name="Button - Facebook">
             <div className="relative shrink-0 size-[16px]" data-name="SVG">
               <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/1bd36.svg" />
             </div>
@@ -113,7 +113,7 @@ export default function Login() {
               </div>
             </div>
           </div>
-          <div data-action="social" role="button" tabIndex={0} aria-label={"GitHub"} className="bg-white border border-[#e2e8f0] border-solid content-stretch flex gap-[6px] h-[40px] items-center justify-center pl-[31.48px] pr-[31.51px] py-px relative shrink-0" data-name="Button - GitHub">
+          <div data-action="social" role="button" tabIndex={0} aria-label={"GitHub"} className="bg-white border border-[#e2e8f0] border-solid content-stretch flex gap-[6px] h-[40px] items-center justify-center pl-[31.48px] pr-[31.51px] py-px relative rounded-[10px] shrink-0" data-name="Button - GitHub">
             <div className="relative shrink-0 size-[16px]" data-name="SVG">
               <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/82517.svg" />
             </div>

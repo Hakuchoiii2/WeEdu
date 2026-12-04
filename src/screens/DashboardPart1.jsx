@@ -1,4 +1,75 @@
-import { FieldControl } from '../controls.jsx'
+import { useState } from 'react'
+import { FieldControl, LiveText } from '../controls.jsx'
+
+function StudyCalendar() {
+  const nowUtc7 = new Date(Date.now() + 7 * 3600000)
+  const todayYear = nowUtc7.getUTCFullYear()
+  const todayMonth = nowUtc7.getUTCMonth()
+  const todayDay = nowUtc7.getUTCDate()
+  const [view, setView] = useState({ year: todayYear, month: todayMonth })
+  const { year, month } = view
+  const daysInMonth = new Date(Date.UTC(year, month + 1, 0)).getUTCDate()
+  const firstDow = (new Date(Date.UTC(year, month, 1)).getUTCDay() + 6) % 7 // 0=T2..6=CN
+  const todayKey = todayYear * 10000 + todayMonth * 100 + todayDay
+  const shiftMonth = delta => setView(v => {
+    const d = new Date(Date.UTC(v.year, v.month + delta, 1))
+    return { year: d.getUTCFullYear(), month: d.getUTCMonth() }
+  })
+  const cells = []
+  for (let i = 0; i < firstDow; i++) cells.push(null)
+  for (let d = 1; d <= daysInMonth; d++) cells.push(d)
+
+  return (
+    <>
+      <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-center justify-between relative size-full">
+        <div className="content-stretch flex gap-[8px] items-center relative shrink-0" data-name="Heading 2">
+          <div className="relative shrink-0 size-[16px]" data-name="SVG">
+            <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/9593d.svg" />
+          </div>
+          <div className="[word-break:break-word] flex flex-col font-['Inter:Bold'] font-bold justify-center leading-[0] not-italic relative shrink-0 text-[#0f172a] text-[14px] whitespace-nowrap">
+            <p className="leading-[20px]">Lịch học - Tháng {month + 1}/{year}</p>
+          </div>
+        </div>
+        <div className="content-stretch flex items-center relative shrink-0" data-name="Container">
+          <button type="button" onClick={() => shiftMonth(-1)} aria-label="Tháng trước" className="content-stretch flex flex-col items-center justify-center mr-[-0.01px] p-[4px] relative rounded-[4px] shrink-0 cursor-pointer bg-transparent border-0" data-name="Button - Tháng trước">
+            <span className="font-['Inter:Bold'] font-bold text-[#64748b] text-[16px] leading-[24px]">‹</span>
+          </button>
+          <button type="button" onClick={() => shiftMonth(1)} aria-label="Tháng sau" className="content-stretch flex flex-col items-center justify-center pl-[4px] p-[4px] relative rounded-[4px] shrink-0 cursor-pointer bg-transparent border-0" data-name="Button - Tháng sau">
+            <span className="font-['Inter:Bold'] font-bold text-[#64748b] text-[16px] leading-[24px]">›</span>
+          </button>
+        </div>
+      </div>
+      <div className="bg-[#f8fafc] border border-[#e2e8f0] border-solid relative rounded-[8px] shrink-0 w-full" data-name="Background+Border">
+        <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start p-[13px] relative size-full">
+          <div className="border-[#e2e8f0] border-b border-solid relative shrink-0 w-full" data-name="HorizontalBorder">
+            <div className="content-stretch flex items-start justify-center pb-[9px] relative size-full">
+              {['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].map(w => (
+                <div key={w} className="flex-[1_0_0] min-w-px flex flex-col items-center">
+                  <span className="font-['Inter:Bold'] font-bold text-[#475569] text-[11px] leading-[16.5px]">{w}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="gap-y-[6px] grid grid-cols-[repeat(7,minmax(0,1fr))] pt-[8px] relative w-full">
+            {cells.map((day, idx) => {
+              if (!day) return <div key={`e-${idx}`} />
+              const key = year * 10000 + month * 100 + day
+              const isPast = key < todayKey
+              const isToday = key === todayKey
+              return (
+                <div key={day} className="flex items-center justify-center p-[4px] rounded-[9999px]" style={isToday ? { backgroundColor: '#059669', boxShadow: '0 0 0 2px #6ee7b7' } : undefined}>
+                  <span className="text-[12px] leading-[16px] text-center" style={{ color: isToday ? '#ffffff' : isPast ? '#cbd5e1' : '#334155', fontWeight: isToday ? 800 : 500 }}>
+                    {day}
+                  </span>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+      </div>
+    </>
+  )
+}
 
 export default function DashboardPart1() {
   return (
@@ -22,7 +93,7 @@ export default function DashboardPart1() {
                   <div className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#475569] text-[14px] whitespace-nowrap">
                     <p>
                       <span className="leading-[20px]">{`Buổi sáng vui vẻ, `}</span>
-                      <span className="[word-break:break-word] font-['Inter:Semi_Bold'] font-semibold leading-[20px] not-italic text-[#047857]">Nguyễn Văn A</span>
+                      <span className="[word-break:break-word] font-['Inter:Semi_Bold'] font-semibold leading-[20px] not-italic text-[#047857]"><LiveText slot="account-name" /></span>
                       <span className="leading-[20px]">! Chúc bạn có một ngày học tập hiệu quả tại WeEdu.</span>
                     </p>
                   </div>
@@ -957,244 +1028,7 @@ export default function DashboardPart1() {
         <div className="col-[9/span_4] content-stretch flex flex-col gap-[24px] items-start justify-self-stretch relative row-1 self-start shrink-0" data-name="Aside - RIGHT COLUMN (Utility & Stats Sidebar ~35%)">
           <div className="bg-white border border-[#e2e8f0] border-solid content-stretch drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)] flex flex-col gap-[16px] items-start p-[21px] relative rounded-[12px] shrink-0 w-full" data-name="Background+Border+Shadow">
             <div className="relative shrink-0 w-full" data-name="Container">
-              <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-center justify-between relative size-full">
-                <div className="content-stretch flex gap-[8px] items-center relative shrink-0" data-name="Heading 2">
-                  <div className="relative shrink-0 size-[16px]" data-name="SVG">
-                    <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/9593d.svg" />
-                  </div>
-                  <div className="[word-break:break-word] flex flex-col font-['Inter:Bold'] font-bold justify-center leading-[0] not-italic relative shrink-0 text-[#0f172a] text-[14px] whitespace-nowrap">
-                    <p className="leading-[20px]">Lịch học - Tháng 11/2026</p>
-                  </div>
-                </div>
-                <div className="content-stretch flex items-center relative shrink-0" data-name="Container">
-                  <div className="content-stretch flex flex-col items-center justify-center mr-[-0.01px] p-[4px] relative rounded-[4px] shrink-0" data-name="Button - Tháng trước">
-                    <div className="[word-break:break-word] flex flex-col font-['Inter:Bold'] font-bold justify-center leading-[0] not-italic relative shrink-0 text-[#64748b] text-[16px] text-center whitespace-nowrap">
-                      <p className="leading-[24px]">‹</p>
-                    </div>
-                  </div>
-                  <div className="content-stretch flex flex-col items-start pl-[4px] relative shrink-0" data-name="Button - Tháng sau:margin">
-                    <div className="content-stretch flex flex-col items-center justify-center p-[4px] relative rounded-[4px] shrink-0" data-name="Button - Tháng sau">
-                      <div className="[word-break:break-word] flex flex-col font-['Inter:Bold'] font-bold justify-center leading-[0] not-italic relative shrink-0 text-[#64748b] text-[16px] text-center whitespace-nowrap">
-                        <p className="leading-[24px]">›</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="bg-[#f8fafc] border border-[#e2e8f0] border-solid relative rounded-[8px] shrink-0 w-full" data-name="Background+Border">
-              <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start p-[13px] relative size-full">
-                <div className="border-[#e2e8f0] border-b border-solid relative shrink-0 w-full" data-name="HorizontalBorder">
-                  <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-start justify-center pb-[9px] relative size-full">
-                    <div className="flex-[1_0_0] min-w-px relative" data-name="Container">
-                      <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-center relative size-full">
-                        <div className="[word-break:break-word] flex flex-col font-['Inter:Bold'] font-bold justify-center leading-[0] not-italic relative shrink-0 text-[#475569] text-[11px] text-center whitespace-nowrap">
-                          <p className="leading-[16.5px]">T2</p>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="flex-[1_0_0] min-w-px relative" data-name="Container">
-                      <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-center relative size-full">
-                        <div className="[word-break:break-word] flex flex-col font-['Inter:Bold'] font-bold justify-center leading-[0] not-italic relative shrink-0 text-[#475569] text-[11px] text-center whitespace-nowrap">
-                          <p className="leading-[16.5px]">T3</p>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="flex-[1_0_0] min-w-px relative" data-name="Container">
-                      <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-center relative size-full">
-                        <div className="[word-break:break-word] flex flex-col font-['Inter:Bold'] font-bold justify-center leading-[0] not-italic relative shrink-0 text-[#475569] text-[11px] text-center whitespace-nowrap">
-                          <p className="leading-[16.5px]">T4</p>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="flex-[1_0_0] min-w-px relative" data-name="Container">
-                      <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-center relative size-full">
-                        <div className="[word-break:break-word] flex flex-col font-['Inter:Bold'] font-bold justify-center leading-[0] not-italic relative shrink-0 text-[#475569] text-[11px] text-center whitespace-nowrap">
-                          <p className="leading-[16.5px]">T5</p>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="flex-[1_0_0] min-w-px relative" data-name="Container">
-                      <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-center relative size-full">
-                        <div className="[word-break:break-word] flex flex-col font-['Inter:Bold'] font-bold justify-center leading-[0] not-italic relative shrink-0 text-[#475569] text-[11px] text-center whitespace-nowrap">
-                          <p className="leading-[16.5px]">T6</p>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="flex-[1_0_0] min-w-px relative" data-name="Container">
-                      <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-center relative size-full">
-                        <div className="[word-break:break-word] flex flex-col font-['Inter:Bold'] font-bold justify-center leading-[0] not-italic relative shrink-0 text-[#475569] text-[11px] text-center whitespace-nowrap">
-                          <p className="leading-[16.5px]">T7</p>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="flex-[1_0_0] min-w-px relative" data-name="Container">
-                      <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-center relative size-full">
-                        <div className="[word-break:break-word] flex flex-col font-['Inter:Bold'] font-bold justify-center leading-[0] not-italic relative shrink-0 text-[#475569] text-[11px] text-center whitespace-nowrap">
-                          <p className="leading-[16.5px]">CN</p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div className="relative shrink-0 w-full" data-name="Container">
-                  <div className="bg-clip-padding border-0 border-[transparent] border-solid gap-y-[6px] grid grid-cols-[repeat(7,minmax(0,1fr))] grid-rows-[______24px_24px_26px_26px_24px_24px] pt-[8px] relative size-full">
-                    <div className="col-7 content-stretch flex flex-col items-center justify-self-stretch p-[4px] relative rounded-[4px] row-1 self-start shrink-0" data-name="Container">
-                      <div className="[word-break:break-word] flex flex-col font-['Inter:Medium'] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#334155] text-[12px] text-center whitespace-nowrap">
-                        <p className="leading-[16px]">1</p>
-                      </div>
-                    </div>
-                    <div className="col-1 content-stretch flex flex-col items-center justify-self-stretch p-[4px] relative rounded-[4px] row-2 self-start shrink-0" data-name="Container">
-                      <div className="[word-break:break-word] flex flex-col font-['Inter:Medium'] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#334155] text-[12px] text-center whitespace-nowrap">
-                        <p className="leading-[16px]">2</p>
-                      </div>
-                    </div>
-                    <div className="col-2 content-stretch flex flex-col items-center justify-self-stretch p-[4px] relative rounded-[4px] row-2 self-start shrink-0" data-name="Container">
-                      <div className="[word-break:break-word] flex flex-col font-['Inter:Medium'] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#334155] text-[12px] text-center whitespace-nowrap">
-                        <p className="leading-[16px]">3</p>
-                      </div>
-                    </div>
-                    <div className="col-3 content-stretch flex flex-col items-center justify-self-stretch p-[4px] relative rounded-[4px] row-2 self-start shrink-0" data-name="Container">
-                      <div className="[word-break:break-word] flex flex-col font-['Inter:Medium'] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#334155] text-[12px] text-center whitespace-nowrap">
-                        <p className="leading-[16px]">4</p>
-                      </div>
-                    </div>
-                    <div className="col-4 content-stretch flex flex-col items-center justify-self-stretch p-[4px] relative rounded-[4px] row-2 self-start shrink-0" data-name="Container">
-                      <div className="[word-break:break-word] flex flex-col font-['Inter:Medium'] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#334155] text-[12px] text-center whitespace-nowrap">
-                        <p className="leading-[16px]">5</p>
-                      </div>
-                    </div>
-                    <div className="col-5 content-stretch flex flex-col items-center justify-self-stretch p-[4px] relative rounded-[4px] row-2 self-start shrink-0" data-name="Container">
-                      <div className="[word-break:break-word] flex flex-col font-['Inter:Medium'] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#334155] text-[12px] text-center whitespace-nowrap">
-                        <p className="leading-[16px]">6</p>
-                      </div>
-                    </div>
-                    <div className="col-6 content-stretch flex flex-col items-center justify-self-stretch p-[4px] relative rounded-[4px] row-2 self-start shrink-0" data-name="Container">
-                      <div className="[word-break:break-word] flex flex-col font-['Inter:Medium'] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#334155] text-[12px] text-center whitespace-nowrap">
-                        <p className="leading-[16px]">7</p>
-                      </div>
-                    </div>
-                    <div className="col-7 content-stretch flex flex-col items-center justify-self-stretch p-[4px] relative rounded-[4px] row-2 self-start shrink-0" data-name="Container">
-                      <div className="[word-break:break-word] flex flex-col font-['Inter:Medium'] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#334155] text-[12px] text-center whitespace-nowrap">
-                        <p className="leading-[16px]">8</p>
-                      </div>
-                    </div>
-                    <div className="col-1 content-stretch flex flex-col items-center justify-self-stretch pb-[6.5px] pt-[3.5px] px-[4px] relative rounded-[4px] row-3 self-start shrink-0" data-name="Container">
-                      <div className="[word-break:break-word] flex flex-col font-['Inter:Medium'] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#334155] text-[12px] text-center whitespace-nowrap">
-                        <p className="leading-[16px]">9</p>
-                      </div>
-                    </div>
-                    <div className="col-2 content-stretch flex flex-col items-center justify-self-stretch pb-[6.5px] pt-[3.5px] px-[4px] relative rounded-[4px] row-3 self-start shrink-0" data-name="Container">
-                      <div className="[word-break:break-word] flex flex-col font-['Inter:Medium'] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#334155] text-[12px] text-center whitespace-nowrap">
-                        <p className="leading-[16px]">10</p>
-                      </div>
-                    </div>
-                    <div className="col-4 content-stretch flex flex-col items-center justify-self-stretch pb-[6.5px] pt-[3.5px] px-[4px] relative rounded-[4px] row-3 self-start shrink-0" data-name="Container">
-                      <div className="[word-break:break-word] flex flex-col font-['Inter:Medium'] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#334155] text-[12px] text-center whitespace-nowrap">
-                        <p className="leading-[16px]">12</p>
-                      </div>
-                    </div>
-                    <div className="col-5 content-stretch flex flex-col items-center justify-self-stretch pb-[6.5px] pt-[3.5px] px-[4px] relative rounded-[4px] row-3 self-start shrink-0" data-name="Container">
-                      <div className="[word-break:break-word] flex flex-col font-['Inter:Medium'] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#334155] text-[12px] text-center whitespace-nowrap">
-                        <p className="leading-[16px]">13</p>
-                      </div>
-                    </div>
-                    <div className="col-6 content-stretch flex flex-col items-center justify-self-stretch pb-[6.5px] pt-[3.5px] px-[4px] relative rounded-[4px] row-3 self-start shrink-0" data-name="Container">
-                      <div className="[word-break:break-word] flex flex-col font-['Inter:Medium'] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#334155] text-[12px] text-center whitespace-nowrap">
-                        <p className="leading-[16px]">14</p>
-                      </div>
-                    </div>
-                    <div className="col-7 content-stretch flex flex-col items-center justify-self-stretch pb-[6.5px] pt-[3.5px] px-[4px] relative rounded-[4px] row-3 self-start shrink-0" data-name="Container">
-                      <div className="[word-break:break-word] flex flex-col font-['Inter:Medium'] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#334155] text-[12px] text-center whitespace-nowrap">
-                        <p className="leading-[16px]">15</p>
-                      </div>
-                    </div>
-                    <div className="col-1 content-stretch flex flex-col items-center justify-self-stretch pb-[6.5px] pt-[3.5px] px-[4px] relative rounded-[4px] row-4 self-start shrink-0" data-name="Container">
-                      <div className="[word-break:break-word] flex flex-col font-['Inter:Medium'] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#334155] text-[12px] text-center whitespace-nowrap">
-                        <p className="leading-[16px]">16</p>
-                      </div>
-                    </div>
-                    <div className="col-2 content-stretch flex flex-col items-center justify-self-stretch pb-[6.5px] pt-[3.5px] px-[4px] relative rounded-[4px] row-4 self-start shrink-0" data-name="Container">
-                      <div className="[word-break:break-word] flex flex-col font-['Inter:Medium'] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#334155] text-[12px] text-center whitespace-nowrap">
-                        <p className="leading-[16px]">17</p>
-                      </div>
-                    </div>
-                    <div className="col-3 content-stretch flex flex-col items-center justify-self-stretch pb-[6.5px] pt-[3.5px] px-[4px] relative rounded-[4px] row-4 self-start shrink-0" data-name="Container">
-                      <div className="[word-break:break-word] flex flex-col font-['Inter:Medium'] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#334155] text-[12px] text-center whitespace-nowrap">
-                        <p className="leading-[16px]">18</p>
-                      </div>
-                    </div>
-                    <div className="col-5 content-stretch flex flex-col items-center justify-self-stretch pb-[6.5px] pt-[3.5px] px-[4px] relative rounded-[4px] row-4 self-start shrink-0" data-name="Container">
-                      <div className="[word-break:break-word] flex flex-col font-['Inter:Medium'] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#334155] text-[12px] text-center whitespace-nowrap">
-                        <p className="leading-[16px]">20</p>
-                      </div>
-                    </div>
-                    <div className="col-6 content-stretch flex flex-col items-center justify-self-stretch pb-[6.5px] pt-[3.5px] px-[4px] relative rounded-[4px] row-4 self-start shrink-0" data-name="Container">
-                      <div className="[word-break:break-word] flex flex-col font-['Inter:Medium'] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#334155] text-[12px] text-center whitespace-nowrap">
-                        <p className="leading-[16px]">21</p>
-                      </div>
-                    </div>
-                    <div className="col-7 content-stretch flex flex-col items-center justify-self-stretch pb-[6.5px] pt-[3.5px] px-[4px] relative rounded-[4px] row-4 self-start shrink-0" data-name="Container">
-                      <div className="[word-break:break-word] flex flex-col font-['Inter:Medium'] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#334155] text-[12px] text-center whitespace-nowrap">
-                        <p className="leading-[16px]">22</p>
-                      </div>
-                    </div>
-                    <div className="col-1 content-stretch flex flex-col items-center justify-self-stretch p-[4px] relative rounded-[4px] row-5 self-start shrink-0" data-name="Container">
-                      <div className="[word-break:break-word] flex flex-col font-['Inter:Medium'] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#334155] text-[12px] text-center whitespace-nowrap">
-                        <p className="leading-[16px]">23</p>
-                      </div>
-                    </div>
-                    <div className="col-3 content-stretch flex flex-col items-center justify-self-stretch p-[4px] relative rounded-[4px] row-5 self-start shrink-0" data-name="Container">
-                      <div className="[word-break:break-word] flex flex-col font-['Inter:Medium'] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#334155] text-[12px] text-center whitespace-nowrap">
-                        <p className="leading-[16px]">25</p>
-                      </div>
-                    </div>
-                    <div className="col-4 content-stretch flex flex-col items-center justify-self-stretch p-[4px] relative rounded-[4px] row-5 self-start shrink-0" data-name="Container">
-                      <div className="[word-break:break-word] flex flex-col font-['Inter:Medium'] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#334155] text-[12px] text-center whitespace-nowrap">
-                        <p className="leading-[16px]">26</p>
-                      </div>
-                    </div>
-                    <div className="col-5 content-stretch flex flex-col items-center justify-self-stretch p-[4px] relative rounded-[4px] row-5 self-start shrink-0" data-name="Container">
-                      <div className="[word-break:break-word] flex flex-col font-['Inter:Medium'] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#334155] text-[12px] text-center whitespace-nowrap">
-                        <p className="leading-[16px]">27</p>
-                      </div>
-                    </div>
-                    <div className="col-6 content-stretch flex flex-col items-center justify-self-stretch p-[4px] relative rounded-[4px] row-5 self-start shrink-0" data-name="Container">
-                      <div className="[word-break:break-word] flex flex-col font-['Inter:Medium'] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#334155] text-[12px] text-center whitespace-nowrap">
-                        <p className="leading-[16px]">28</p>
-                      </div>
-                    </div>
-                    <div className="col-7 content-stretch flex flex-col items-center justify-self-stretch p-[4px] relative rounded-[4px] row-5 self-start shrink-0" data-name="Container">
-                      <div className="[word-break:break-word] flex flex-col font-['Inter:Medium'] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#334155] text-[12px] text-center whitespace-nowrap">
-                        <p className="leading-[16px]">29</p>
-                      </div>
-                    </div>
-                    <div className="col-1 content-stretch flex flex-col items-center justify-self-stretch p-[4px] relative rounded-[4px] row-6 self-start shrink-0" data-name="Container">
-                      <div className="[word-break:break-word] flex flex-col font-['Inter:Medium'] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#334155] text-[12px] text-center whitespace-nowrap">
-                        <p className="leading-[16px]">30</p>
-                      </div>
-                    </div>
-                    <div className="bg-[#fffbeb] border border-[#fde68a] border-solid col-3 content-stretch flex flex-col items-center justify-self-stretch p-[5px] relative rounded-[4px] row-3 self-start shrink-0" data-name="Background+Border">
-                      <div className="[word-break:break-word] flex flex-col font-['Inter:Bold'] font-bold justify-center leading-[0] not-italic relative shrink-0 text-[#92400e] text-[12px] text-center whitespace-nowrap">
-                        <p className="leading-[16px]">11</p>
-                      </div>
-                      <div className="-translate-x-1/2 absolute bg-[#f59e0b] bottom-[2px] left-1/2 rounded-[9999px] size-[4px]" data-name="Background" />
-                    </div>
-                    <div className="bg-[#fffbeb] border border-[#fde68a] border-solid col-4 content-stretch flex flex-col items-center justify-self-stretch p-[5px] relative rounded-[4px] row-4 self-start shrink-0" data-name="Background+Border">
-                      <div className="[word-break:break-word] flex flex-col font-['Inter:Bold'] font-bold justify-center leading-[0] not-italic relative shrink-0 text-[#92400e] text-[12px] text-center whitespace-nowrap">
-                        <p className="leading-[16px]">19</p>
-                      </div>
-                      <div className="-translate-x-1/2 absolute bg-[#f59e0b] bottom-[2px] left-1/2 rounded-[9999px] size-[4px]" data-name="Background" />
-                    </div>
-                    <div className="bg-[#059669] col-2 content-stretch flex flex-col items-center justify-self-stretch p-[4px] relative rounded-[9999px] row-5 self-start shrink-0" data-name="Background">
-                      <div className="absolute bg-[rgba(255,255,255,0)] inset-0 rounded-[9999px] shadow-[0px_0px_0px_2px_#6ee7b7,0px_1px_2px_0px_rgba(0,0,0,0.05)]" data-name="Overlay+Shadow" />
-                      <div className="[word-break:break-word] flex flex-col font-['Inter:Extra_Bold'] font-extrabold justify-center leading-[0] not-italic relative shrink-0 text-[12px] text-center text-white whitespace-nowrap">
-                        <p className="leading-[16px]">24</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              <StudyCalendar />
             </div>
             <div className="relative shrink-0 w-full" data-name="Container">
               <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col gap-[10px] items-start relative size-full">
