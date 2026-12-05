@@ -2,7 +2,7 @@ import {Discount} from "../CoursePresentation"
 import {Breakdown} from '../Pricing'
 import {money} from '../controls'
 import {Suggestions, cover} from '../Shop'
-import { LiveText, OrderRows } from '../controls.jsx'
+import { LiveText, OrderRows, CartCheckoutButton } from '../controls.jsx'
 import { LightHeader } from '../SiteChrome'
 import Footer from './Footer.jsx'
 
@@ -65,9 +65,7 @@ export default function Cart() {
               </p>
               <p className="font-['Inter:Bold'] font-bold relative shrink-0 text-[32px]"><LiveText slot="total" /></p>
             </div>
-            <div data-action="checkout" role="button" tabIndex={0} aria-label={"Thanh toán"} className="bg-[#014421] content-stretch flex h-[56px] items-center justify-center overflow-clip relative rounded-[12px] shrink-0 w-full" data-name="Button - Thanh toán">
-              <p className="[word-break:break-word] font-['Inter:Bold'] font-bold leading-[normal] not-italic relative shrink-0 text-[17px] text-white whitespace-nowrap"><LiveText slot="pay-label" /></p>
-            </div>
+            <CartCheckoutButton />
           </div>
         </div>
         <div className="content-stretch flex flex-col gap-[24px] items-start overflow-clip relative shrink-0 w-full" data-name="Có thể bạn quan tâm">

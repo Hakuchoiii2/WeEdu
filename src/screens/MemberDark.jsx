@@ -1,3 +1,4 @@
+import {TodayLabel} from '../StudySchedule'
 import {Discount,TitleCover} from '../CoursePresentation'
 import {useHomeReveal} from '../HomeMotion'
 export default function MemberDark() {
@@ -18,7 +19,7 @@ export default function MemberDark() {
                 </div>
                 <div className="content-stretch flex flex-col items-start relative shrink-0" data-name="Container">
                   <div className="[word-break:break-word] flex flex-col font-['Inter:Medium'] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#8a9a86] text-[14px] whitespace-nowrap">
-                    <p className="leading-[20px]">Hôm nay, Thứ Sáu 13/11</p>
+                    <p className="leading-[20px]">Hôm nay, <TodayLabel /></p>
                   </div>
                 </div>
               </div>

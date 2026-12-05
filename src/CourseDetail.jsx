@@ -1,9 +1,9 @@
-import React,{useRef,useState} from 'react'
+import React,{useContext,useRef,useState} from 'react'
 import {CoursePreview} from './CoursePreview'
 import {CourseReviews} from './CourseReviews'
 import './course-detail.css'
 import {Discount} from './CoursePresentation'
-import {money} from './controls'
+import {money,State} from './controls'
 
 const workshops={
  'Công nghệ':['Thiết kế lời giải','Triển khai và kiểm thử','Xây dựng một sản phẩm có thể chạy thử và giải thích cách kiểm tra kết quả.'],
@@ -29,6 +29,8 @@ const artGroups={'Ngôn ngữ':'design','Kinh tế':'economics','Sức khoẻ':'
 function Icon({file}){return <img className="detail-icon" src={'/assets/'+file+'.svg'} alt=""/>}
 
 export function CourseDetail({c}){
+ const {member,favorites=[]}=useContext(State)
+ const favorited=member&&favorites.includes(c.name)
  const [reviews,setReviews]=useState(false),[expanded,expand]=useState([0])
  const tabs=useRef(null),[lesson,selectLesson]=useState(null),[shareMessage,setShareMessage]=useState('')
  const python=c.id===0
@@ -69,7 +71,7 @@ export function CourseDetail({c}){
   <div className="detail-order"><p><strong>{money(c.price)}</strong>　<del>{money(c.list)}</del>　<Discount {...c}/></p><small className="offer-note">◷　Ưu đãi áp dụng chỉ còn <b>2 ngày</b></small>
    <button className="enrol-primary" data-action="buy-course" data-course={c.name}>ϟ　Đăng ký khóa học ngay</button><button className="enrol-secondary" data-action="add-course" data-course={c.name}>＋　Thêm vào giỏ hàng</button>
    <p className="refund">Cam kết hoàn tiền trong 7 ngày nếu không hài lòng</p><h3>Khóa học bao gồm:</h3><ul>{['Chứng chỉ hoàn thành được cấp bởi WeEdu','Bài tập thực hành sát thực tế kèm lời giải chi tiết','Hỗ trợ trực tiếp từ giảng viên và trợ giảng','Quyền truy cập trọn đời trên website và thiết bị di động','Tài liệu và bài mẫu theo từng chương'].map(item=><li key={item}>✓　{item}</li>)}</ul>
-   <footer><button onClick={()=>{navigator.clipboard?.writeText(location.href).then(()=>setShareMessage('Đã sao chép liên kết'),()=>setShareMessage(location.href));if(!navigator.clipboard)setShareMessage(location.href)}}>Chia sẻ khóa học</button><button data-action="favorite">Lưu vào yêu thích</button></footer>
+   <footer><button onClick={()=>{navigator.clipboard?.writeText(location.href).then(()=>setShareMessage('Đã sao chép liên kết'),()=>setShareMessage(location.href));if(!navigator.clipboard)setShareMessage(location.href)}}>Chia sẻ khóa học</button><button data-action="favorite" data-course={c.name} aria-pressed={favorited} className={favorited?'is-favorited':undefined}>{favorited?'♥ Đã lưu yêu thích':'♡ Lưu vào yêu thích'}</button></footer>
    {shareMessage&&<small role="status">{shareMessage}</small>}
   </div></aside></div>
   {lesson!==null&&<CoursePreview course={c} poster={poster} lessons={freeLessons} lesson={lesson} selectLesson={selectLesson} topic={topic} project={project} close={()=>selectLesson(null)}/>}

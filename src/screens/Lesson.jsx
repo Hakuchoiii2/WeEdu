@@ -1,3 +1,4 @@
+import {LessonQuiz} from '../LessonQuiz'
 import React, { useContext, useEffect, useRef, useState } from 'react'
 import { FieldControl, State } from '../controls.jsx'
 import { LightHeader } from '../SiteChrome'
@@ -19,7 +20,6 @@ export default function Lesson() {
   const [speed, setSpeed] = useState(1)
   const [centerTab, setCenterTab] = useState('transcript')
   const [sideTab, setSideTab] = useState('notes')
-  const [quizChoice, setQuizChoice] = useState('B')
   const [notes, setNotes] = useState([
     { id: 1, stamp: '01:45', seconds: 105, text: 'Cần chú ý cơ chế rollback tự động khi server trả về lỗi, đảm bảo tính nhất quán dữ liệu người dùng.' },
     { id: 2, stamp: '02:35', seconds: 155, text: 'Cách kết hợp useTransition với Server Actions để bắt trạng thái isPending chính xác.' }
@@ -641,42 +641,7 @@ export default function Lesson() {
               </div>
               <div className="relative shrink-0 w-full" data-name="Container">
                 <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col gap-[6px] items-start pt-[4px] relative size-full">
-                  {[
-                    ['A', 'useTransition()'],
-                    ['B', 'useOptimistic()'],
-                    ['C', 'useDeferredValue()']
-                  ].map(([letter, text]) => {
-                    const picked = quizChoice === letter
-                    return (
-                      <div key={letter} data-action="quiz" role="button" tabIndex={0} aria-label={`${letter} ${text}`} onClick={() => setQuizChoice(letter)} className={`${picked ? 'bg-[#ecfdf5] border-[#10b981]' : 'bg-[#f8fafc] border-[#e2e8f0]'} border border-solid content-stretch flex items-center p-[9px] relative rounded-[4px] shrink-0 w-full`} data-name="Button">
-                        <div className="h-[20px] relative shrink-0 w-[28px]" data-name="Margin">
-                          <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start pr-[8px] relative size-full">
-                            <div className={`${picked ? 'bg-[#059669]' : 'bg-[#e2e8f0]'} content-stretch flex items-center justify-center relative rounded-[9999px] shrink-0 size-[20px]`} data-name="Background">
-                              <div className={`[word-break:break-word] flex flex-col font-['Inter:Bold'] font-bold justify-center leading-[0] not-italic relative shrink-0 ${picked ? 'text-white' : 'text-[#334155]'} text-[11px] text-center whitespace-nowrap`}>
-                                <p className="leading-[16px]">{letter}</p>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                        <div className="relative shrink-0" data-name="Container">
-                          <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start relative size-full">
-                            <div className={`[word-break:break-word] flex flex-col ${picked ? "font-['Inter:Semi_Bold'] font-semibold text-[#022c22]" : "font-['Inter:Regular'] font-normal text-[#334155]"} justify-center leading-[0] not-italic relative shrink-0 text-[12px] whitespace-nowrap`}>
-                              <p className="leading-[16px]">{text}</p>
-                            </div>
-                          </div>
-                        </div>
-                        {picked && letter === 'B' && (
-                          <div className="flex-[1_0_0] min-w-[10.5px] relative" data-name="Margin">
-                            <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-end min-w-[inherit] relative size-full">
-                              <div className="h-[7.5px] relative shrink-0 w-[10.5px]" data-name="Container">
-                                <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/66f48.svg" />
-                              </div>
-                            </div>
-                          </div>
-                        )}
-                      </div>
-                    )
-                  })}
+                  <LessonQuiz />
                 </div>
               </div>
             </div>

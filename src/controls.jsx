@@ -1,15 +1,16 @@
 import {PasswordField} from './Account'
 import {totals,priceLines} from './Pricing'
 import {courses} from './Shop'
-import React,{createContext,useContext} from 'react'
+import React,{createContext,useContext,useId} from 'react'
 export const State=createContext({})
 export const money=n=>n.toLocaleString('vi-VN')+'đ'
 export function defaultCart(){return courses.slice(0,3)}
 export function FieldControl({field,label,hint}){
- const {profile,page}=useContext(State)
+ const {profile,page,paymentErrors={},setPaymentErrors}=useContext(State)
+ const error=page==='Checkout'?paymentErrors[field]:undefined, errorId=useId()
  if(field==="password"||field==="confirm")return <PasswordField {...{field,label,hint}}/>
  const type=({terms:'checkbox',password:'password',confirm:'password',email:'email',newsletter:'email',phone:'tel'})[field]||'text'
- return <input className="live-input" name={field} aria-label={label} type={type} defaultChecked={field==='terms'} placeholder={hint} defaultValue={page==='Profile'?(profile[field]||hint):undefined}/>
+ return <><input className={`live-input${error?' is-invalid':''}`} name={field} aria-label={label} aria-invalid={!!error} aria-describedby={error?errorId:undefined} type={type} inputMode={['card','cvv'].includes(field)?'numeric':undefined} defaultChecked={field==='terms'} placeholder={hint} defaultValue={page==='Profile'?(profile[field]||hint):undefined} onInput={()=>{if(error)setPaymentErrors(previous=>{const next={...previous};delete next[field];return next})}}/>{error&&<span id={errorId} className="field-error" role="alert">{error}</span>}</>
 }
 const courseMeta={
  'Lập trình Python cơ bản':['Nguyễn Minh Tuấn','24 bài học','6 giờ 30 phút'],
@@ -24,7 +25,15 @@ const courseMeta={
 export function OrderRows({children}){
  const {items,selected,page}=useContext(State)
  const list=page==='Cart'?items:items.filter(i=>!selected||selected.includes(i[0]))
- return list.length?list.map(([name,price,category,description])=>{const [instructor,lessons,duration]=courseMeta[name]||['Giảng viên WeEdu','24 bài học','6 giờ 30 phút'];return <div style={{display:'contents'}} key={name} data-item={name}>{children({name,...priceLines([[name,price]])[0],formattedPrice:money(price),category,description,instructor,lessons,duration,selected:!selected||selected.includes(name)})}</div>}):<p>Giỏ hàng trống</p>
+ return list.length?list.map(([name,price,category,description])=>{const [instructor,lessons,duration]=courseMeta[name]||['Giảng viên WeEdu','24 bài học','6 giờ 30 phút'];return <div style={{display:'contents'}} key={name} data-item={name}>{children({name,...priceLines([[name,price]])[0],formattedPrice:money(price),category,description,instructor,lessons,duration,selected:!selected||selected.includes(name)})}</div>}):<section className="cart-empty" aria-label="Giỏ hàng trống"><span className="cart-empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M3 3h2l3 12h10l3-8H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg></span><h2>Giỏ hàng của bạn đang trống</h2><p>Khám phá khóa học phù hợp và bắt đầu hành trình học tập của bạn.</p><button type="button" data-action="catalog">Khám phá khóa học →</button></section>
+}
+export function CartCheckoutButton(){
+ const {items,selected}=useContext(State),disabled=!items.some(item=>selected.includes(item[0]))
+ return <button type="button" data-action="checkout" className="checkout-button" disabled={disabled} aria-disabled={disabled}>{disabled?'Chọn khóa học để thanh toán':<LiveText slot="pay-label"/>}</button>
+}
+export function CheckoutPayButton(){
+ const {items,selected}=useContext(State),disabled=!items.some(item=>selected.includes(item[0]))
+ return <button type="button" data-action="pay" className="checkout-button" disabled={disabled} aria-disabled={disabled}>{disabled?'Chọn khóa học để thanh toán':<LiveText slot="pay-label"/>}</button>
 }
 export function LiveText({slot}){
  const {items,selected,coupon,profile}=useContext(State), active=items.filter(i=>!selected||selected.includes(i[0])), n=active.length, bill=totals(active,coupon), total=money(bill.due)

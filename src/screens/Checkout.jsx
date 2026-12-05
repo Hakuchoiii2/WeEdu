@@ -1,12 +1,14 @@
+import {useContext} from 'react'
 import {Discount} from "../CoursePresentation"
 import {Breakdown} from '../Pricing'
 import {money} from '../controls'
 import { cover } from '../Shop'
-import { FieldControl, LiveText, OrderRows } from '../controls.jsx'
+import { FieldControl, LiveText, OrderRows, State, CheckoutPayButton } from '../controls.jsx'
 import { LightHeader } from '../SiteChrome'
 import Footer from './Footer.jsx'
 
 export default function Checkout() {
+  const {paymentMethod}=useContext(State)
   return (
     <div className="bg-[#f8faf8] content-stretch flex flex-col items-start relative size-full" data-name="Thanh toán">
       <LightHeader />
@@ -112,14 +114,14 @@ export default function Checkout() {
               <p data-action="methods" role="button" tabIndex={0} aria-label={"Phương thức thanh toán"} className="[word-break:break-word] font-['Inter:Bold'] font-bold leading-[normal] not-italic relative shrink-0 text-[#0f172a] text-[20px] whitespace-nowrap">
                 Phương thức thanh toán
               </p>
-              <div data-action="method" role="button" tabIndex={0} aria-label={"Method - Thẻ ghi nợ / tín dụng (selected)"} className="payment-method is-selected border border-solid content-stretch flex flex-col gap-[20px] items-start overflow-clip px-[20px] py-[18px] relative rounded-[14px] shrink-0 w-full" data-name="Method - Thẻ ghi nợ / tín dụng (selected)">
+              <div data-action="method" role="button" tabIndex={0} aria-label="Thẻ ghi nợ / tín dụng" className={`payment-method border border-solid content-stretch flex flex-col gap-[20px] items-start overflow-clip px-[20px] py-[18px] relative rounded-[14px] shrink-0 w-full ${paymentMethod==='card'?'is-selected':''}`} data-name="Method - Thẻ ghi nợ / tín dụng (selected)" data-method="card" aria-pressed={paymentMethod==='card'}>
                 <div className="content-stretch flex gap-[14px] items-center overflow-clip relative shrink-0 w-full" data-name="Frame">
                   <div className="payment-radio" data-name="Radio" />
                   <p className="[word-break:break-word] font-['Inter:Semi_Bold'] font-semibold leading-[normal] not-italic relative shrink-0 text-[#0f172a] text-[17px] whitespace-nowrap">
                     Thẻ ghi nợ / tín dụng
                   </p>
                 </div>
-                <div className="content-stretch flex flex-col gap-[16px] items-start overflow-clip relative shrink-0 w-full" data-name="Card fields">
+                <div className="content-stretch flex flex-col gap-[16px] items-start overflow-clip relative shrink-0 w-full" data-name="Card fields" hidden={paymentMethod!=='card'}>
                   <div className="content-stretch flex flex-col gap-[8px] items-start overflow-clip relative shrink-0 w-full" data-name="Field - Số thẻ">
                     <p className="[word-break:break-word] font-['Inter:Medium'] font-medium leading-[normal] not-italic relative shrink-0 text-[#64748b] text-[14px] whitespace-nowrap">
                       Số thẻ
@@ -164,7 +166,7 @@ export default function Checkout() {
                   </div>
                 </div>
               </div>
-              <div data-action="method" role="button" tabIndex={0} aria-label={"Ví MoMo"} className="payment-method border border-solid content-stretch flex flex-col items-start overflow-clip px-[20px] py-[18px] relative rounded-[14px] shrink-0 w-full" data-name="Method - Ví MoMo">
+              <div data-action="method" role="button" tabIndex={0} aria-label={"Ví MoMo"} className={`payment-method border border-solid content-stretch flex flex-col items-start overflow-clip px-[20px] py-[18px] relative rounded-[14px] shrink-0 w-full ${paymentMethod==='momo'?'is-selected':''}`} data-name="Method - Ví MoMo" data-method="momo" aria-pressed={paymentMethod==='momo'}>
                 <div className="content-stretch flex gap-[14px] items-center overflow-clip relative shrink-0 w-full" data-name="Frame">
                   <div className="payment-radio" data-name="Radio" />
                   <p className="[word-break:break-word] font-['Inter:Medium'] font-medium leading-[normal] not-italic relative shrink-0 text-[#0f172a] text-[17px] whitespace-nowrap">
@@ -172,7 +174,7 @@ export default function Checkout() {
                   </p>
                 </div>
               </div>
-              <div data-action="method" role="button" tabIndex={0} aria-label={"ZaloPay"} className="payment-method border border-solid content-stretch flex flex-col items-start overflow-clip px-[20px] py-[18px] relative rounded-[14px] shrink-0 w-full" data-name="Method - ZaloPay">
+              <div data-action="method" role="button" tabIndex={0} aria-label={"ZaloPay"} className={`payment-method border border-solid content-stretch flex flex-col items-start overflow-clip px-[20px] py-[18px] relative rounded-[14px] shrink-0 w-full ${paymentMethod==='zalo'?'is-selected':''}`} data-name="Method - ZaloPay" data-method="zalo" aria-pressed={paymentMethod==='zalo'}>
                 <div className="content-stretch flex gap-[14px] items-center overflow-clip relative shrink-0 w-full" data-name="Frame">
                   <div className="payment-radio" data-name="Radio" />
                   <p className="[word-break:break-word] font-['Inter:Medium'] font-medium leading-[normal] not-italic relative shrink-0 text-[#0f172a] text-[17px] whitespace-nowrap">
@@ -180,7 +182,7 @@ export default function Checkout() {
                   </p>
                 </div>
               </div>
-              <div data-action="method" role="button" tabIndex={0} aria-label={"Chuyển khoản QR ngân hàng"} className="payment-method border border-solid content-stretch flex flex-col items-start overflow-clip px-[20px] py-[18px] relative rounded-[14px] shrink-0 w-full" data-name="Method - Chuyển khoản QR ngân hàng">
+              <div data-action="method" role="button" tabIndex={0} aria-label={"Chuyển khoản QR ngân hàng"} className={`payment-method border border-solid content-stretch flex flex-col items-start overflow-clip px-[20px] py-[18px] relative rounded-[14px] shrink-0 w-full ${paymentMethod==='qr'?'is-selected':''}`} data-name="Method - Chuyển khoản QR ngân hàng" data-method="qr" aria-pressed={paymentMethod==='qr'}>
                 <div className="content-stretch flex gap-[14px] items-center overflow-clip relative shrink-0 w-full" data-name="Frame">
                   <div className="payment-radio" data-name="Radio" />
                   <p className="[word-break:break-word] font-['Inter:Medium'] font-medium leading-[normal] not-italic relative shrink-0 text-[#0f172a] text-[17px] whitespace-nowrap">
@@ -209,9 +211,7 @@ export default function Checkout() {
               </p>
               <p className="font-['Inter:Bold'] font-bold relative shrink-0 text-[32px]"><LiveText slot="total" /></p>
             </div>
-            <div data-action="pay" role="button" tabIndex={0} aria-label={"Thanh toán 2.597.000đ"} className="bg-[#014421] content-stretch flex h-[56px] items-center justify-center overflow-clip relative rounded-[12px] shrink-0 w-full" data-name="Button - Thanh toán 2.597.000đ">
-              <p className="[word-break:break-word] font-['Inter:Bold'] font-bold leading-[normal] not-italic relative shrink-0 text-[17px] text-white whitespace-nowrap"><LiveText slot="pay-label" /></p>
-            </div>
+            <CheckoutPayButton />
             <div data-action="cart" role="button" tabIndex={0} aria-label={"←  Quay lại giỏ hàng"} className="border border-[#e2e8f0] border-solid content-stretch flex h-[48px] items-center justify-center overflow-clip relative rounded-[12px] shrink-0 w-full" data-name="Button - ←  Quay lại giỏ hàng">
               <p className="[word-break:break-word] font-['Inter:Medium'] font-medium leading-[normal] not-italic relative shrink-0 text-[#014421] text-[17px] whitespace-pre">{`←  Quay lại giỏ hàng`}</p>
             </div>
