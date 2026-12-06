@@ -1,10 +1,9 @@
 import {PasswordField} from './Account'
 import {totals,priceLines} from './Pricing'
-import {courses} from './Shop'
 import React,{createContext,useContext,useId} from 'react'
 export const State=createContext({})
 export const money=n=>n.toLocaleString('vi-VN')+'đ'
-export function defaultCart(){return courses.slice(0,3)}
+export function defaultCart(){return []}
 export function FieldControl({field,label,hint}){
  const {profile,page,paymentErrors={},setPaymentErrors}=useContext(State)
  const error=page==='Checkout'?paymentErrors[field]:undefined, errorId=useId()
