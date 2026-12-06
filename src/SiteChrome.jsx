@@ -15,12 +15,11 @@ function isNavActive(page = '', target) {
 }
 
 export function LightHeader() {
-  const { page } = useContext(State)
+  const { page, member } = useContext(State)
   const navItems = [
     { action: 'home', label: 'Trang chủ' },
-    { action: 'explore', label: 'Khám phá' },
-    { action: 'catalog', label: 'Khóa học' },
-    { action: 'dashboard', label: 'Lộ trình' }
+    { action: 'catalog', label: 'Khám phá' },
+    ...(member ? [{ action: 'dashboard', label: 'Khóa học của tôi' }] : [])
   ]
 
   return (

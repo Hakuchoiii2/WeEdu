@@ -1,11 +1,11 @@
 const memberPages = new Set(['Member','Dashboard','Profile','Cart','Added','Checkout','Confirmation','Lesson','Tour1','Tour2','Tour3'])
 
 export function requiresMember(route) {
-  return memberPages.has(route.replace(/Dark/g,'').replace(/Part\d+/g,''))
+  return memberPages.has(route.split('?')[0].replace(/Dark/g,'').replace(/Part\d+/g,''))
 }
 
 export function canonicalRoute(route) {
-  const name=route.replace(/Dark/g,'').replace(/Part\d+/g,'')
+  const name=route.split('?')[0].replace(/Dark/g,'').replace(/Part\d+/g,'')
   return name==='Added'?'Cart':name
 }
 

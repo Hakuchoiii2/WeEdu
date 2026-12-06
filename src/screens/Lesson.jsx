@@ -1,3 +1,5 @@
+import ContextLesson from '../ContextLesson'
+import {courseById,lessonLink} from '../dashboard-model'
 import {LessonQuiz} from '../LessonQuiz'
 import React, { useContext, useEffect, useRef, useState } from 'react'
 import { FieldControl, State } from '../controls.jsx'
@@ -12,18 +14,18 @@ function formatClock(sec) {
   return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0')
 }
 
-export default function Lesson() {
-  const { profile } = useContext(State)
+function ReactLesson() {
+  const { profile,studyNotes,setStudyNotes,lessonContext,setLearningProgress } = useContext(State)
   const playerRef = useRef(null)
   const [playing, setPlaying] = useState(false)
-  const [time, setTime] = useState(285)
+  const [time, setTime] = useState(lessonContext.seconds)
   const [speed, setSpeed] = useState(1)
   const [centerTab, setCenterTab] = useState('transcript')
   const [sideTab, setSideTab] = useState('notes')
-  const [notes, setNotes] = useState([
-    { id: 1, stamp: '01:45', seconds: 105, text: 'Cần chú ý cơ chế rollback tự động khi server trả về lỗi, đảm bảo tính nhất quán dữ liệu người dùng.' },
-    { id: 2, stamp: '02:35', seconds: 155, text: 'Cách kết hợp useTransition với Server Actions để bắt trạng thái isPending chính xác.' }
-  ])
+  const belongs=note=>note.courseId==='react'&&note.lessonId==='optimistic'
+  const notes=studyNotes.filter(belongs)
+  const setNotes=update=>setStudyNotes(all=>{const next=update(all.filter(belongs));return [...next.map(note=>({...note,courseId:'react',lessonId:'optimistic'})),...all.filter(note=>!belongs(note))]})
+  useEffect(()=>{setLearningProgress(previous=>previous['react:optimistic']===time?previous:{...previous,'react:optimistic':time})},[time,setLearningProgress])
   const [comments, setComments] = useState([
     { id: 1, author: 'Nguyễn Hoàng Long', initial: 'L', ago: '10 phút trước', text: 'Có ai thử dùng React 19 useOptimistic với form có upload ảnh lớn chưa ạ? Có bị lag bộ nhớ không?', likes: 12 }
   ])
@@ -85,7 +87,7 @@ export default function Lesson() {
               <div className="relative shrink-0 w-full" data-name="Heading 1">
                 <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start relative size-full">
                   <div className="[word-break:break-word] flex flex-col font-['Inter:Bold'] font-bold justify-center leading-[0] not-italic relative shrink-0 text-[#0f172a] text-[14px] w-full">
-                    <p className="leading-[19.25px]">{`Lập trình Web Chuyên Nghiệp với React 19, Next.js & TypeScript`}</p>
+                    <p className="leading-[19.25px]">{courseById('react').title}</p>
                   </div>
                 </div>
               </div>
@@ -94,12 +96,12 @@ export default function Lesson() {
                   <div className="content-stretch flex items-center justify-between relative shrink-0 w-full" data-name="Container">
                     <div className="content-stretch flex flex-col items-start relative shrink-0" data-name="Container">
                       <div className="[word-break:break-word] flex flex-col font-['Inter:Semi_Bold'] font-semibold justify-center leading-[0] not-italic relative shrink-0 text-[#334155] text-[12px] whitespace-nowrap">
-                        <p className="leading-[16px]">Hoàn tất 60%</p>
+                        <p className="leading-[16px]">Hoàn tất {courseById('react').progress}%</p>
                       </div>
                     </div>
                     <div className="content-stretch flex flex-col items-start relative shrink-0" data-name="Container">
                       <div className="[word-break:break-word] flex flex-col font-['JetBrains_Mono:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[#64748b] text-[12px] whitespace-nowrap">
-                        <p className="leading-[16px]">9/15 bài</p>
+                        <p className="leading-[16px]">{courseById('react').completed}/{courseById('react').total} bài</p>
                       </div>
                     </div>
                   </div>
@@ -205,7 +207,7 @@ export default function Lesson() {
                 </div>
                 <div className="bg-white relative shrink-0 w-full" data-name="Background">
                   <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col gap-[6px] items-start p-[8px] relative size-full">
-                    <div className="content-stretch flex items-center justify-between p-[8px] relative rounded-[6px] shrink-0 w-full" data-name="Link">
+                    <a href={'#'+lessonLink('react','server')} className="content-stretch flex items-center justify-between p-[8px] relative rounded-[6px] shrink-0 w-full" data-name="Link">
                       <div className="content-stretch flex items-center overflow-clip relative shrink-0" data-name="Container">
                         <div className="relative shrink-0 size-[12px]" data-name="Container">
                           <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/42bb6.svg" />
@@ -223,8 +225,8 @@ export default function Lesson() {
                           <p className="leading-[16px]">8p12s</p>
                         </div>
                       </div>
-                    </div>
-                    <div className="content-stretch flex items-center justify-between p-[8px] relative rounded-[6px] shrink-0 w-full" data-name="Link">
+                    </a>
+                    <a href={'#'+lessonLink('react','actions')} className="content-stretch flex items-center justify-between p-[8px] relative rounded-[6px] shrink-0 w-full" data-name="Link">
                       <div className="content-stretch flex items-center overflow-clip relative shrink-0" data-name="Container">
                         <div className="relative shrink-0 size-[12px]" data-name="Container">
                           <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/42bb6.svg" />
@@ -242,7 +244,7 @@ export default function Lesson() {
                           <p className="leading-[16px]">11p40s</p>
                         </div>
                       </div>
-                    </div>
+                    </a>
                     <div className="bg-[#ecfdf5] border-[#059669] border-l-4 border-solid content-stretch flex items-center justify-between pl-[14px] pr-[10px] py-[10px] relative rounded-[6px] shrink-0 w-full" data-name="Link">
                       <div className="relative shrink-0" data-name="Container">
                         <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex isolate items-center overflow-clip relative rounded-[inherit] size-full">
@@ -984,4 +986,10 @@ export default function Lesson() {
       <Footer />
     </div>
   );
+}
+
+export default function Lesson(){
+ const {lessonContext}=useContext(State)
+ const key=lessonContext.course.id+':'+lessonContext.lesson.id+':'+lessonContext.seconds
+ return lessonContext.course.id==='react'&&lessonContext.lesson.id==='optimistic'?<ReactLesson key={key}/>:<ContextLesson key={key}/>
 }

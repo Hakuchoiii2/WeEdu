@@ -129,11 +129,7 @@ export default function ProfileDark() {
                 Hồ sơ cá nhân
               </p>
             </div>
-            <div data-action="dashboard" role="button" tabIndex={0} aria-label={"Khóa học của tôi"} className="content-stretch flex h-[46px] items-center overflow-clip px-[16px] relative rounded-[12px] shrink-0 w-full" data-name="Menu - Khóa học của tôi">
-              <p className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[normal] not-italic relative shrink-0 text-[#9eb3a6] text-[16px] whitespace-nowrap">
-                Khóa học của tôi
-              </p>
-            </div>
+
             <div data-action="orders" role="button" tabIndex={0} aria-label={"Lịch sử đơn hàng"} className="content-stretch flex h-[46px] items-center overflow-clip px-[16px] relative rounded-[12px] shrink-0 w-full" data-name="Menu - Lịch sử đơn hàng">
               <p className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[normal] not-italic relative shrink-0 text-[#9eb3a6] text-[16px] whitespace-nowrap">
                 Lịch sử đơn hàng
