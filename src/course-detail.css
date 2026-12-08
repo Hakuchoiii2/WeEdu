@@ -46,6 +46,9 @@
 .unit-box li {display:flex;align-items:center;gap:10px;padding:12px 14px;margin:5px 0;color:var(--muted)}
 .unit-box li:has(button) {border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
 .unit-box li button {background:var(--chip);border-radius:20px;padding:3px 12px;color:var(--accent);font-weight:600;font-size:12px}
+.unit-box li .unit-preview-play{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--accent);font-size:20px;cursor:pointer}
+.unit-box li .unit-preview-play:hover{background:var(--chip);border-color:var(--accent)}
+.unit-box li .unit-preview-play:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .detail-enrol {overflow:hidden;box-shadow:0 14px 24px -10px #09251940}
 .detail-poster {width:100%;aspect-ratio:16/9;position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:white;background:#16261f}
 .detail-poster img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.45);z-index:-1}

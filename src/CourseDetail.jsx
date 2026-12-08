@@ -32,7 +32,9 @@ export function CourseDetail({c}){
  const {member,favorites=[]}=useContext(State)
  const favorited=member&&favorites.includes(c.name)
  const [reviews,setReviews]=useState(false),[expanded,expand]=useState([0])
+ const [autoPlay,setAutoPlay]=useState(false)
  const tabs=useRef(null),[lesson,selectLesson]=useState(null),[shareMessage,setShareMessage]=useState('')
+ function previewLesson(index,play=false){setAutoPlay(play);selectLesson(index)}
  const python=c.id===0
  const [analysis,practice,project]=workshops[c.group]
  const [topic,advanced]=focus[c.id]?.length?focus[c.id]:[analysis,practice]
@@ -63,18 +65,18 @@ export function CourseDetail({c}){
      const seconds=python&&i===0?[540,900,690,570][j]:Math.round((j+1)*chapterMinutes[i]*60/counts[i])-Math.round(j*chapterMinutes[i]*60/counts[i])
      const duration=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')
      const free=i===0&&j<2
-     return <li key={j}><span aria-hidden="true">{free?'▷':'▫'}</span> {i+1}.{j+1}　{text}<time className="unit-duration">{duration}</time>{free&&<button onClick={()=>selectLesson(j)}>Xem thử</button>}</li>
+     return <li key={j}>{free?<button type="button" className="unit-preview-play" aria-label={'Phát xem thử bài '+(i+1)+'.'+(j+1)+': '+text} onClick={()=>previewLesson(j,true)}>▷</button>:<span aria-hidden="true">▫</span>} {i+1}.{j+1}　{text}<time className="unit-duration">{duration}</time>{free&&<button onClick={()=>previewLesson(j)}>Xem thử</button>}</li>
     })}</ol>}</section>
    })}</section>}
  </div><aside className="detail-enrol">
-  <button className="detail-poster" onClick={()=>selectLesson(0)}><img src={'/assets/'+poster} alt=""/><small>{python?'FULL HD 1080P':'BÀI HỌC MẪU'}</small><i>▶</i><b>Xem thử khóa học</b></button>
+  <button className="detail-poster" onClick={()=>previewLesson(0)}><img src={'/assets/'+poster} alt=""/><small>{python?'FULL HD 1080P':'BÀI HỌC MẪU'}</small><i>▶</i><b>Xem thử khóa học</b></button>
   <div className="detail-order"><p><strong>{money(c.price)}</strong>　<del>{money(c.list)}</del>　<Discount {...c}/></p><small className="offer-note">◷　Ưu đãi áp dụng chỉ còn <b>2 ngày</b></small>
    <button className="enrol-primary" data-action="buy-course" data-course={c.name}>ϟ　Đăng ký khóa học ngay</button><button className="enrol-secondary" data-action="add-course" data-course={c.name}>＋　Thêm vào giỏ hàng</button>
    <p className="refund">Cam kết hoàn tiền trong 7 ngày nếu không hài lòng</p><h3>Khóa học bao gồm:</h3><ul>{['Chứng chỉ hoàn thành được cấp bởi WeEdu','Bài tập thực hành sát thực tế kèm lời giải chi tiết','Hỗ trợ trực tiếp từ giảng viên và trợ giảng','Quyền truy cập trọn đời trên website và thiết bị di động','Tài liệu và bài mẫu theo từng chương'].map(item=><li key={item}>✓　{item}</li>)}</ul>
    <footer><button onClick={()=>{navigator.clipboard?.writeText(location.href).then(()=>setShareMessage('Đã sao chép liên kết'),()=>setShareMessage(location.href));if(!navigator.clipboard)setShareMessage(location.href)}}>Chia sẻ khóa học</button><button data-action="favorite" data-course={c.name} aria-pressed={favorited} className={favorited?'is-favorited':undefined}>{favorited?'♥ Đã lưu yêu thích':'♡ Lưu vào yêu thích'}</button></footer>
    {shareMessage&&<small role="status">{shareMessage}</small>}
   </div></aside></div>
-  {lesson!==null&&<CoursePreview course={c} poster={poster} lessons={freeLessons} lesson={lesson} selectLesson={selectLesson} topic={topic} project={project} close={()=>selectLesson(null)}/>}
+  {lesson!==null&&<CoursePreview autoPlay={autoPlay} course={c} poster={poster} lessons={freeLessons} lesson={lesson} selectLesson={selectLesson} topic={topic} project={project} close={()=>selectLesson(null)}/>}
  </article>
 }
 

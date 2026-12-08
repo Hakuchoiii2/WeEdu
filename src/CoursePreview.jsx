@@ -14,7 +14,7 @@ const pythonSteps=[
  ['Python có thể đọc dữ liệu, xử lý văn bản và tự động hóa những công việc lặp lại. Trong bài này, hãy bắt đầu bằng một phép tính nhỏ.','Gán gia = 15000 và so_luong = 3, sau đó chạy print(gia * so_luong). Kết quả 45000 là tổng tiền của ba món hàng.','Đổi số lượng thành 5. Hãy dự đoán kết quả trước khi chạy lại chương trình.'],
  ['Cài đặt Python 3 và mở một thư mục mới trong Visual Studio Code. Tạo tệp đầu tiên với tên hello.py.','Nhập print("Xin chào WeEdu") vào tệp, lưu lại và chọn Run Python File. Dòng chào sẽ xuất hiện trong cửa sổ Terminal.','Thay lời chào bằng tên của bạn và chạy lại. Nếu kết quả chưa đổi, kiểm tra xem tệp đã được lưu chưa.']
 ]
-export function CoursePreview({course,poster,lessons,lesson,selectLesson,topic,project,close}){
+export function CoursePreview({course,poster,lessons,lesson,selectLesson,topic,project,close,autoPlay=false}){
  const dialog=useRef(null),player=useRef(null)
  useEffect(()=>{
   const el=dialog.current,previous=document.body.style.overflow
@@ -23,7 +23,7 @@ export function CoursePreview({course,poster,lessons,lesson,selectLesson,topic,p
   return ()=>{el.close();document.body.style.overflow=previous}
  },[])
 
- const [time,seek]=useState(0),[playing,play]=useState(false),[started,start]=useState(false),[speed,rate]=useState(1)
+ const [time,seek]=useState(0),[playing,play]=useState(autoPlay),[started,start]=useState(autoPlay),[speed,rate]=useState(1)
  const python=course.id===0
  const titles=[...lessons,python?'Biến, kiểu dữ liệu và toán tử':'Bài thực hành: '+topic,'Bài tập cuối chương']
  const image='/assets/'+(python?'595aa.png':poster)

@@ -33,6 +33,11 @@ export function resolveCartRequest(member,items,course){
  const exists=items.some(item=>item[0]===course[0])
  return {requiresLogin:false,items:exists?items:[...items,course],added:!exists}
 }
+export function resumeLearning(history=[],progress={}){
+ const recent=history[0]
+ const context=resolveLesson(recent?lessonLink(recent.courseId,recent.lessonId,recent.seconds):'Lesson')
+ return resolveLesson(lessonLink(context.course.id,context.lesson.id,progress[context.course.id+':'+context.lesson.id]??context.seconds))
+}
 export const initialNotes=[
  {id:'react-optimistic',courseId:'react',lessonId:'optimistic',seconds:285,text:'Lưu ý: useOptimistic nhận vào 2 tham số (state ban đầu, và hàm cập nhật dự kiến). Cần rollback nếu server reject.'},
  {id:'ai-gradient',courseId:'ai',lessonId:'gradient',seconds:510,text:'Sử dụng Adam Optimizer với learning rate = 0.001 cho bài toán NLP. Theo dõi loss để đánh giá hội tụ.'},
