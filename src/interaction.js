@@ -35,8 +35,8 @@ export function upcomingDeadlines(deadlines, now = new Date()) {
   return deadlines.filter(item=>item.dueDate?item.dueDate>=today:new Date(item.dueAt).getTime()>=now.getTime()).sort((a,b)=>new Date(a.dueAt||a.dueDate)-new Date(b.dueAt||b.dueDate))
 }
 
-export function gradeQuiz(choice) {
-  return choice ? choice === 'B' ? 'correct' : 'wrong' : null
+export function gradeQuiz(choice,answer='B') {
+  return choice ? choice === answer ? 'correct' : 'wrong' : null
 }
 
 function validCard(value) {

@@ -10,9 +10,9 @@ const groups=['Công nghệ',...Object.keys(subjects)]
 const teachers=['Nguyễn Văn A','Trần Minh Châu','Phạm Thanh Hà','Đặng Thu An','Trần Thu Hà','Lê Ngọc Anh']
 const covers=['lagoon','orbit','solar','berry','cobalt','peach','iris','mint']
 const levels=['Cơ bản','Trung cấp','Nâng cao']
-const entries=courses.map(([name,price,tag,desc,image,list],i)=>{
+const entries=courses.map(([name,price,tag,desc,image,list,metadata],i)=>{
  const group=subjects[tag]?tag:groups[0], g=groups.indexOf(group)
- return {id:i,name,price,list,tag,desc,image,group,teacher:teachers[g],rating:i===0?4.8:[4.9,4.8,4.7,4.9][i%4],reviews:i===0?120:142+i*17,cover:covers[(i+g)%covers.length],hours:i===0?12:16+i%10*2,lessons:i===0?45:24+i%9*3,level:levels[[0,1,1,0,2,1,2,0][i%8]]}
+ return {id:i,name,price,list,tag,desc,image,group,teacher:teachers[g],rating:i===0?4.8:[4.9,4.8,4.7,4.9][i%4],reviews:i===0?120:142+i*17,cover:covers[(i+g)%covers.length],hours:i===0?12:16+i%10*2,lessons:i===0?45:24+i%9*3,level:levels[[0,1,1,0,2,1,2,0][i%8]],...metadata}
 })
 export function CardForCourse({id}){return <CourseCard c={entries[id]}/> }
 // Catalog route IDs for Fullstack, Figma, Data & AI and IELTS.
@@ -22,6 +22,10 @@ function CourseRow({ids,quickAdd}){
 }
 export function PopularCourses(){
  return <CourseRow ids={popularCourseIds}/>
+}
+const recommendedIds=entries.filter(c=>c.recommended).map(c=>c.id)
+export function MemberRecommendations(){
+ return <CourseRow ids={recommendedIds}/>
 }
 export function Suggestions(){
  return <CourseRow ids={[3,4,5,6]} quickAdd/>
@@ -41,7 +45,7 @@ export function CourseCard({c,quickAdd=false}){
     <div className="review-meta"><b>★ {c.rating.toFixed(1)}</b><span>({c.reviews.toLocaleString("vi-VN")} đánh giá)</span><i aria-hidden="true">•</i><small>{c.lessons} Bài giảng</small></div>
    </section>
    <footer>
-    <div><del>{money(c.list)}</del><Discount {...c}/><b>{money(c.price)}</b></div>
+    <div>{c.list>c.price&&<del>{money(c.list)}</del>}<Discount {...c}/><b>{money(c.price)}</b></div>
     {quickAdd
      ? <button type="button" className="suggestion-add" data-action="add-suggested" data-course={c.name} aria-label={'Thêm '+c.name+' vào giỏ'}>+</button>
      : <strong>Xem khóa học ↗</strong>}

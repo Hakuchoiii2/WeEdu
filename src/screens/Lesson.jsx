@@ -1,51 +1,56 @@
-import ContextLesson from '../ContextLesson'
+import {lessons} from '../lesson-content'
+import {NoteEditor,LearningDialog} from '../LearningWidgets'
+import {clock as formatClock} from '../dashboard-model'
 import LessonUnits from '../LessonUnits'
 import {LessonQuiz} from '../LessonQuiz'
 import React, { useContext, useEffect, useRef, useState } from 'react'
 import { FieldControl, State } from '../controls.jsx'
 import { LightHeader } from '../SiteChrome'
 import Footer from './Footer.jsx'
-
-const TOTAL_SECONDS = 645
-
-function formatClock(sec) {
-  const m = Math.floor(sec / 60)
-  const s = sec % 60
-  return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0')
-}
-
-function ReactLesson() {
+function InteractiveLesson() {
   const { profile,studyNotes,setStudyNotes,lessonContext,setLearningProgress } = useContext(State)
+  const {course,lesson}=lessonContext
+  const lessonKey=course.id+':'+lesson.id
+  const content=lessons[lessonKey]
+  const original=lessonKey==='react:optimistic'
+  const duration=lesson.duration
+  const number=course.lessons.filter(item=>item.unit===lesson.unit).indexOf(lesson)+1
+  const [editing,setEditing]=useState(null)
+  const [deleting,setDeleting]=useState(null)
+  const noteHint=original?'Lưu ý: useOptimistic nhận vào 2 tham số (state ban đầu, và hàm cập nhật dự kiến). Cần rollback nếu server reject.':'Nhập ghi chú cho bài học này…'
   const playerRef = useRef(null)
   const [playing, setPlaying] = useState(false)
   const [time, setTime] = useState(lessonContext.seconds)
   const [speed, setSpeed] = useState(1)
   const [centerTab, setCenterTab] = useState('transcript')
   const [sideTab, setSideTab] = useState('notes')
-  const belongs=note=>note.courseId==='react'&&note.lessonId==='optimistic'
-  const notes=studyNotes.filter(belongs)
-  const setNotes=update=>setStudyNotes(all=>{const next=update(all.filter(belongs));return [...next.map(note=>({...note,courseId:'react',lessonId:'optimistic'})),...all.filter(note=>!belongs(note))]})
-  useEffect(()=>{setLearningProgress(previous=>previous['react:optimistic']===time?previous:{...previous,'react:optimistic':time})},[time,setLearningProgress])
-  const [comments, setComments] = useState([
+  const notes=studyNotes.filter(note=>note.courseId===course.id&&note.lessonId===lesson.id)
+  useEffect(()=>{
+    setLearningProgress(previous=>previous[lessonKey]===time?previous:{...previous,[lessonKey]:time})
+  },[time,lessonKey,setLearningProgress])
+  const [comments, setComments] = useState(original ? [
     { id: 1, author: 'Nguyễn Hoàng Long', initial: 'L', ago: '10 phút trước', text: 'Có ai thử dùng React 19 useOptimistic với form có upload ảnh lớn chưa ạ? Có bị lag bộ nhớ không?', likes: 12 }
-  ])
-
+  ] : [])
+  function togglePlayback(){
+    if(time>=duration)setTime(0)
+    setPlaying(previous=>!previous)
+  }
   useEffect(() => {
     if (!playing) return
-    const t = setInterval(() => {
-      setTime(prev => (prev >= TOTAL_SECONDS ? 0 : prev + 1))
+    if(time>=duration){setPlaying(false);return}
+    const t = setTimeout(() => {
+      setTime(prev => Math.min(duration,prev+1))
     }, 1000 / speed)
-    return () => clearInterval(t)
-  }, [playing, speed])
-
+    return () => clearTimeout(t)
+  }, [playing, speed, time, duration])
   function handleSaveNote() {
     const input = document.querySelector('input[name="note"]')
     const text = input?.value.trim()
     if (!text) return
-    setNotes(prev => [{ id: Date.now(), stamp: formatClock(time), seconds: time, text }, ...prev])
+    const note={id:Date.now(),courseId:course.id,lessonId:lesson.id,stamp:formatClock(time),seconds:time,text}
+    setStudyNotes(prev=>[note,...prev])
     input.value = ''
   }
-
   function handleSendComment() {
     const input = document.querySelector('input[name="discussion"]')
     const text = input?.value.trim()
@@ -55,17 +60,17 @@ function ReactLesson() {
     input.value = ''
     setSideTab('discuss')
   }
-
   function toggleFullscreen() {
     if (document.fullscreenElement) document.exitFullscreen?.()
     else playerRef.current?.requestFullscreen?.()
   }
-
-  const progressPct = Math.min(100, Math.max(0, (time / TOTAL_SECONDS) * 100))
-
+  const progressPct = Math.min(100, Math.max(0, (time / duration) * 100))
   return (
     <div className="bg-[#f8faf8] content-stretch flex flex-col items-start relative w-[1920px]" data-name="WeEdu - Màn hình học Video tương tác (Light Mode)">
       <LightHeader />
+      <nav className="learning-breadcrumb" aria-label="Điều hướng bài học">
+        <a href="#Dashboard">← Khóa học của tôi</a><span>{course.short}</span>
+      </nav>
       <div className="react-lesson-layout" data-name="MainContentLayout (2 Cột)">
         <div className="react-lesson-main" data-name="Section">
           <div className="absolute bg-white border-[#e2e8f0] border-b border-solid content-stretch flex items-center justify-between left-0 pb-[15px] pt-[14px] px-[24px] right-0 top-0" data-name="Background+HorizontalBorder">
@@ -74,7 +79,7 @@ function ReactLesson() {
                 <div className="content-stretch flex items-center relative shrink-0 w-full" data-name="Container">
                   <div className="content-stretch flex flex-col items-start relative shrink-0" data-name="Container">
                     <div className="[word-break:break-word] flex flex-col font-['Inter:Semi_Bold'] font-semibold justify-center leading-[0] not-italic relative shrink-0 text-[#047857] text-[12px] whitespace-nowrap">
-                      <p className="leading-[16px]">Unit 3</p>
+                      <p className="leading-[16px]">Unit {lesson.unit}</p>
                     </div>
                   </div>
                   <div className="content-stretch flex flex-col items-start pl-[8px] relative shrink-0" data-name="Margin">
@@ -84,13 +89,13 @@ function ReactLesson() {
                   </div>
                   <div className="content-stretch flex flex-col items-start pl-[8px] relative shrink-0" data-name="Margin">
                     <div className="[word-break:break-word] flex flex-col font-['Inter:Semi_Bold'] font-semibold justify-center leading-[0] not-italic relative shrink-0 text-[#047857] text-[12px] whitespace-nowrap">
-                      <p className="leading-[16px]">Bài 3</p>
+                      <p className="leading-[16px]">Bài {number}</p>
                     </div>
                   </div>
                 </div>
                 <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Heading 2">
                   <div className="[word-break:break-word] flex flex-col font-['Inter:Bold'] font-bold justify-center leading-[0] not-italic relative shrink-0 text-[#0f172a] text-[16px] whitespace-nowrap">
-                    <p className="leading-[24px]">{`Xử lý Optimistic UI & Streaming với Next.js App Router`}</p>
+                    <p className="leading-[24px]">{lesson.title}</p>
                   </div>
                 </div>
                 <div className="content-stretch flex items-center pt-[6px] relative shrink-0 w-full" data-name="Container">
@@ -100,7 +105,7 @@ function ReactLesson() {
                     </div>
                     <div className="content-stretch flex flex-col items-start pl-[6px] relative shrink-0" data-name="Margin">
                       <div className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#475569] text-[12px] whitespace-nowrap">
-                        <p className="leading-[16px]">10p45s</p>
+                        <p className="leading-[16px]">{Math.floor(duration/60)}p{String(duration%60).padStart(2,'0')}s</p>
                       </div>
                     </div>
                   </div>
@@ -111,7 +116,7 @@ function ReactLesson() {
                       </div>
                       <div className="content-stretch flex flex-col items-start pl-[6px] relative shrink-0" data-name="Margin">
                         <div className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#475569] text-[12px] whitespace-nowrap">
-                          <p className="leading-[16px]">6 phút đọc</p>
+                          <p className="leading-[16px]">{Math.ceil(duration/120)} phút đọc</p>
                         </div>
                       </div>
                     </div>
@@ -146,6 +151,7 @@ function ReactLesson() {
           <div ref={playerRef} className="react-lesson-player absolute aspect-video bg-[#020617] content-stretch flex flex-col items-start justify-end left-0 overflow-clip pt-[453.44px] right-0 shadow-[0px_4px_6px_-1px_rgba(0,0,0,0.1),0px_2px_4px_-2px_rgba(0,0,0,0.1)] top-[95px]" data-name="Background+Shadow">
             <div className="absolute bg-[#0c141f] content-stretch flex inset-0 items-center justify-center overflow-clip" data-name="Background">
               <div className="flex-[1_0_0] h-full min-w-px opacity-95 relative" style={{ backgroundImage: "linear-gradient(150.48822641729672deg, rgb(11, 19, 32) 0%, rgb(9, 24, 26) 50%, rgb(2, 6, 23) 100%)" }} data-name="Background">
+                {original ? <>
                 <div className="absolute content-stretch flex flex-col items-start left-[32px] right-[32px] top-[31px]" data-name="Container">
                   <div className="[word-break:break-word] flex flex-col font-['JetBrains_Mono:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[#94a3b8] text-[12px] whitespace-nowrap">
                     <p className="leading-[19.5px]">{`// WeEdu Interactive Lesson: Optimistic UI Hook Implementation`}</p>
@@ -195,8 +201,13 @@ function ReactLesson() {
                     <span className="leading-[19.5px] text-[#94a3b8]">{`// ${playing ? 'Đang phát' : 'Tạm dừng'} bài giảng tại mốc thời lượng ${formatClock(time)}...`}</span>
                   </p>
                 </div>
+                </> : <div className="lesson-example">
+                  <p>// {lesson.title}</p>
+                  <pre>{content.example}</pre>
+                  <p>// {playing ? 'Đang phát' : 'Tạm dừng'} bài giảng tại mốc thời lượng {formatClock(time)}...</p>
+                </div>}
               </div>
-              <div data-action="play" role="button" tabIndex={0} aria-label={playing ? 'Tạm dừng video' : 'Phát video'} onClick={() => setPlaying(p => !p)} className="absolute bg-[rgba(5,150,105,0.9)] border-2 border-[#6ee7b7] border-solid content-stretch flex items-center justify-center left-[439.5px] p-[2px] rounded-[9999px] size-[80px] top-[229.72px]" data-name="Button - Play video">
+              <div data-action="play" role="button" tabIndex={0} aria-label={playing ? 'Tạm dừng video' : 'Phát video'} onClick={togglePlayback} className="absolute bg-[rgba(5,150,105,0.9)] border-2 border-[#6ee7b7] border-solid content-stretch flex items-center justify-center left-[439.5px] p-[2px] rounded-[9999px] size-[80px] top-[229.72px]" data-name="Button - Play video">
                 <div className="absolute bg-[rgba(255,255,255,0)] left-[-2px] rounded-[9999px] shadow-[0px_25px_50px_-12px_rgba(0,0,0,0.25)] size-[80px] top-[-2px]" data-name="Button - Play video:shadow" />
                 {playing ? (
                   <span className="text-white font-bold text-[22px]">Ⅱ</span>
@@ -235,14 +246,13 @@ function ReactLesson() {
               <div className="relative shrink-0 w-full" data-name="Container">
                 <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start relative size-full">
                   <div className="[word-break:break-word] flex flex-col font-['Inter:Medium'] font-medium justify-center leading-[0] not-italic relative shrink-0 text-[#1e293b] text-[12px] w-full">
-                    <p className="leading-[19.5px] mb-0">Hàm nào trong React 19 cho phép hiển thị giá trị</p>
-                    <p className="leading-[19.5px]">dự kiến trước khi Server Action hoàn tất?</p>
+                    <p className="leading-[19.5px]">{content.question}</p>
                   </div>
                 </div>
               </div>
               <div className="relative shrink-0 w-full" data-name="Container">
                 <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col gap-[6px] items-start pt-[4px] relative size-full">
-                  <LessonQuiz />
+                  <LessonQuiz content={content} />
                 </div>
               </div>
             </div>
@@ -254,16 +264,15 @@ function ReactLesson() {
                       <div className="bg-[rgba(255,255,255,0)] relative rounded-[9999px] shadow-[0px_4px_6px_-1px_rgba(0,0,0,0.1),0px_2px_4px_-2px_rgba(0,0,0,0.1)] shrink-0 size-[14px]" data-name="Overlay+Shadow" />
                     </div>
                   </div>
-                  <div className="absolute bg-[#bcb88a] inset-[0_84.68%_0_15%] rounded-[1px]" data-name="Background" />
-                  <div className="absolute bg-[#bcb88a] inset-[0_75.68%_0_24%] rounded-[1px]" data-name="Background" />
-                  <div className="absolute bg-[#facc15] inset-[0_55.18%_0_44.5%] rounded-[1px]" data-name="Background" />
-                  <div className="absolute bg-[#bcb88a] inset-[0_29.68%_0_70%] rounded-[1px]" data-name="Background" />
-                  <div className="absolute bg-[#facc15] inset-[0_11.68%_0_88%] rounded-[1px]" data-name="Background" />
+                  {[80,285,435].map(sec=>(
+                  <span key={sec} className="lesson-marker" style={{left:(sec/duration)*100+'%'}} />
+                ))}
+                <input type="range" className="lesson-timeline" aria-label="Tiến độ bài học" min="0" max={duration} value={time} onChange={e=>setTime(Number(e.target.value))} />
                 </div>
               </div>
               <div className="content-stretch flex items-center justify-between relative shrink-0 w-full" data-name="Container">
                 <div className="content-stretch flex items-center relative shrink-0" data-name="Container">
-                  <div data-action="play" role="button" tabIndex={0} aria-label={playing ? 'Tạm dừng' : 'Phát'} onClick={() => setPlaying(p => !p)} className="h-[12.264px] relative shrink-0 w-[10.5px] flex items-center justify-center text-white text-[11px]" data-name="Button - Pause">
+                  <div data-action="play" role="button" tabIndex={0} aria-label={playing ? 'Tạm dừng' : 'Phát'} onClick={togglePlayback} className="h-[12.264px] relative shrink-0 w-[10.5px] flex items-center justify-center text-white text-[11px]" data-name="Button - Pause">
                     {playing ? <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/09a4e.svg" /> : '▶'}
                   </div>
                   <div className="content-stretch flex flex-col items-start pl-[14px] relative shrink-0" data-name="Button - Tua lại 10 giây:margin">
@@ -272,13 +281,13 @@ function ReactLesson() {
                     </div>
                   </div>
                   <div className="content-stretch flex flex-col items-start pl-[14px] relative shrink-0" data-name="Button - Tua tới 10 giây:margin">
-                    <div data-action="forward" role="button" tabIndex={0} aria-label={"Tua tới 10 giây"} onClick={() => setTime(t => Math.min(TOTAL_SECONDS, t + 10))} className="h-[10.5px] relative shrink-0 w-[10.875px]" data-name="Button - Tua tới 10 giây">
+                    <div data-action="forward" role="button" tabIndex={0} aria-label={"Tua tới 10 giây"} onClick={() => setTime(t => Math.min(duration, t + 10))} className="h-[10.5px] relative shrink-0 w-[10.875px]" data-name="Button - Tua tới 10 giây">
                       <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/05338.svg" />
                     </div>
                   </div>
                   <div className="content-stretch flex flex-col items-start pl-[14px] relative shrink-0" data-name="Margin">
                     <div className="[word-break:break-word] flex flex-col font-['JetBrains_Mono:Regular'] font-normal justify-center leading-[0] relative shrink-0 text-[#34d399] text-[12px] tracking-[0.3px] whitespace-nowrap">
-                      <p className="leading-[16px]">{formatClock(time)} / 10:45</p>
+                      <p className="leading-[16px]">{formatClock(time)} / {formatClock(duration)}</p>
                     </div>
                   </div>
                 </div>
@@ -359,11 +368,15 @@ function ReactLesson() {
                           </div>
                         </div>
                       </div>
-                      {[
+                      {(original ? [
                         { sec: 0, stamp: '00:00', active: time < 45, lines: ['Chào mừng các bạn đến với bài học xử lý Optimistic UI trong React 19 và Next.js App Router. Trong bài này, chúng ta sẽ tối ưu hóa trải', 'nghiệm người dùng tức thì mà không cần chờ phản hồi mạng.'] },
                         { sec: 45, stamp: '00:45', active: time >= 45 && time < 85, lines: ['Chúng ta sẽ tìm hiểu cơ chế hook useOptimistic() và cách nó cập nhật giao diện người dùng tức thì trước khi server hoàn tất phản hồi.', 'Điều này giúp loại bỏ hoàn toàn độ trễ thị giác khi bấm nút gửi.'] },
                         { sec: 85, stamp: '01:25', active: time >= 85, lines: ['Xem xét ví dụ thực tế: khi gửi một bình luận trong ứng dụng e-learning này, phản hồi hiển thị ngay lập tức trong luồng bình luận với', 'trạng thái "đang xử lý".'] }
-                      ].map(row => (
+                      ] : [
+                        {sec:0,stamp:'00:00',active:time<45,lines:[lesson.title,content.summary]},
+                        {sec:45,stamp:'00:45',active:time>=45&&time<85,lines:[content.faq,content.tip]},
+                        {sec:85,stamp:'01:25',active:time>=85,lines:['Thực hành',content.task]}
+                      ]).map(row => (
                         <div key={row.stamp} role="button" tabIndex={0} onClick={() => setTime(row.sec)} className={`${row.active ? 'bg-[rgba(236,253,245,0.6)] border-[#059669] border-l-4 pl-[16px] pr-[13px]' : 'bg-[rgba(248,250,252,0.6)] border-[#e2e8f0] p-[13px]'} border border-solid content-stretch flex items-start py-[13px] relative rounded-[8px] shrink-0 w-full cursor-pointer`} data-name="Overlay+Border">
                           <div className={`${row.active ? 'bg-[#059669] border-[#059669]' : 'bg-[#d1fae5] border-[#a7f3d0]'} border border-solid relative rounded-[4px] shrink-0`} data-name="Background+Border">
                             <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start px-[11px] py-[5px] relative size-full">
@@ -374,7 +387,7 @@ function ReactLesson() {
                           </div>
                           <div className="relative shrink-0" data-name="Margin">
                             <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start pl-[16px] relative size-full">
-                              <div className={`[word-break:break-word] flex flex-col ${row.active ? "font-['Inter:Medium'] font-medium text-[#0f172a]" : "font-['Inter:Regular'] font-normal text-[#334155]"} justify-center leading-[0] not-italic relative shrink-0 text-[12px] whitespace-nowrap`}>
+                              <div className={`[word-break:break-word] flex flex-col ${row.active ? "font-['Inter:Medium'] font-medium text-[#0f172a]" : "font-['Inter:Regular'] font-normal text-[#334155]"} justify-center leading-[0] not-italic relative shrink-0 text-[12px] `}>
                                 <p className="leading-[19.5px] mb-0">{row.lines[0]}</p>
                                 <p className="leading-[19.5px]">{row.lines[1]}</p>
                               </div>
@@ -384,7 +397,7 @@ function ReactLesson() {
                       ))}
                     </div>
                   )}
-                  {centerTab === 'docs' && (
+                  {original && centerTab === 'docs' && (
                     <div className="flex flex-col gap-[12px] w-full text-[13px] text-[#334155]">
                       <p className="font-semibold text-[#0f172a]">Tài liệu đính kèm bài học (2 tệp)</p>
                       <div className="flex items-center justify-between p-[12px] rounded-[8px] border border-[#e2e8f0] bg-[#f8fafc]">
@@ -397,7 +410,7 @@ function ReactLesson() {
                       </div>
                     </div>
                   )}
-                  {centerTab === 'overview' && (
+                  {original && centerTab === 'overview' && (
                     <div className="flex flex-col gap-[10px] w-full text-[13px] text-[#334155] leading-[20px]">
                       <p className="font-semibold text-[#0f172a]">Mục tiêu bài học: Xử lý Optimistic UI &amp; Streaming</p>
                       <p>• Hiểu cách hook <code className="text-[#047857]">useOptimistic()</code> quản lý state tạm thời trong React 19 khi chờ Server Action phản hồi.</p>
@@ -405,7 +418,7 @@ function ReactLesson() {
                       <p>• Áp dụng vào luồng bình luận thời gian thực trong dự án Next.js App Router.</p>
                     </div>
                   )}
-                  {centerTab === 'faq' && (
+                  {original && centerTab === 'faq' && (
                     <div className="flex flex-col gap-[10px] w-full text-[13px] text-[#334155] leading-[20px]">
                       <div className="p-[12px] rounded-[8px] border border-[#e2e8f0] bg-[#f8fafc]">
                         <p className="font-semibold text-[#0f172a]">Khi Server Action bị lỗi, state tạm có tự xóa không?</p>
@@ -416,6 +429,9 @@ function ReactLesson() {
                         <p>Nên bọc action trong transition hoặc dùng trực tiếp thuộc tính action của form để React theo dõi trạng thái pending.</p>
                       </div>
                     </div>
+                  )}
+                  {!original && centerTab !== 'transcript' && (
+                    <LessonResources tab={centerTab} content={content} title={lesson.title}/>
                   )}
                 </div>
               </div>
@@ -515,12 +531,11 @@ function ReactLesson() {
                   <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start overflow-auto pb-[28px] pt-[12px] px-[12px] relative rounded-[inherit] size-full">
                     <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container">
                       <div className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#1e293b] text-[12px] w-full whitespace-pre-wrap">
-                        <p className="leading-[16px] mb-0">{`Lưu ý: useOptimistic nhận vào 2 tham số (state ban đầu, và hàm cập nhật `}</p>
-                        <p className="leading-[16px]">dự kiến). Cần rollback nếu server reject.</p>
+                        <p className="leading-[16px]">{noteHint}</p>
                       </div>
                     </div>
                   </div>
-                <FieldControl field={"note"} label={"Lưu ý: useOptimistic nhận vào 2 tham số (state ban đầu, và hàm cập nhật dự kiến). Cần rollback nếu server reject."} hint={"Lưu ý: useOptimistic nhận vào 2 tham số (state ban đầu, và hàm cập nhật dự kiến). Cần rollback nếu server reject."} /></div>
+                  <FieldControl field="note" label="Ghi chú bài học" hint={noteHint} /></div>
                 <div className="bg-[#f8fafc] border-[#e2e8f0] border-solid border-t relative shrink-0 w-full" data-name="Background+HorizontalBorder">
                   <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-center justify-between pb-[8px] pt-[9px] px-[12px] relative size-full">
                     <div className="relative shrink-0" data-name="Container">
@@ -549,11 +564,11 @@ function ReactLesson() {
             {sideTab === 'questions' && (
               <div className="flex flex-col gap-[10px] pt-[16px] w-full text-[12px] text-[#334155]">
                 <p className="font-bold text-[#475569] uppercase tracking-[0.6px]">CÂU HỎI TRONG BÀI HỌC (3)</p>
-                {[
+                {(original ? [
                   ['01:20', 'Tại sao không dùng useState thay cho useOptimistic?'],
                   ['04:45', 'Hàm nào cho phép hiển thị giá trị dự kiến trước khi Server Action xong?'],
                   ['07:15', 'Làm sao xử lý lỗi khi optimistic update thất bại?']
-                ].map(([stamp, q]) => (
+                ] : [['01:20',content.faq],['04:45',content.question],['07:15',content.task]]).map(([stamp, q]) => (
                   <div key={stamp} className="p-[12px] rounded-[8px] border border-[#e2e8f0] bg-[#f8fafc] flex flex-col gap-[6px]">
                     <span className="text-[#047857] font-['JetBrains_Mono:Medium'] text-[11px]">Mốc {stamp}</span>
                     <p className="font-medium text-[#0f172a]">{q}</p>
@@ -584,11 +599,12 @@ function ReactLesson() {
                                 <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/4bf8c.svg" />
                               </div>
                               <div className="[word-break:break-word] flex flex-col font-['JetBrains_Mono:Medium'] font-medium justify-center leading-[0] relative shrink-0 text-[#047857] text-[11px] whitespace-nowrap">
-                                <p className="leading-[16.5px]">{n.stamp}</p>
+                                <p className="leading-[16.5px]">{formatClock(n.seconds)}</p>
                               </div>
                             </button>
                             <div className="content-stretch flex items-center relative shrink-0" data-name="Container">
-                              <button type="button" aria-label="Xóa ghi chú" onClick={() => setNotes(prev => prev.filter(x => x.id !== n.id))} className="h-[20px] relative shrink-0 w-[10.5px]" data-name="Button - Xóa ghi chú">
+                              <button type="button" className="learning-link" onClick={()=>setEditing(n)}>Sửa</button>
+                              <button type="button" aria-label="Xóa ghi chú" onClick={() => setDeleting(n)} className="h-[20px] relative shrink-0 w-[10.5px]" data-name="Button - Xóa ghi chú">
                                 <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/64c98.svg" />
                               </button>
                             </div>
@@ -604,6 +620,7 @@ function ReactLesson() {
                       </div>
                     ))}
                   </div>
+                  <a className="learning-link" href="#Dashboard">Xem tất cả ghi chú →</a>
                 </div>
                 <div className="content-stretch flex flex-col items-start pt-[16px] relative shrink-0 w-full" data-name="Margin">
                   <div className="border-[#e2e8f0] border-solid border-t content-stretch flex flex-col gap-[8px] items-start pt-[17px] relative shrink-0 w-full" data-name="HorizontalBorder">
@@ -697,12 +714,34 @@ function ReactLesson() {
         </div></aside>
       </div>
       <Footer />
+      {editing && <NoteEditor note={editing} close={()=>setEditing(null)}/>}
+      {deleting && <LearningDialog title="Xóa ghi chú?" close={()=>setDeleting(null)}>
+        <p>{deleting.text}</p>
+        <div className="learning-dialog-actions">
+          <button type="button" onClick={()=>setDeleting(null)}>Hủy</button>
+          <button type="button" className="learning-danger" onClick={()=>{
+            setStudyNotes(prev=>prev.filter(note=>note.id!==deleting.id))
+            setDeleting(null)
+          }}>Xóa ghi chú</button>
+        </div>
+      </LearningDialog>}
     </div>
   );
 }
-
 export default function Lesson(){
  const {lessonContext}=useContext(State)
  const key=lessonContext.course.id+':'+lessonContext.lesson.id+':'+lessonContext.seconds
- return lessonContext.course.id==='react'&&lessonContext.lesson.id==='optimistic'?<ReactLesson key={key}/>:<ContextLesson key={key}/>
+ return <InteractiveLesson key={key}/>
+}
+
+function LessonResources({tab,content,title}){
+ const docs=[['Tóm tắt bài học',content.summary+'\n'+content.tip],['Ví dụ và bài tập',content.example+'\n\n'+content.task]]
+ return <div className="lesson-resources">
+  {tab==='docs' && docs.map(([label,text])=>
+    <a key={label} download={title+' - '+label+'.txt'} href={'data:text/plain;charset=utf-8,'+encodeURIComponent(text)}>
+      {label} · {title}<span>Tải xuống ↓</span>
+    </a>)}
+  {tab==='overview' && <><strong>{title}</strong><p>{content.summary}</p><p>Thực hành · {content.task}</p></>}
+  {tab==='faq' && <><strong>{content.faq}</strong><p>{content.tip}</p></>}
+ </div>
 }

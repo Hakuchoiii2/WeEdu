@@ -298,16 +298,15 @@ export default function CheckoutDark() {
               <img alt="" className="relative rounded-[12px] shrink-0 size-[64px]" style={{objectFit:"cover"}} src={cover(item.name)} />
               <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[4px] items-start leading-[normal] min-w-px not-italic overflow-clip relative whitespace-nowrap" data-name="Frame">
                 <p className="font-['Inter:Semi_Bold'] font-semibold relative shrink-0 text-[#f0f6f2] text-[16px]">{item.name}</p>
-                <p className="font-['Inter:Bold'] font-bold relative shrink-0 text-[#63d6a1] text-[15px]"><del className="list-price">{money(item.list)}</del><Discount {...item}/> {item.formattedPrice}<small className="line-saving">Giảm {money(item.saving)}</small></p>
+                <p className="font-['Inter:Bold'] font-bold relative shrink-0 text-[#63d6a1] text-[15px]"><del className="list-price">{money(item.list)}</del><Discount {...item}/><br />{item.formattedPrice}</p>
               </div>
             </div>)}</OrderRows>
             
             
-            <div className="bg-[#30463a] h-px relative shrink-0 w-full" data-name="Divider" />
             <Breakdown />
             <div className="[word-break:break-word] content-stretch flex items-center justify-between leading-[normal] not-italic overflow-clip relative shrink-0 text-[#f0f6f2] w-full whitespace-nowrap" data-name="Row - Tổng cộng">
               <p className="font-['Inter:Regular'] font-normal relative shrink-0 text-[15px]">
-                Tổng cộng
+                Thành tiền
               </p>
               <p className="font-['Inter:Bold'] font-bold relative shrink-0 text-[32px]"><LiveText slot="total" /></p>
             </div>

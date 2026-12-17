@@ -139,7 +139,7 @@ export default function Tour3Dark() {
                 Lịch sử đơn hàng
               </p>
             </div>
-            <div data-action="edit-profile" role="button" tabIndex={0} aria-label={"Cài đặt tài khoản"} className="content-stretch flex h-[46px] items-center overflow-clip px-[16px] relative rounded-[12px] shrink-0 w-full" data-name="Menu - Cài đặt tài khoản">
+            <div data-action="settings" role="button" tabIndex={0} aria-label={"Cài đặt tài khoản"} className="content-stretch flex h-[46px] items-center overflow-clip px-[16px] relative rounded-[12px] shrink-0 w-full" data-name="Menu - Cài đặt tài khoản">
               <p className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[normal] not-italic relative shrink-0 text-[#9eb3a6] text-[16px] whitespace-nowrap">
                 Cài đặt tài khoản
               </p>

@@ -5,7 +5,7 @@ import {money} from '../controls'
 import {CartIcon, cover} from '../Shop'
 import {Suggestions} from '../Academy'
 import ThemeSwitch from '../ThemeSwitch'
-import { FieldControl, LiveText, OrderRows } from '../controls.jsx'
+import { FieldControl, LiveText, CartSelectionButton, OrderRows } from '../controls.jsx'
 
 export default function AddedDark() {
   return (
@@ -123,11 +123,12 @@ export default function AddedDark() {
             Giỏ hàng
           </p>
         </div>
-        <div className="[word-break:break-word] content-stretch flex gap-[20px] items-end leading-[normal] not-italic overflow-clip relative shrink-0 whitespace-nowrap" data-name="Page title">
+        <div className="[word-break:break-word] content-stretch flex flex-col gap-[8px] items-start leading-[normal] not-italic overflow-clip relative shrink-0 whitespace-nowrap" data-name="Page title">
           <p data-action="cart" role="button" tabIndex={0} aria-label={"Giỏ hàng"} className="font-['Inter:Bold'] font-bold relative shrink-0 text-[#f0f6f2] text-[36px]">
             Giỏ hàng
           </p>
           <p className="font-['Inter:Regular'] font-normal relative shrink-0 text-[#9eb3a6] text-[16px]"><LiveText slot="cart-caption" /></p>
+          <CartSelectionButton />
         </div>
         <div className="content-stretch flex gap-[32px] items-start overflow-clip relative shrink-0 w-full" data-name="Cart + Summary">
           <div className="content-stretch flex flex-[1_0_0] flex-col gap-[20px] items-start min-w-px overflow-clip relative" data-name="Cart Items">

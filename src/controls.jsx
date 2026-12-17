@@ -26,6 +26,17 @@ export function OrderRows({children}){
  const list=page==='Cart'?items:items.filter(i=>!selected||selected.includes(i[0]))
  return list.length?list.map(([name,price,category,description])=>{const [instructor,lessons,duration]=courseMeta[name]||['Giảng viên WeEdu','24 bài học','6 giờ 30 phút'];return <div style={{display:'contents'}} key={name} data-item={name}>{children({name,...priceLines([[name,price]])[0],formattedPrice:money(price),category,description,instructor,lessons,duration,selected:!selected||selected.includes(name)})}</div>}):<section className="cart-empty" aria-label="Giỏ hàng trống"><span className="cart-empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M3 3h2l3 12h10l3-8H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg></span><h2>Giỏ hàng của bạn đang trống</h2><p>Khám phá khóa học phù hợp và bắt đầu hành trình học tập của bạn.</p><button type="button" data-action="catalog">Khám phá khóa học →</button></section>
 }
+export function CartSelectionButton(){
+ const {items,selected,setSelected}=useContext(State)
+ if(!items.length)return null
+ const allSelected=items.every(([name])=>selected.includes(name))
+ return (
+  <button type="button" className="cart-selection" onClick={()=>setSelected(allSelected?[]:items.map(([name])=>name))}>
+   {allSelected?'Bỏ chọn tất cả':'Chọn tất cả'}
+  </button>
+ )
+}
+
 export function CartCheckoutButton(){
  const {items,selected}=useContext(State),disabled=!items.some(item=>selected.includes(item[0]))
  return <button type="button" data-action="checkout" className="checkout-button" disabled={disabled} aria-disabled={disabled}>{disabled?'Chọn khóa học để thanh toán':<LiveText slot="pay-label"/>}</button>

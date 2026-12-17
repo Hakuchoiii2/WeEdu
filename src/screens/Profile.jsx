@@ -3,9 +3,11 @@ import { FieldControl, LiveText, State, money } from '../controls.jsx'
 import { LightHeader } from '../SiteChrome'
 import Footer from './Footer.jsx'
 
+const tabs = { profile: 'Hồ sơ cá nhân', orders: 'Lịch sử đơn hàng', settings: 'Cài đặt tài khoản' }
+
 export default function Profile() {
-  const { profile, orders, showingOrders } = useContext(State)
-  const title = showingOrders ? 'Lịch sử đơn hàng' : 'Hồ sơ cá nhân'
+  const { profile, orders, profileTab, preferences } = useContext(State)
+  const title = tabs[profileTab]
   return (
     <div className="bg-[#f8faf8] content-stretch flex flex-col items-start relative size-full" data-name="Hồ sơ cá nhân">
       <LightHeader />
@@ -20,16 +22,15 @@ export default function Profile() {
           <p data-action="profile" role="button" tabIndex={0} aria-label={"Hồ sơ cá nhân"} className="font-['Inter:Medium'] font-medium relative shrink-0 text-[#0f172a]">
             Hồ sơ cá nhân
           </p>
-          {showingOrders && <><span>/</span><span className="text-[#0f172a]">{title}</span></>}
+          {profileTab !== 'profile' && <><span>/</span><span className="text-[#0f172a]">{title}</span></>}
         </div>
         <p className="[word-break:break-word] font-['Inter:Bold'] font-bold leading-[normal] not-italic relative shrink-0 text-[#0f172a] text-[36px] whitespace-nowrap">
           {title}
         </p>
         <div className="content-stretch flex gap-[32px] items-start overflow-clip relative shrink-0 w-full" data-name="Sidebar + Main">
           <div className="bg-white border border-[#e2e8f0] border-solid content-stretch flex flex-col gap-[6px] items-start overflow-clip p-[16px] relative rounded-[20px] shrink-0 w-[300px]" data-name="Menu bên trái">
-            {['profile', 'orders'].map(action => {
-              const active = showingOrders === (action === 'orders')
-              const label = action === 'orders' ? 'Lịch sử đơn hàng' : 'Hồ sơ cá nhân'
+            {Object.entries(tabs).map(([action, label]) => {
+              const active = profileTab === action
               return (
                 <div key={action} data-action={action} role="button" tabIndex={0} aria-current={active ? 'page' : undefined}
                   className={`content-stretch flex h-[46px] items-center overflow-clip px-[16px] relative rounded-[12px] shrink-0 w-full ${active ? 'bg-[#ecfdf5] border border-[#047857] border-solid' : ''}`}
@@ -38,13 +39,9 @@ export default function Profile() {
                 </div>
               )
             })}
-            <div data-action="edit-profile" role="button" tabIndex={0} aria-label={"Cài đặt tài khoản"} className="content-stretch flex h-[46px] items-center overflow-clip px-[16px] relative rounded-[12px] shrink-0 w-full" data-name="Menu - Cài đặt tài khoản">
-              <p className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[normal] not-italic relative shrink-0 text-[#64748b] text-[16px] whitespace-nowrap">
-                Cài đặt tài khoản
-              </p>
-            </div>
           </div>
-          {showingOrders ? <OrderHistory orders={orders} /> :
+          {profileTab === 'settings' ? <AccountSettings /> :
+           profileTab === 'orders' ? <OrderHistory orders={orders} /> :
           <div className="content-stretch flex flex-[1_0_0] flex-col gap-[24px] items-start min-w-px overflow-clip relative" data-name="Main column">
             <div className="bg-white border border-[#e2e8f0] border-solid content-stretch flex gap-[24px] items-center overflow-clip px-[28px] py-[24px] relative rounded-[20px] shrink-0 w-full" data-name="Thông tin tài khoản">
               <div className="content-stretch flex items-center justify-center overflow-clip relative rounded-[44px] shrink-0 size-[88px]" style={{ backgroundColor: profile.avatarColor || '#014421' }} data-name="Avatar large">
@@ -88,6 +85,7 @@ export default function Profile() {
                 </p>
               </div>
             </div>
+            {preferences.showResume && (
             <div className="bg-white border border-[#e2e8f0] border-solid content-stretch flex flex-col gap-[20px] items-start overflow-clip p-[28px] relative rounded-[20px] shrink-0 w-full" data-name="Tiếp tục học">
               <p data-action="lesson" role="button" tabIndex={0} aria-label={"Tiếp tục học"} className="[word-break:break-word] font-['Inter:Bold'] font-bold leading-[normal] not-italic relative shrink-0 text-[#0f172a] text-[22px] whitespace-nowrap">
                 Tiếp tục học
@@ -146,6 +144,7 @@ export default function Profile() {
                 </div>
               </div>
             </div>
+            )}
             <div className="bg-white border border-[#e2e8f0] border-solid content-stretch flex flex-col gap-[20px] items-start overflow-clip p-[28px] relative rounded-[20px] shrink-0 w-full" data-name="Thông tin cá nhân">
               <p className="[word-break:break-word] font-['Inter:Bold'] font-bold leading-[normal] not-italic relative shrink-0 text-[#0f172a] text-[22px] whitespace-nowrap">
                 Thông tin cá nhân
@@ -235,6 +234,33 @@ function OrderHistory({ orders }) {
             <span className="text-[20px]">{money(order.total)}</span>
           </div>
         </article>
+      ))}
+    </section>
+  )
+}
+
+function AccountSettings() {
+  const { preferences, setPreferences } = useContext(State)
+  const settings = [
+    ['showUnread', 'Số thông báo chưa đọc', 'Hiển thị số thông báo chưa đọc trên biểu tượng chuông.'],
+    ['showResume', 'Tiếp tục học', 'Hiển thị các khóa học đang học trong hồ sơ cá nhân.']
+  ]
+
+  return (
+    <section className="account-settings" aria-label="Cài đặt tài khoản">
+      <h2>Tùy chọn hiển thị</h2>
+      <p>Thay đổi được lưu tự động trên trình duyệt này.</p>
+      {settings.map(([key, label, description]) => (
+        <button key={key} type="button" role="switch" aria-label={label}
+          aria-describedby={'setting-' + key}
+          aria-checked={preferences[key]}
+          onClick={() => setPreferences(prev => ({ ...prev, [key]: !prev[key] }))}>
+          <span>
+            <strong>{label}</strong>
+            <small id={'setting-' + key}>{description}</small>
+          </span>
+          <span className="setting-toggle" aria-hidden="true" />
+        </button>
       ))}
     </section>
   )

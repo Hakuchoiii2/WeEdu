@@ -32,7 +32,7 @@ export function NotificationsPanel({onNavigate}){
 }
 
 export function NotificationCenter(){
- const {studyNotifications}=useContext(State)
+ const {studyNotifications,preferences}=useContext(State)
  const unread=studyNotifications.filter(item=>!item.read).length
  const id=useId(),popover=useRef(null),trigger=useRef(null)
  const [open,setOpen]=useState(false),[position,setPosition]=useState({top:0,right:16})
@@ -43,7 +43,7 @@ export function NotificationCenter(){
  return <>
   <button ref={trigger} type="button" className="notification-bell" popoverTarget={id} aria-label={'Thông báo, '+unread+' chưa đọc'} title="Thông báo" aria-expanded={open} aria-controls={id} onClick={positionPopover}>
    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
-   {unread>0&&<span className="notification-count" aria-hidden="true">{unread>99?'99+':unread}</span>}
+   {preferences.showUnread&&unread>0&&<span className="notification-count" aria-hidden="true">{unread>99?'99+':unread}</span>}
   </button>
   {createPortal(<div ref={popover} id={id} popover="auto" className="notification-popover" style={position} onToggle={event=>setOpen(event.newState==='open')}><NotificationsPanel onNavigate={()=>popover.current.hidePopover()}/></div>,document.querySelector('main')||document.body)}
  </>

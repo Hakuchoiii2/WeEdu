@@ -10,7 +10,15 @@ export const courses=[
  ['Di động React Native & Flutter',520000,'MOBILE','Thiết kế và xây dựng ứng dụng đa nền tảng.','ffa47',850000],
  ['Java Spring Boot & Microservices',560000,'BACKEND','Phát triển dịch vụ web với Java.','58bb8',950000],
  ['Lập trình hướng đối tượng',350000,'CƠ SỞ NGÀNH','Mô hình hóa bài toán với lớp và đối tượng.','463f0',600000],
- ...additionalCourses
+ ...additionalCourses,
+ ['Fullstack Web Development',499000,'LẬP TRÌNH FRONTEND','Xây dựng ứng dụng với Next.js 15, TypeScript và Tailwind CSS.','e3e43',899000,
+  {recommended:true,cover:'lagoon',teacher:'ThS. Lê Quang Huy',lessons:36,hours:24,rating:4.9,reviews:1420,level:'Trung cấp'}],
+ ['Prompt Engineering',599000,'TRÍ TUỆ NHÂN TẠO','Thiết kế prompt và tích hợp API của mô hình ngôn ngữ vào ứng dụng.','4dfbe',999000,
+  {recommended:true,cover:'berry',teacher:'TS. Nguyễn Thanh Tuấn',lessons:28,hours:18,rating:4.9,reviews:850,level:'Trung cấp'}],
+ ['Design System',449000,'Thiết kế','Xây dựng hệ thống thiết kế cho doanh nghiệp với design token.',undefined,799000,
+  {recommended:true,cover:'orbit',teacher:'Trần Thu Hà',lessons:42,hours:30,rating:4.8,reviews:620,level:'Nâng cao'}],
+ ['Git & GitHub',299000,'KỸ NĂNG CÔNG NGHỆ','Quản lý mã nguồn và làm việc nhóm theo quy trình Agile/Scrum.','bab95',299000,
+  {recommended:true,cover:'solar',teacher:'Đỗ Minh Anh',lessons:18,hours:10,rating:4.9,reviews:3420,level:'Cơ bản'}]
 ]
 export const cover=name=>'/assets/'+(courses.find(c=>c[0]===name)?.[4]||(/python/i.test(name)?'d9003':/SQL/i.test(name)?'4dfbe':'e3e43'))+'.png'
 export function CartIcon(){const {items,member}=useContext(State);return <button data-action="cart" className="cart-icon" aria-label={member?'Giỏ hàng, '+items.length+' khóa học':'Giỏ hàng'}><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M2 3h3l2.4 12h11.8L22 7H6"/><circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></svg>{member&&items.length>0&&<small>{items.length}</small>}</button>}

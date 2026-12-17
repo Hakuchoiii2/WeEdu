@@ -208,7 +208,7 @@ export default function ConfirmationDark() {
               Xem lịch sử đơn hàng
             </p>
           </div>
-          <div data-action="lesson" role="button" tabIndex={0} aria-label={"Bắt đầu học ngay"} className="bg-[#bcb88a] content-stretch flex flex-[1_0_0] h-[56px] items-center justify-center min-w-px overflow-clip relative rounded-[12px]" data-name="Button - Bắt đầu học ngay">
+          <div data-action="dashboard" role="button" tabIndex={0} aria-label={"Bắt đầu học ngay"} className="bg-[#bcb88a] content-stretch flex flex-[1_0_0] h-[56px] items-center justify-center min-w-px overflow-clip relative rounded-[12px]" data-name="Button - Bắt đầu học ngay">
             <p className="[word-break:break-word] font-['Inter:Bold'] font-bold leading-[normal] not-italic relative shrink-0 text-[#013220] text-[17px] whitespace-nowrap">
               Bắt đầu học ngay
             </p>
