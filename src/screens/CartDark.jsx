@@ -2,7 +2,8 @@ import {Discount} from "../CoursePresentation"
 import {HeaderAccount} from '../Account'
 import {Breakdown} from '../Pricing'
 import {money} from '../controls'
-import {CartIcon, Suggestions, cover} from '../Shop'
+import {CartIcon, cover} from '../Shop'
+import {Suggestions} from '../Academy'
 import ThemeSwitch from '../ThemeSwitch'
 import { FieldControl, LiveText, OrderRows } from '../controls.jsx'
 
@@ -165,7 +166,7 @@ export default function CartDark() {
             </div>
           </div>
         </div>
-        <div className="content-stretch flex flex-col gap-[24px] items-start overflow-clip relative shrink-0 w-full" data-name="Có thể bạn quan tâm">
+        <div className="content-stretch flex flex-col gap-[24px] items-start relative shrink-0 w-full" data-name="Có thể bạn quan tâm">
           <p className="[word-break:break-word] font-['Inter:Bold'] font-bold leading-[normal] not-italic relative shrink-0 text-[#f0f6f2] text-[24px] whitespace-nowrap">
             Có thể bạn quan tâm
           </p>

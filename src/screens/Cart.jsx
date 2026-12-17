@@ -1,7 +1,8 @@
 import {Discount} from "../CoursePresentation"
 import {Breakdown} from '../Pricing'
 import {money} from '../controls'
-import {Suggestions, cover} from '../Shop'
+import {cover} from '../Shop'
+import {Suggestions} from '../Academy'
 import { LiveText, OrderRows, CartCheckoutButton } from '../controls.jsx'
 import { LightHeader } from '../SiteChrome'
 import Footer from './Footer.jsx'
@@ -68,7 +69,7 @@ export default function Cart() {
             <CartCheckoutButton />
           </div>
         </div>
-        <div className="content-stretch flex flex-col gap-[24px] items-start overflow-clip relative shrink-0 w-full" data-name="Có thể bạn quan tâm">
+        <div className="content-stretch flex flex-col gap-[24px] items-start relative shrink-0 w-full" data-name="Có thể bạn quan tâm">
           <p className="[word-break:break-word] font-['Inter:Bold'] font-bold leading-[normal] not-italic relative shrink-0 text-[#0f172a] text-[24px] whitespace-nowrap">
             Có thể bạn quan tâm
           </p>
