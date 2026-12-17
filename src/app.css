@@ -295,3 +295,6 @@ main[data-theme=dark]{--surface:#0b1310;--panel:#0b2b20;--ink:#edf8f1;--line:#35
 .setting-toggle::before {content:""; display:block; width:20px; height:20px; background:white; border-radius:50%}
 .account-settings [aria-checked=true] .setting-toggle {background:#047857}
 .account-settings [aria-checked=true] .setting-toggle::before {transform:translateX(22px)}
+
+/* Keep the available width stable when a scaled page just fits vertically. */
+html { scrollbar-gutter: stable; }

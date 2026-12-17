@@ -625,7 +625,7 @@ function InteractiveLesson() {
                 <div className="content-stretch flex flex-col items-start pt-[16px] relative shrink-0 w-full" data-name="Margin">
                   <div className="border-[#e2e8f0] border-solid border-t content-stretch flex flex-col gap-[8px] items-start pt-[17px] relative shrink-0 w-full" data-name="HorizontalBorder">
                     <div className="relative shrink-0 w-full" data-name="Container">
-                      <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-center justify-between relative size-full">
+                      <div style={{flexWrap:"wrap",rowGap:6}} className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-center justify-between relative size-full">
                         <div className="content-stretch flex flex-col items-start relative shrink-0" data-name="Container">
                           <div className="[word-break:break-word] flex flex-col font-['Inter:Bold'] font-bold justify-center leading-[0] not-italic relative shrink-0 text-[#475569] text-[12px] tracking-[0.6px] uppercase whitespace-nowrap">
                             <p className="leading-[16px]">TRAO ĐỔI CỘNG ĐỒNG GẦN ĐÂY</p>

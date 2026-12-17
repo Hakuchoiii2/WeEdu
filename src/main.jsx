@@ -31,14 +31,24 @@ function warm(name){
 function read(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
 function pinAccount(profile){return {...profile,accountId:profile.accountId||profile.email?.trim().toLowerCase()||'demo-member'}}
 function App(){
- const [route,setRoute]=useState(location.hash.slice(1)||'Home'),[dark,theme]=useState(read('dark',false)),[member,login]=useState(read('member',false)),[items,cart]=useState(()=>read('cart',defaultCart())),[selected,setSelected]=useState(()=>read('cart',defaultCart()).map(i=>i[0])),[profile,save]=useState(()=>pinAccount(read('profile',{}))),[coupon,discount]=useState(false),[msg,notice]=useState(''),[cartToast,setCartToast]=useState(0),[toastPaused,setToastPaused]=useState(false),[confirmRemove,setConfirmRemove]=useState(null),[width,resize]=useState(innerWidth)
+ const [route,setRoute]=useState(location.hash.slice(1)||'Home'),[dark,theme]=useState(read('dark',false)),[member,login]=useState(read('member',false)),[items,cart]=useState(()=>read('cart',defaultCart())),[selected,setSelected]=useState(()=>read('cart',defaultCart()).map(i=>i[0])),[profile,save]=useState(()=>pinAccount(read('profile',{}))),[coupon,discount]=useState(false),[msg,notice]=useState(''),[cartToast,setCartToast]=useState(0),[toastPaused,setToastPaused]=useState(false),[confirmRemove,setConfirmRemove]=useState(null),[width,setWidth]=useState(()=>document.getElementById('root').clientWidth)
  const learnerIdentity=member?(profile.accountId||profile.email||'demo-member'):'guest'
  const [orders,setOrders]=useLearnerStore(learnerIdentity,'orders',emptyHistory)
  const profileTab=route===routes.orders?'orders':route===routes.settings?'settings':'profile'
  const [preferences,setPreferences]=useLearnerStore(learnerIdentity,'preferences',defaultPreferences)
  const [studyNotes,setStudyNotes]=useLearnerStore(learnerIdentity,'notes',initialNotes),[studyNotifications,setStudyNotifications]=useLearnerStore(learnerIdentity,'notifications',initialNotifications),[learningHistory,setLearningHistory]=useLearnerStore(learnerIdentity,'history',emptyHistory),[learningProgress,setLearningProgress]=useLearnerStore(learnerIdentity,'progress',emptyProgress)
  const lessonContext=useMemo(()=>resolveLesson(route),[route])
- useEffect(()=>{const hash=event=>{if((location.hash==='#Detail'||location.hash.startsWith('#course/'))&&!history.state?.weeduPrevious)history.replaceState({...history.state,weeduPrevious:event.oldURL},'');startTransition(()=>{const next=location.hash.slice(1)||'Home';setRoute(next);setModal(['Login','Register','Recover'].includes(next)?next:null);setLoginTarget(null);setLoginNotice('')});scrollTo(0,0)},size=()=>resize(innerWidth);addEventListener('hashchange',hash);addEventListener('resize',size);return()=>{removeEventListener('hashchange',hash);removeEventListener('resize',size)}},[])
+ useEffect(()=>{const hash=event=>{if((location.hash==='#Detail'||location.hash.startsWith('#course/'))&&!history.state?.weeduPrevious)history.replaceState({...history.state,weeduPrevious:event.oldURL},'');startTransition(()=>{const next=location.hash.slice(1)||'Home';setRoute(next);setModal(['Login','Register','Recover'].includes(next)?next:null);setLoginTarget(null);setLoginNotice('')});scrollTo(0,0)};
+  addEventListener('hashchange',hash)
+  return()=>removeEventListener('hashchange',hash)
+ },[])
+ // The vertical scrollbar can appear after a lazy screen loads without a window resize.
+ useEffect(()=>{
+  const root=document.getElementById('root')
+  const observer=new ResizeObserver(()=>setWidth(root.clientWidth))
+  observer.observe(root)
+  return()=>observer.disconnect()
+ },[])
  useEffect(()=>{localStorage.setItem('dark',JSON.stringify(dark))},[dark])
  useEffect(()=>{localStorage.setItem('cart',JSON.stringify(items))},[items])
  useEffect(()=>{localStorage.setItem('profile',JSON.stringify(profile));localStorage.setItem('member',JSON.stringify(member))},[member,profile])
