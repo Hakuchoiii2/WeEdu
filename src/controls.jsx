@@ -22,8 +22,8 @@ const courseMeta={
  'Lập trình hướng đối tượng':['Bùi Khánh Linh','22 bài học','5 giờ 45 phút'],
 }
 export function OrderRows({children}){
- const {items,selected,page}=useContext(State)
- const list=page==='Cart'?items:items.filter(i=>!selected||selected.includes(i[0]))
+ const {items,selected,page,checkoutItems}=useContext(State)
+ const list=page==='Cart'?items:checkoutItems
  return list.length?list.map(([name,price,category,description])=>{const [instructor,lessons,duration]=courseMeta[name]||['Giảng viên WeEdu','24 bài học','6 giờ 30 phút'];return <div style={{display:'contents'}} key={name} data-item={name}>{children({name,...priceLines([[name,price]])[0],formattedPrice:money(price),category,description,instructor,lessons,duration,selected:!selected||selected.includes(name)})}</div>}):<section className="cart-empty" aria-label="Giỏ hàng trống"><span className="cart-empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M3 3h2l3 12h10l3-8H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg></span><h2>Giỏ hàng của bạn đang trống</h2><p>Khám phá khóa học phù hợp và bắt đầu hành trình học tập của bạn.</p><button type="button" data-action="catalog">Khám phá khóa học →</button></section>
 }
 export function CartSelectionButton(){
@@ -38,15 +38,15 @@ export function CartSelectionButton(){
 }
 
 export function CartCheckoutButton(){
- const {items,selected}=useContext(State),disabled=!items.some(item=>selected.includes(item[0]))
+ const {checkoutItems}=useContext(State),disabled=!checkoutItems.length
  return <button type="button" data-action="checkout" className="checkout-button" disabled={disabled} aria-disabled={disabled}>{disabled?'Chọn khóa học để thanh toán':<LiveText slot="pay-label"/>}</button>
 }
 export function CheckoutPayButton(){
- const {items,selected}=useContext(State),disabled=!items.some(item=>selected.includes(item[0]))
+ const {checkoutItems}=useContext(State),disabled=!checkoutItems.length
  return <button type="button" data-action="pay" className="checkout-button" disabled={disabled} aria-disabled={disabled}>{disabled?'Chọn khóa học để thanh toán':<LiveText slot="pay-label"/>}</button>
 }
 export function LiveText({slot}){
- const {items,selected,coupon,profile}=useContext(State), active=items.filter(i=>!selected||selected.includes(i[0])), n=active.length, bill=totals(active,coupon), total=money(bill.due)
+ const {items,checkoutItems,coupon,profile}=useContext(State), n=checkoutItems.length, bill=totals(checkoutItems,coupon), total=money(bill.due)
  const accountName=profile.name||profile.email?.split('@')[0]||'Học viên'
  return ({count:items.length,'cart-caption':items.length+' khóa học trong giỏ','order-title':'Đơn hàng ('+n+' khóa học)',added:'Đã thêm vào giỏ hàng thành công! ('+items.length+')',original:money(bill.list),saving:'−'+money(bill.saving),total,'pay-label':'Thanh toán '+total,'account-email':profile.email||'user123@gmail.com','account-name':accountName,'account-initial':accountName.charAt(0).toUpperCase()})[slot]
 }

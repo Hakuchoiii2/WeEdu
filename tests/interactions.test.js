@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { requiresMember, canonicalRoute, paymentErrorsForMethodChange, toggleFavorite, validatePayment, gradeQuiz, vietnamDate, monthCells, upcomingDeadlines } from '../src/interaction.js'
+import { checkoutItemsFor, requiresMember, canonicalRoute, paymentErrorsForMethodChange, toggleFavorite, validatePayment, gradeQuiz, vietnamDate, monthCells, upcomingDeadlines } from '../src/interaction.js'
 
 const now = new Date('2026-12-05T10:00:00Z')
 const valid = {name:'Người kiểm thử',phone:'0901234567',email:'review@example.test',card:'4242 4242 4242 4242',holder:'REVIEW DEMO',expiry:'12/26',cvv:'123'}
@@ -77,4 +77,18 @@ test('date-only deadlines retain source precision and remain due for the whole l
   const record={id:'exam',title:'Kiểm tra - Khóa A',dueDate:'2026-11-24'}
   assert.deepEqual(upcomingDeadlines([record],new Date('2026-11-24T20:00:00+07:00')),[record])
   assert.deepEqual(upcomingDeadlines([record],new Date('2026-11-25T00:00:00+07:00')),[])
+})
+
+test('buy now isolates checkout and confirmation from cart selections', () => {
+  const catalog = [['Python', 299000], ['Web', 599000], ['AI', 649000]]
+  const cart = catalog.slice(0, 2)
+  const selected = ['Python', 'Web']
+  for (const page of ['Checkout', 'Confirmation']) {
+    assert.deepEqual(checkoutItemsFor(page+'?course=2', catalog, cart, selected), [catalog[2]])
+    assert.deepEqual(checkoutItemsFor(page+'?course=0', catalog, cart, selected), [catalog[0]])
+    assert.deepEqual(checkoutItemsFor(page+'?course=1', catalog, [], []), [catalog[1]])
+    assert.deepEqual(checkoutItemsFor(page+'?course=99', catalog, cart, selected), [])
+    assert.deepEqual(checkoutItemsFor(page, catalog, cart, selected), catalog.slice(0, 2))
+    assert.deepEqual(checkoutItemsFor(page, catalog, cart, ['Web']), [catalog[1]])
+  }
 })

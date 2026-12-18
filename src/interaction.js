@@ -9,6 +9,18 @@ export function canonicalRoute(route) {
   return name==='Added'?'Cart':name
 }
 
+export function checkoutItemsFor(route, catalog, cart, selected) {
+  const [page, query] = route.split('?')
+  if (page === 'Checkout' || page === 'Confirmation') {
+    const id = new URLSearchParams(query).get('course')
+    if (id !== null) {
+      const course = /^\d+$/.test(id) && catalog[Number(id)]
+      return course ? [course] : []
+    }
+  }
+  return cart.filter(([name]) => selected.includes(name))
+}
+
 export function paymentErrorsForMethodChange(errors,current,next) {
   if(current===next||next==='card')return errors
   return Object.fromEntries(Object.entries(errors).filter(([field])=>['name','phone','email'].includes(field)))
