@@ -5,7 +5,7 @@ import { LightHeader } from '../SiteChrome'
 import Footer from './Footer.jsx'
 
 export default function Confirmation() {
-  const { orders } = useContext(State)
+  const { confirmationId } = useContext(State)
   return (
     <div className="bg-[#f8faf8] content-stretch flex flex-col items-start relative size-full" data-name="Xác nhận đơn hàng">
       <LightHeader />
@@ -86,7 +86,7 @@ export default function Confirmation() {
               Chi tiết đơn hàng
             </p>
             <p className="font-['Inter:Medium'] font-medium relative shrink-0 text-[#64748b] text-[15px]">
-              {orders.length > 0 && '#'+orders[0].id}
+              {confirmationId && '#'+confirmationId}
             </p>
           </div>
           <OrderRows>{item => (<div className="content-stretch flex gap-[14px] items-center overflow-clip relative shrink-0 w-full" data-name="Item - Python từ cơ bản">

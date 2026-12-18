@@ -1,12 +1,13 @@
 import React, { useContext } from 'react'
-import { FieldControl, LiveText, State, money } from '../controls.jsx'
+import { FieldControl, LiveText, State } from '../controls.jsx'
 import { LightHeader } from '../SiteChrome'
+import OrderHistory from '../OrderHistory'
 import Footer from './Footer.jsx'
 
 const tabs = { profile: 'Hồ sơ cá nhân', orders: 'Lịch sử đơn hàng', settings: 'Cài đặt tài khoản' }
 
 export default function Profile() {
-  const { profile, orders, profileTab, preferences } = useContext(State)
+  const { profile, profileTab, preferences } = useContext(State)
   const title = tabs[profileTab]
   return (
     <div className="bg-[#f8faf8] content-stretch flex flex-col items-start relative size-full" data-name="Hồ sơ cá nhân">
@@ -41,7 +42,7 @@ export default function Profile() {
             })}
           </div>
           {profileTab === 'settings' ? <AccountSettings /> :
-           profileTab === 'orders' ? <OrderHistory orders={orders} /> :
+           profileTab === 'orders' ? <OrderHistory /> :
           <div className="content-stretch flex flex-[1_0_0] flex-col gap-[24px] items-start min-w-px overflow-clip relative" data-name="Main column">
             <div className="bg-white border border-[#e2e8f0] border-solid content-stretch flex gap-[24px] items-center overflow-clip px-[28px] py-[24px] relative rounded-[20px] shrink-0 w-full" data-name="Thông tin tài khoản">
               <div className="content-stretch flex items-center justify-center overflow-clip relative rounded-[44px] shrink-0 size-[88px]" style={{ backgroundColor: profile.avatarColor || '#014421' }} data-name="Avatar large">
@@ -212,31 +213,6 @@ export default function Profile() {
       <Footer />
     </div>
   );
-}
-
-function OrderHistory({ orders }) {
-  return (
-    <section className="flex flex-[1_0_0] flex-col gap-[24px] text-[#0f172a]" aria-label="Lịch sử đơn hàng">
-      {orders.length === 0 && (
-        <p className="bg-white border border-[#e2e8f0] border-solid rounded-[20px] p-[28px] text-[#64748b]">
-          Bạn chưa có đơn hàng nào.
-        </p>
-      )}
-      {orders.map(order => (
-        <article key={order.id} className="bg-white border border-[#e2e8f0] border-solid rounded-[20px] p-[28px] flex flex-col gap-[16px]">
-          <div className="flex items-center justify-between">
-            <h2 className="font-bold text-[20px]">#{order.id}</h2>
-            <time className="text-[#64748b]">{new Date(order.createdAt).toLocaleString('vi-VN')}</time>
-          </div>
-          {order.courses.map(name => <p key={name}>{name}</p>)}
-          <div className="flex items-center justify-between font-semibold text-[#014421]">
-            <span>Đã thanh toán</span>
-            <span className="text-[20px]">{money(order.total)}</span>
-          </div>
-        </article>
-      ))}
-    </section>
-  )
 }
 
 function AccountSettings() {
