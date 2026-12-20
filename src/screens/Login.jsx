@@ -1,4 +1,4 @@
-import { FieldControl } from '../controls.jsx'
+import { AuthFeedback, FieldControl } from '../controls.jsx'
 
 export default function Login() {
   return (
@@ -27,10 +27,10 @@ export default function Login() {
       </div>
       <div className="relative shrink-0 w-full" data-name="Login Form">
         <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start pt-[4px] relative size-full">
-          <div className="content-stretch flex flex-col gap-[6px] items-start relative shrink-0 w-full" data-name="Field 1: Email hoặc tên đăng nhập">
+          <div className="content-stretch flex flex-col gap-[6px] items-start relative shrink-0 w-full" data-name="Field 1: Email">
             <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Label">
               <div className="[word-break:break-word] flex flex-col font-['Inter:Semi_Bold'] font-semibold justify-center leading-[0] not-italic relative shrink-0 text-[#334155] text-[12px] tracking-[0.6px] uppercase w-full">
-                <p className="leading-[16px]">Email hoặc tên đăng nhập</p>
+                <p className="leading-[16px]">Email</p>
               </div>
             </div>
             <div className="bg-[#f8fafc] border border-[#cbd5e1] border-solid content-stretch flex h-[44px] items-start justify-center overflow-clip px-[15px] py-[13.5px] relative shrink-0 w-full" data-name="Input">
@@ -41,7 +41,7 @@ export default function Login() {
                   </div>
                 </div>
               </div>
-            <FieldControl field={"email"} label={"Email hoặc tên đăng nhập"} hint={"nhapemail@weedu.vn"} /></div>
+            <FieldControl field={"email"} label={"Email"} hint={"nhapemail@weedu.vn"} /></div>
           </div>
           <div className="content-stretch flex flex-col gap-[6px] items-start pt-[16px] relative shrink-0 w-full" data-name="Field 2: Mật khẩu">
             <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Label">
@@ -62,7 +62,8 @@ export default function Login() {
 
             </div>
           </div>
-          <button type="button" className="forgot-link" data-action="recover">Quên mật khẩu?</button>
+          <div className="login-options"><label><input type="checkbox" name="remember"/> Ghi nhớ đăng nhập</label><button type="button" className="forgot-link" data-action="recover">Quên mật khẩu?</button></div>
+          <AuthFeedback/>
           <div data-action="submit-auth" role="button" tabIndex={0} aria-label={"Đăng nhập"} className="bg-[#047857] content-stretch drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)] flex gap-[7.99px] h-[44px] items-center justify-center relative shrink-0 w-full" data-name="Primary CTA Button → Button">
             <div className="content-stretch flex flex-col items-center relative shrink-0" data-name="Container">
               <div className="[word-break:break-word] flex flex-col font-['Inter:Bold'] font-bold justify-center leading-[0] not-italic relative shrink-0 text-[14px] text-center text-white tracking-[0.35px] whitespace-nowrap">

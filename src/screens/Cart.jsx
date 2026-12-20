@@ -23,12 +23,18 @@ export default function Cart() {
             Giỏ hàng
           </p>
         </div>
+        <div className="cart-heading">
         <div className="[word-break:break-word] content-stretch flex flex-col gap-[8px] items-start leading-[normal] not-italic overflow-clip relative shrink-0 whitespace-nowrap" data-name="Page title">
           <p data-action="cart" role="button" tabIndex={0} aria-label={"Giỏ hàng"} className="font-['Inter:Bold'] font-bold relative shrink-0 text-[#0f172a] text-[36px]">
             Giỏ hàng
           </p>
           <p className="font-['Inter:Regular'] font-normal relative shrink-0 text-[#64748b] text-[16px]"><LiveText slot="cart-caption" /></p>
           <CartSelectionButton />
+        </div>
+          <ol className="cart-steps" aria-label="Tiến trình thanh toán">
+            {['Giỏ hàng','Thanh toán','Xác nhận'].map((label,i)=>
+              <li key={label} aria-current={i===0?'step':undefined}><b>{i+1}</b>{label}</li>)}
+          </ol>
         </div>
         <div className="content-stretch flex gap-[32px] items-start overflow-clip relative shrink-0 w-full" data-name="Cart + Summary">
           <div className="content-stretch flex flex-[1_0_0] flex-col gap-[20px] items-start min-w-px overflow-clip relative" data-name="Cart Items">
@@ -43,7 +49,7 @@ export default function Cart() {
                 <p className="font-['Inter:Semi_Bold'] font-semibold relative shrink-0 text-[#047857] text-[12px] whitespace-nowrap">{item.category}</p>
                 <p className="font-['Inter:Bold'] font-bold relative shrink-0 text-[#0f172a] text-[20px] whitespace-nowrap">{item.name}</p>
                 <p className="font-['Inter:Regular'] font-normal min-w-full relative shrink-0 text-[#64748b] text-[14px] w-[min-content]">{item.description}</p>
-                <p className="font-['Inter:Regular'] font-normal relative shrink-0 text-[#94a3b8] text-[12px] whitespace-nowrap">{item.instructor || 'Giảng viên WeEdu'} • {item.lessons || '24 bài học'} • {item.duration || '6 giờ 30 phút'}</p>
+                <p className="font-['Inter:Regular'] font-normal relative shrink-0 cart-metadata text-[14px] whitespace-nowrap">{item.instructor} • {item.lessons} • {item.duration}</p>
               </div>
               <div className="content-stretch flex flex-col items-end justify-between overflow-clip relative self-stretch shrink-0" data-name="Price + Remove">
                 <button type="button" data-action="remove" aria-label={"Xóa khóa học khỏi giỏ hàng"} className="flex items-center gap-[4px] px-[10px] py-[6px] rounded-[8px] border border-[#e5484d] bg-[#e5484d] text-white text-[12px] font-medium cursor-pointer transition-colors hover:bg-[#dc2626] hover:border-[#dc2626]" data-name="Remove">

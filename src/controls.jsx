@@ -1,30 +1,66 @@
+import {entries} from './catalog'
 import {PasswordField} from './Account'
 import {totals,priceLines} from './Pricing'
 import React,{createContext,useContext,useId} from 'react'
 export const State=createContext({})
 export const money=n=>n.toLocaleString('vi-VN')+'đ'
 export function defaultCart(){return []}
-export function FieldControl({field,label,hint}){
+export function AuthFeedback(){
+ const {authErrors,authNotice}=useContext(State)
+ const alert=React.useRef(null)
+ React.useEffect(()=>{
+  alert.current?.scrollIntoView({block:'nearest'})
+ },[authErrors])
+ if(!Object.keys(authErrors).length)return authNotice?<p role="status" className="auth-notice">{authNotice}</p>:null
+ return <div ref={alert} role="alert" className="auth-errors">
+  {Object.entries(authErrors).map(([name,message])=><p id={'auth-error-'+name} key={name}>{message}</p>)}
+ </div>
+}
+export function useAuthField(name){
+ const {authErrors,clearAuthError}=useContext(State)
+ const invalid=!!authErrors[name]
+ return {'aria-invalid':invalid,'aria-describedby':invalid?'auth-error-'+name:undefined,onInput:()=>{if(invalid||authErrors.social||(name==='password'&&authErrors.confirm))clearAuthError(name)}}
+}
+export function FieldControl({field,label,hint,drafts}){
  const {profile,page,paymentErrors={},setPaymentErrors}=useContext(State)
+ const authProps=useAuthField(field)
  const error=page==='Checkout'?paymentErrors[field]:undefined, errorId=useId()
  if(field==="password"||field==="confirm")return <PasswordField {...{field,label,hint}}/>
  const type=({terms:'checkbox',password:'password',confirm:'password',email:'email',newsletter:'email',phone:'tel'})[field]||'text'
- return <><input className={`live-input${error?' is-invalid':''}`} name={field} aria-label={label} aria-invalid={!!error} aria-describedby={error?errorId:undefined} type={type} inputMode={['card','cvv'].includes(field)?'numeric':undefined} defaultChecked={field==='terms'} placeholder={hint} defaultValue={page==='Profile'?(profile[field]||hint):undefined} onInput={()=>{if(error)setPaymentErrors(previous=>{const next={...previous};delete next[field];return next})}}/>{error&&<span id={errorId} className="field-error" role="alert">{error}</span>}</>
-}
-const courseMeta={
- 'Lập trình Python cơ bản':['Nguyễn Minh Tuấn','24 bài học','6 giờ 30 phút'],
- 'Web Fullstack JavaScript':['Trần Quốc Bảo','42 bài học','12 giờ 15 phút'],
- 'Khoa học dữ liệu & Trí tuệ nhân tạo':['Lê Hoàng Nam','36 bài học','10 giờ 45 phút'],
- 'Cấu trúc dữ liệu & Giải thuật':['Phạm Thu Hà','28 bài học','7 giờ 45 phút'],
- 'C++ nâng cao & tối ưu hệ thống':['Đặng Quang Huy','32 bài học','9 giờ 15 phút'],
- 'Di động React Native & Flutter':['Vũ Thanh Thảo','38 bài học','11 giờ 00 phút'],
- 'Java Spring Boot & Microservices':['Hoàng Đức Anh','40 bài học','11 giờ 30 phút'],
- 'Lập trình hướng đối tượng':['Bùi Khánh Linh','22 bài học','5 giờ 45 phút'],
+ if(field==='birthday'){
+  const now=new Date()
+  const today=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10)
+  return <input type="date" className="live-input" name={field} aria-label={label}
+   autoComplete="bday" max={today} defaultValue={profile.birthday||''}
+   onClick={event=>event.currentTarget.showPicker?.()}/>
+ }
+ const fromProfile=['name','phone','email'].includes(field)&&['Profile','Checkout'].includes(page)
+ const defaultValue=drafts?.current[field]??(fromProfile?profile[field]||'':undefined)
+ function handleInput(e){
+  if(drafts)drafts.current[field]=e.target.value
+  authProps.onInput()
+  if(error)setPaymentErrors(previous=>{
+   const next={...previous}
+   delete next[field]
+   return next
+  })
+ }
+ return <>
+  <input className={error?'live-input is-invalid':'live-input'} name={field} aria-label={label}
+   aria-invalid={!!error||authProps['aria-invalid']} aria-describedby={error?errorId:authProps['aria-describedby']}
+   type={type} inputMode={['card','cvv'].includes(field)?'numeric':undefined}
+   defaultChecked={field==='terms'} placeholder={hint} defaultValue={defaultValue} onInput={handleInput}/>
+  {error&&<span id={errorId} className="field-error" role="alert">{error}</span>}
+ </>
 }
 export function OrderRows({children}){
  const {items,selected,page,checkoutItems}=useContext(State)
  const list=page==='Cart'?items:checkoutItems
- return list.length?list.map(([name,price,category,description])=>{const [instructor,lessons,duration]=courseMeta[name]||['Giảng viên WeEdu','24 bài học','6 giờ 30 phút'];return <div style={{display:'contents'}} key={name} data-item={name}>{children({name,...priceLines([[name,price]])[0],formattedPrice:money(price),category,description,instructor,lessons,duration,selected:!selected||selected.includes(name)})}</div>}):<section className="cart-empty" aria-label="Giỏ hàng trống"><span className="cart-empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M3 3h2l3 12h10l3-8H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg></span><h2>Giỏ hàng của bạn đang trống</h2><p>Khám phá khóa học phù hợp và bắt đầu hành trình học tập của bạn.</p><button type="button" data-action="catalog">Khám phá khóa học →</button></section>
+ return list.length?list.map(([name,price,category,description])=>{const course=entries.find(c=>c.name===name)
+ const instructor=course?.teacher||'Giảng viên WeEdu'
+ const lessons=course?course.lessons+' bài học':'—'
+ const duration=course?course.hours+' giờ':'—'
+ return <div style={{display:'contents'}} key={name} data-item={name}>{children({name,...priceLines([[name,price]])[0],formattedPrice:money(price),category,description,instructor,lessons,duration,selected:!selected||selected.includes(name)})}</div>}):<section className="cart-empty" aria-label="Giỏ hàng trống"><span className="cart-empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M3 3h2l3 12h10l3-8H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg></span><h2>Giỏ hàng của bạn đang trống</h2><p>Khám phá khóa học phù hợp và bắt đầu hành trình học tập của bạn.</p><button type="button" data-action="catalog">Khám phá khóa học →</button></section>
 }
 export function CartSelectionButton(){
  const {items,selected,setSelected}=useContext(State)

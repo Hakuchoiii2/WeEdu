@@ -24,6 +24,8 @@ function InteractiveLesson() {
   const [speed, setSpeed] = useState(1)
   const [centerTab, setCenterTab] = useState('transcript')
   const [sideTab, setSideTab] = useState('notes')
+  const [noteDraft,setNoteDraft]=useState('')
+  const drafts=useRef({discussion:''})
   const notes=studyNotes.filter(note=>note.courseId===course.id&&note.lessonId===lesson.id)
   useEffect(()=>{
     setLearningProgress(previous=>previous[lessonKey]===time?previous:{...previous,[lessonKey]:time})
@@ -44,12 +46,12 @@ function InteractiveLesson() {
     return () => clearTimeout(t)
   }, [playing, speed, time, duration])
   function handleSaveNote() {
-    const input = document.querySelector('input[name="note"]')
-    const text = input?.value.trim()
+    const text=noteDraft.trim()
+
     if (!text) return
     const note={id:Date.now(),courseId:course.id,lessonId:lesson.id,stamp:formatClock(time),seconds:time,text}
     setStudyNotes(prev=>[note,...prev])
-    input.value = ''
+    setNoteDraft('')
   }
   function handleSendComment() {
     const input = document.querySelector('input[name="discussion"]')
@@ -57,7 +59,7 @@ function InteractiveLesson() {
     if (!text) return
     const author = profile.name || profile.email?.split('@')[0] || 'Học viên'
     setComments(prev => [{ id: Date.now(), author, initial: author.charAt(0).toUpperCase(), ago: 'Vừa xong', text, likes: 0 }, ...prev])
-    input.value = ''
+    drafts.current[input.name] = input.value = ''
     setSideTab('discuss')
   }
   function toggleFullscreen() {
@@ -207,16 +209,8 @@ function InteractiveLesson() {
                   <p>// {playing ? 'Đang phát' : 'Tạm dừng'} bài giảng tại mốc thời lượng {formatClock(time)}...</p>
                 </div>}
               </div>
-              <div data-action="play" role="button" tabIndex={0} aria-label={playing ? 'Tạm dừng video' : 'Phát video'} onClick={togglePlayback} className="absolute bg-[rgba(5,150,105,0.9)] border-2 border-[#6ee7b7] border-solid content-stretch flex items-center justify-center left-[439.5px] p-[2px] rounded-[9999px] size-[80px] top-[229.72px]" data-name="Button - Play video">
-                <div className="absolute bg-[rgba(255,255,255,0)] left-[-2px] rounded-[9999px] shadow-[0px_25px_50px_-12px_rgba(0,0,0,0.25)] size-[80px] top-[-2px]" data-name="Button - Play video:shadow" />
-                {playing ? (
-                  <span className="text-white font-bold text-[22px]">Ⅱ</span>
-                ) : (
-                  <div className="h-[21.024px] relative shrink-0 w-[22px]" data-name="Container">
-                    <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/11ef4.svg" />
-                  </div>
-                )}
-              </div>
+              {!playing&&<button type="button" className="lesson-play" data-action="play" aria-label="Phát video" onClick={togglePlayback}>▶</button>}
+
             </div>
             <div className="absolute backdrop-blur-[12px] bg-[rgba(255,255,255,0.95)] border-2 border-[#10b981] border-solid content-stretch flex flex-col gap-[8px] items-start p-[18px] right-[16px] rounded-[12px] top-[16px] w-[320px]" data-name="Background+Border+OverlayBlur">
               <div className="absolute bg-[rgba(255,255,255,0)] bottom-[-2px] right-[-2px] rounded-[12px] shadow-[0px_20px_25px_-5px_rgba(0,0,0,0.1),0px_8px_10px_-6px_rgba(0,0,0,0.1)] top-[-2px] w-[320px] pointer-events-none" data-name="Overlay+Shadow" />
@@ -272,9 +266,12 @@ function InteractiveLesson() {
               </div>
               <div className="content-stretch flex items-center justify-between relative shrink-0 w-full" data-name="Container">
                 <div className="content-stretch flex items-center relative shrink-0" data-name="Container">
-                  <div data-action="play" role="button" tabIndex={0} aria-label={playing ? 'Tạm dừng' : 'Phát'} onClick={togglePlayback} className="h-[12.264px] relative shrink-0 w-[10.5px] flex items-center justify-center text-white text-[11px]" data-name="Button - Pause">
-                    {playing ? <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/09a4e.svg" /> : '▶'}
-                  </div>
+                  <button type="button" data-action="play" className="lesson-toggle" aria-label={playing?'Tạm dừng':'Phát'} onClick={togglePlayback}>
+                    <svg viewBox="0 0 20 20" width="20" height="20" fill="currentColor" aria-hidden="true">
+                      <path d={playing?'M4 3h4v14H4zM12 3h4v14h-4z':'M4 2l14 8-14 8z'}/>
+                    </svg>
+                  </button>
+
                   <div className="content-stretch flex flex-col items-start pl-[14px] relative shrink-0" data-name="Button - Tua lại 10 giây:margin">
                     <div data-action="rewind" role="button" tabIndex={0} aria-label={"Tua lại 10 giây"} onClick={() => setTime(t => Math.max(0, t - 10))} className="h-[10.5px] relative shrink-0 w-[10.875px]" data-name="Button - Tua lại 10 giây">
                       <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/21317.svg" />
@@ -447,7 +444,7 @@ function InteractiveLesson() {
             ].map(([id, label, pad]) => {
               const active = sideTab === id
               return (
-                <div key={id} data-action="lesson-tab" role="button" tabIndex={0} aria-label={label} onClick={() => setSideTab(id)} className={`${active ? 'bg-white border-[#059669]' : 'border-[rgba(0,0,0,0)]'} border-b-2 border-solid relative shrink-0`} data-name="Button">
+                <div key={id} data-action="lesson-tab" role="button" tabIndex={0} aria-label={label} aria-pressed={active} onClick={() => setSideTab(id)} className={`${active ? 'bg-white border-[#059669]' : 'border-[rgba(0,0,0,0)]'} border-b-2 border-solid relative shrink-0`} data-name="Button">
                   <div className={`bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-center justify-center pb-[14px] pt-[12px] ${pad} relative size-full`}>
                     <div className={`[word-break:break-word] flex flex-col font-['Inter:Semi_Bold'] font-semibold justify-center leading-[0] not-italic relative shrink-0 ${active ? 'text-[#065f46]' : 'text-[#64748b]'} text-[12px] text-center whitespace-nowrap`}>
                       <p className="leading-[16px]">{label}</p>
@@ -457,7 +454,8 @@ function InteractiveLesson() {
               )
             })}
           </div>
-          <div className="bg-white content-stretch flex flex-[1_0_0] flex-col items-start overflow-auto pb-[24px] pt-[16px] px-[16px] relative shrink-0 w-full" data-name="Background">
+          <div key={sideTab} className="bg-white content-stretch flex flex-[1_0_0] flex-col items-start overflow-auto pb-[24px] pt-[16px] px-[16px] relative shrink-0 w-full" data-name="Background">
+            {sideTab==='notes'&&<>
             <div className="content-stretch flex flex-col gap-[2px] items-start relative shrink-0 w-full" data-name="Container">
               <div className="content-stretch flex items-center justify-between relative shrink-0 w-full" data-name="Heading 3">
                 <div className="content-stretch flex flex-col items-start relative shrink-0" data-name="Container">
@@ -527,15 +525,8 @@ function InteractiveLesson() {
                     </div>
                   </div>
                 </div>
-                <div className="bg-white relative shrink-0 w-full" data-name="Textarea">
-                  <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start overflow-auto pb-[28px] pt-[12px] px-[12px] relative rounded-[inherit] size-full">
-                    <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container">
-                      <div className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#1e293b] text-[12px] w-full whitespace-pre-wrap">
-                        <p className="leading-[16px]">{noteHint}</p>
-                      </div>
-                    </div>
-                  </div>
-                  <FieldControl field="note" label="Ghi chú bài học" hint={noteHint} /></div>
+                  <textarea className="lesson-note-input" name="note" aria-label="Ghi chú bài học"
+                    rows={4} placeholder={noteHint} value={noteDraft} onChange={e=>setNoteDraft(e.target.value)}/>
                 <div className="bg-[#f8fafc] border-[#e2e8f0] border-solid border-t relative shrink-0 w-full" data-name="Background+HorizontalBorder">
                   <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-center justify-between pb-[8px] pt-[9px] px-[12px] relative size-full">
                     <div className="relative shrink-0" data-name="Container">
@@ -561,6 +552,7 @@ function InteractiveLesson() {
                 </div>
               </div>
             </div>
+            </>}
             {sideTab === 'questions' && (
               <div className="flex flex-col gap-[10px] pt-[16px] w-full text-[12px] text-[#334155]">
                 <p className="font-bold text-[#475569] uppercase tracking-[0.6px]">CÂU HỎI TRONG BÀI HỌC (3)</p>
@@ -576,7 +568,7 @@ function InteractiveLesson() {
                 ))}
               </div>
             )}
-            {sideTab !== 'questions' && (
+            {sideTab === 'notes' && (
               <>
                 <div className="content-stretch flex flex-col items-start pt-[16px] relative shrink-0 w-full" data-name="Margin">
                   <div className="content-stretch flex flex-col gap-[12px] items-start pt-[8px] relative shrink-0 w-full" data-name="Container">
@@ -602,10 +594,12 @@ function InteractiveLesson() {
                                 <p className="leading-[16.5px]">{formatClock(n.seconds)}</p>
                               </div>
                             </button>
-                            <div className="content-stretch flex items-center relative shrink-0" data-name="Container">
+                            <div className="lesson-note-actions">
                               <button type="button" className="learning-link" onClick={()=>setEditing(n)}>Sửa</button>
-                              <button type="button" aria-label="Xóa ghi chú" onClick={() => setDeleting(n)} className="h-[20px] relative shrink-0 w-[10.5px]" data-name="Button - Xóa ghi chú">
-                                <img alt="" className="absolute block inset-0 max-w-none size-full" src="/assets/64c98.svg" />
+                              <button type="button" className="lesson-note-delete" aria-label="Xóa ghi chú" title="Xóa ghi chú" onClick={()=>setDeleting(n)}>
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                  <path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/>
+                                </svg>
                               </button>
                             </div>
                           </div>
@@ -613,7 +607,7 @@ function InteractiveLesson() {
                         <div className="relative shrink-0 w-full" data-name="Container">
                           <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col items-start relative size-full">
                             <div className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal justify-center leading-[18px] not-italic relative shrink-0 text-[#334155] text-[12px] w-full">
-                              <p>{n.text}</p>
+                              <p className="lesson-note-text">{n.text}</p>
                             </div>
                           </div>
                         </div>
@@ -622,6 +616,9 @@ function InteractiveLesson() {
                   </div>
                   <a className="learning-link" href="#Dashboard">Xem tất cả ghi chú →</a>
                 </div>
+              </>
+            )}
+            {sideTab==='discuss'&& (<>
                 <div className="content-stretch flex flex-col items-start pt-[16px] relative shrink-0 w-full" data-name="Margin">
                   <div className="border-[#e2e8f0] border-solid border-t content-stretch flex flex-col gap-[8px] items-start pt-[17px] relative shrink-0 w-full" data-name="HorizontalBorder">
                     <div className="relative shrink-0 w-full" data-name="Container">
@@ -689,7 +686,7 @@ function InteractiveLesson() {
               </>
             )}
           </div>
-          <div className="bg-[#f8fafc] border-[#e2e8f0] border-solid border-t content-stretch flex flex-col items-start pb-[12px] pt-[13px] px-[12px] relative shrink-0 w-full" data-name="Background+HorizontalBorder">
+          {sideTab==='discuss'&&<div className="bg-[#f8fafc] border-[#e2e8f0] border-solid border-t content-stretch flex flex-col items-start pb-[12px] pt-[13px] px-[12px] relative shrink-0 w-full" data-name="Background+HorizontalBorder">
             <div className="relative shrink-0 w-full" data-name="Container">
               <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-center relative size-full">
                 <div className="bg-white border border-[#cbd5e1] border-solid content-stretch flex flex-[1_0_0] flex-col items-start min-w-px overflow-clip pb-[8px] pt-[7px] px-[13px] relative rounded-[8px]" data-name="Input">
@@ -700,7 +697,7 @@ function InteractiveLesson() {
                       </div>
                     </div>
                   </div>
-                <FieldControl field={"discussion"} label={"Thảo luận cùng giảng viên & học viên..."} hint={"Thảo luận cùng giảng viên & học viên..."} /></div>
+                <FieldControl drafts={drafts} field={"discussion"} label={"Thảo luận cùng giảng viên & học viên..."} hint={"Thảo luận cùng giảng viên & học viên..."} /></div>
                 <div className="content-stretch flex flex-col items-start pl-[8px] relative shrink-0" data-name="Button:margin">
                   <div data-action="send-comment" role="button" tabIndex={0} aria-label={"Gửi"} onClick={handleSendComment} className="bg-[#059669] border border-[#059669] border-solid content-stretch flex flex-col items-center justify-center px-[13px] py-[7px] relative rounded-[8px] shrink-0" data-name="Button">
                     <div className="[word-break:break-word] flex flex-col font-['Inter:Bold'] font-bold justify-center leading-[0] not-italic relative shrink-0 text-[12px] text-center text-white whitespace-nowrap">
@@ -710,13 +707,14 @@ function InteractiveLesson() {
                 </div>
               </div>
             </div>
-          </div>
+          </div>}
         </div></aside>
       </div>
       <Footer />
       {editing && <NoteEditor note={editing} close={()=>setEditing(null)}/>}
       {deleting && <LearningDialog title="Xóa ghi chú?" close={()=>setDeleting(null)}>
-        <p>{deleting.text}</p>
+        <p>Bạn có chắc muốn xóa ghi chú này không?</p>
+        <p className="lesson-note-text">{deleting.text}</p>
         <div className="learning-dialog-actions">
           <button type="button" onClick={()=>setDeleting(null)}>Hủy</button>
           <button type="button" className="learning-danger" onClick={()=>{

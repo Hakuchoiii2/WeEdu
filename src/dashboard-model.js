@@ -1,20 +1,20 @@
 export const learningCourses=[
- {id:'react',title:'Lập trình Web Chuyên Nghiệp với React 19 & Next.js',short:'React 19 & Next.js',code:'IE106.P11',teacher:'TS. Nguyễn Công Minh',progress:60,completed:18,total:30,lessons:[
+ {id:'react',title:'Lập trình Web Chuyên Nghiệp với React 19 & Next.js',short:'React 19 & Next.js',code:'IE106.P11',teacher:'TS. Nguyễn Công Minh',completed:18,total:30,lessons:[
   {id:'server',title:'Giới thiệu Server Components',unit:3,duration:492},
   {id:'actions',title:'Server Actions & Mutations',unit:3,duration:700},
   {id:'optimistic',title:'Xử lý Optimistic UI & Streaming với Next.js App Router',unit:3,duration:645}
  ]},
- {id:'ai',title:'Trí tuệ Nhân tạo & Xử lý Ngôn ngữ Tự nhiên',short:'Khóa A (AI & NLP)',code:'IT005',teacher:'Giảng viên Khóa A',progress:75,completed:12,total:16,lessons:[
+ {id:'ai',title:'Trí tuệ Nhân tạo & Xử lý Ngôn ngữ Tự nhiên',short:'AI & NLP',code:'IT005',teacher:'Giảng viên AI & NLP',completed:12,total:16,lessons:[
   {id:'intro',title:'Nhập môn AI & NLP',unit:1,duration:720},
   {id:'gradient',title:'Gradient Descent & Loss Functions',unit:1,duration:900},
   {id:'optimizer',title:'Adam Optimizer và Learning Rate',unit:2,duration:720}
  ]},
- {id:'cloud',title:'Kiến trúc Điện toán Đám mây & Kubernetes',short:'Khóa B (Cloud & K8s)',code:'IE106',teacher:'Giảng viên Khóa B',progress:60,completed:9,total:15,lessons:[
+ {id:'cloud',title:'Kiến trúc Điện toán Đám mây & Kubernetes',short:'Cloud & Kubernetes',code:'IE106',teacher:'Giảng viên Cloud & Kubernetes',completed:9,total:15,lessons:[
   {id:'intro',title:'Tổng quan Điện toán Đám mây',unit:1,duration:720},
   {id:'docker',title:'Docker & Container Orchestration',unit:2,duration:645},
   {id:'rollback',title:'Kubernetes Deployment & Rollback',unit:2,duration:720}
  ]}
-]
+].map(course=>({...course,progress:Math.round(course.completed*100/course.total)}))
 export const courseById=id=>learningCourses.find(course=>course.id===id)
 export const clock=seconds=>`${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(Math.floor(seconds%60)).padStart(2,'0')}`
 export function lessonLink(courseId='react',lessonId='optimistic',seconds=0){
@@ -48,14 +48,14 @@ export const initialNotes=[
 export const initialNotifications=[
  {id:'deadline',title:'Thời hạn bài tập 1 của khóa Lập trình Web',body:'Kiểm tra giáo trình và các yêu cầu của bài tập trước khi nộp.',date:'2026-10-01T20:00:00+07:00',read:false,courseId:'react',lessonId:'optimistic'},
  {id:'completed',title:'Bạn đã hoàn thành phần nền tảng React',body:'Tiếp tục chương Server Actions để luyện tập thao tác với dữ liệu.',date:'2026-10-02T15:30:00+07:00',read:false,courseId:'react',lessonId:'actions'},
- {id:'submitted',title:'Bài ôn tập đã được gửi đến giảng viên',body:'Bạn có thể theo dõi trạng thái trong bảng điểm Khóa A.',date:'2026-10-15T09:12:00+07:00',read:false,courseId:'ai',lessonId:'gradient'},
+ {id:'submitted',title:'Bài ôn tập đã được gửi đến giảng viên',body:'Bạn có thể theo dõi trạng thái trong bảng điểm AI & NLP.',date:'2026-10-15T09:12:00+07:00',read:false,courseId:'ai',lessonId:'gradient'},
  {id:'retry',title:'Bài tập chưa được gửi thành công',body:'Mở lại bài học, kiểm tra kết nối và gửi lại khi sẵn sàng.',date:'2026-10-16T18:45:00+07:00',read:false,courseId:'cloud',lessonId:'docker'}
 ]
 export const gradeRows={
  ai:[{id:'q1',title:'Câu hỏi 1',unit:1,score:10,max:10,status:'Đạt',lessonId:'intro'},
  {id:'q2',title:'Câu hỏi 2',unit:1,score:4,max:10,status:'Chưa đạt',lessonId:'gradient'},
  {id:'review',title:'Bài ôn tập 1',unit:1,score:null,max:20,status:'Đang chấm',lessonId:'gradient'},
- {id:'exam',title:'Kiểm tra giữa kỳ - Khóa A',unit:2,score:null,max:null,status:'Chưa mở',lessonId:'optimizer'}],
+ {id:'exam',title:'Kiểm tra giữa kỳ - AI & NLP',unit:2,score:null,max:null,status:'Chưa mở',lessonId:'optimizer'}],
  cloud:[{id:'docker-practice',title:'Thực hành Docker & Container Orchestration',unit:2,score:null,max:null,status:'Chưa có điểm',lessonId:'docker'}]
 }
 const normalized=value=>value.toLocaleLowerCase('vi').normalize('NFD').replace(/\p{M}/gu,'').replaceAll('đ','d')

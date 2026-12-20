@@ -2,18 +2,9 @@ import {CourseDetail} from './CourseDetail'
 import {CategoryBar} from './Categories'
 import {Discount,TitleCover} from './CoursePresentation'
 import React,{useContext,useState} from 'react'
-import {courses} from './Shop'
+import {entries,groups,levels} from './catalog'
 import {State,money} from './controls'
-import {subjects} from './subjects'
 import {FilterMenu} from './CatalogFilters'
-const groups=['Công nghệ',...Object.keys(subjects)]
-const teachers=['Nguyễn Văn A','Trần Minh Châu','Phạm Thanh Hà','Đặng Thu An','Trần Thu Hà','Lê Ngọc Anh']
-const covers=['lagoon','orbit','solar','berry','cobalt','peach','iris','mint']
-const levels=['Cơ bản','Trung cấp','Nâng cao']
-const entries=courses.map(([name,price,tag,desc,image,list,metadata],i)=>{
- const group=subjects[tag]?tag:groups[0], g=groups.indexOf(group)
- return {id:i,name,price,list,tag,desc,image,group,teacher:teachers[g],rating:i===0?4.8:[4.9,4.8,4.7,4.9][i%4],reviews:i===0?120:142+i*17,cover:covers[(i+g)%covers.length],hours:i===0?12:16+i%10*2,lessons:i===0?45:24+i%9*3,level:levels[[0,1,1,0,2,1,2,0][i%8]],...metadata}
-})
 export function CardForCourse({id}){return <CourseCard c={entries[id]}/> }
 // Catalog route IDs for Fullstack, Figma, Data & AI and IELTS.
 const popularCourseIds=[1,25,2,8]
@@ -82,6 +73,12 @@ export function Academy({page,course,query=''}){
      </div>
     <div className="search-sort"><FilterMenu title="Sắp xếp theo" options={['Mới nhất (Ưu tiên)','Giá tăng dần','Giá giảm dần']} value={sort} onChange={S}/></div>
    </header>
+   {!visible.length&&<section className="empty-search">
+    <h2>Không tìm thấy khóa học phù hợp</h2>
+    <p>Hãy thử từ khóa ngắn hơn như “Python”, “thiết kế” hoặc “tiếng Anh”.</p>
+    {(level||price||group!==all)?<button onClick={()=>{setGroup(all);L(0);P(0)}}>Xóa bộ lọc</button>:null}
+    <button data-action="catalog">Xem tất cả khóa học →</button>
+   </section>}
    <div className="academy-grid">{visible.map(c=><CourseCard c={c} key={c.id}/>)}</div>
   </article>
  }

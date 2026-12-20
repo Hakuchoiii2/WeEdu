@@ -20,6 +20,42 @@ export function useHomeReveal(){
  return root
 }
 
+const stats=[
+ [45000,'+','Học viên tích cực'],
+ [1200,'+','Bài giảng thực chiến'],
+ [96,'%','Học viên có việc làm']
+]
+const countFormat=new Intl.NumberFormat('vi-VN')
+
+export function HomeStats(){
+ const row=useRef(null)
+ const [progress,setProgress]=useState(1)
+ useLayoutEffect(()=>{
+  if(!window.IntersectionObserver||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+  setProgress(0)
+  let frame
+  const observer=new IntersectionObserver(([entry])=>{
+   if(!entry.isIntersecting)return
+   observer.disconnect()
+   const start=performance.now()
+   function tick(now){
+    const t=Math.min(1,Math.max(0,(now-start)/1200))
+    setProgress(1-(1-t)**3)
+    if(t<1)frame=requestAnimationFrame(tick)
+   }
+   frame=requestAnimationFrame(tick)
+  },{threshold:0.25})
+  observer.observe(row.current)
+  return ()=>{observer.disconnect();cancelAnimationFrame(frame)}
+ },[])
+ return <ul ref={row} className="home-stats" aria-label="WeEdu qua các con số">
+  {stats.map(([value,suffix,label])=><li key={label}>
+   <strong aria-hidden="true">{countFormat.format(Math.floor(value*progress))}{suffix}</strong>
+   <span className="stat-final">{countFormat.format(value)}{suffix} </span>{label}
+  </li>)}
+ </ul>
+}
+
 const reviews=[
  ['Lê Ngọc Mai','Học viên Python','Bài tập xử lý bảng điểm giúp mình hiểu vòng lặp dùng ở đâu. Mình đã sửa lại đoạn mã cũ để tổng hợp điểm cho cả lớp.'],
  ['Trần Quang Huy','Học viên thiết kế','Mình thích bài dựng lại màn hình đăng ký. Sau vài lần chỉnh khoảng cách, mình đã nhìn ra vì sao bản đầu tiên khó đọc.'],

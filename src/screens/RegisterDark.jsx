@@ -1,4 +1,4 @@
-import { FieldControl } from '../controls.jsx'
+import { AuthFeedback, FieldControl, useAuthField } from '../controls.jsx'
 
 export default function RegisterDark() {
   return (
@@ -99,10 +99,11 @@ export default function RegisterDark() {
           </div>
         </div>
           <label className="auth-consent">
-            <input type="checkbox" name="terms" defaultChecked />
+            <input type="checkbox" name="terms" {...useAuthField("terms")} defaultChecked />
             <span>Tôi đồng ý với <strong>Điều khoản sử dụng</strong> &amp; <strong>Chính sách bảo mật</strong></span>
           </label>
-        <div data-action="submit-auth" role="button" tabIndex={0} aria-label={"Đăng ký"} className="bg-[#8a9a5b] content-stretch flex items-center justify-center px-[16px] py-[12px] relative shrink-0 w-full" data-name="Primary CTA Button → Button">
+        <AuthFeedback/>
+          <div data-action="submit-auth" role="button" tabIndex={0} aria-label={"Đăng ký"} className="bg-[#8a9a5b] content-stretch flex items-center justify-center px-[16px] py-[12px] relative shrink-0 w-full" data-name="Primary CTA Button → Button">
           <div className="content-stretch flex flex-col items-center relative shrink-0" data-name="Container">
             <div className="[word-break:break-word] flex flex-col font-['Inter:Bold'] font-bold justify-center leading-[0] not-italic relative shrink-0 text-[#013220] text-[14px] text-center tracking-[0.35px] whitespace-nowrap">
               <p className="leading-[20px]">Đăng ký</p>

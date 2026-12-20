@@ -1,5 +1,5 @@
 import {PopularCourses} from '../Academy'
-import {ReviewRail,useHomeReveal} from '../HomeMotion'
+import {HomeStats,ReviewRail,useHomeReveal} from '../HomeMotion'
 import {LightHeader} from '../SiteChrome'
 
 export default function Home() {
@@ -25,7 +25,7 @@ export default function Home() {
               </div>
               <div className="h-[137.25px] relative shrink-0 w-full" data-name="Heading 1:margin">
                 <div className="absolute content-stretch flex flex-col items-start left-0 right-0 top-[-1.18px]" data-name="Heading 1">
-                  <div className="[word-break:break-word] flex flex-col font-['Inter:Extra_Bold'] font-extrabold justify-center leading-[0] not-italic relative shrink-0 text-[#0f172a] text-[48px] tracking-[-1.2px] whitespace-nowrap">
+                  <div className="hero-headline [word-break:break-word] flex flex-col font-['Inter:Extra_Bold'] font-extrabold justify-center leading-[0] not-italic relative shrink-0 text-[#0f172a] text-[48px] tracking-[-1.2px] whitespace-nowrap">
                     <p className="leading-[56.64px] mb-0" style={{marginBottom:8}}>HỌC THỰC CHIẾN</p>
                     <p className="bg-clip-text bg-gradient-to-r from-[#065f46] leading-[56.64px] text-[transparent] to-[#56642b] via-1/2 via-[#0f766e]">ĐI ĐÔI VỚI LÀM</p>
                   </div>
@@ -34,9 +34,7 @@ export default function Home() {
               <div className="content-stretch flex flex-col items-start max-w-[620px] pb-[36px] relative shrink-0 w-[620px]" data-name="Margin">
                 <div className="content-stretch flex flex-col items-start max-w-[620px] relative shrink-0 w-full" data-name="Container">
                   <div className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#475569] text-[18px] w-full">
-                    <p className="leading-[29.25px] mb-0">Khám phá hơn 1.000+ khóa học công nghệ, thiết kế và kinh doanh bám</p>
-                    <p className="leading-[29.25px] mb-0">sát thực tế doanh nghiệp. Xây dựng dự án thật, tích lũy portfolio chuẩn</p>
-                    <p className="leading-[29.25px]">mực và sẵn sàng bứt phá sự nghiệp cùng đội ngũ chuyên gia hàng đầu.</p>
+                    <p className="hero-copy">Khám phá hơn 1.000 khóa học công nghệ, thiết kế và kinh doanh. Thực hành qua dự án thực tế và xây dựng portfolio cùng đội ngũ chuyên gia.</p>
                   </div>
                 </div>
               </div>
@@ -88,52 +86,7 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-              <div className="content-stretch flex flex-col items-start max-w-[560px] pt-[40px] relative shrink-0 w-[560px]" data-name="Trust Badges:margin">
-                <div className="border-[#e2e8f0] border-solid border-t content-stretch flex gap-[24px] items-start justify-center max-w-[560px] pt-[41px] relative shrink-0 w-full" data-name="Trust Badges">
-                  <div className="flex-[1_0_0] min-w-px relative" data-name="Container">
-                    <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col gap-[2px] items-start relative size-full">
-                      <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container">
-                        <div className="[word-break:break-word] flex flex-col font-['Inter:Bold'] font-bold justify-center leading-[0] not-italic relative shrink-0 text-[#0f172a] text-[24px] tracking-[-0.6px] w-full">
-                          <p className="leading-[32px]">45.000+</p>
-                        </div>
-                      </div>
-                      <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container">
-                        <div className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#64748b] text-[12px] w-full">
-                          <p className="leading-[16px]">Học viên tích cực</p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex-[1_0_0] min-w-px relative" data-name="Container">
-                    <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col gap-[2px] items-start relative size-full">
-                      <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container">
-                        <div className="[word-break:break-word] flex flex-col font-['Inter:Bold'] font-bold justify-center leading-[0] not-italic relative shrink-0 text-[#0f172a] text-[24px] tracking-[-0.6px] w-full">
-                          <p className="leading-[32px]">1.200+</p>
-                        </div>
-                      </div>
-                      <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container">
-                        <div className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#64748b] text-[12px] w-full">
-                          <p className="leading-[16px]">Bài giảng thực chiến</p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex-[1_0_0] min-w-px relative" data-name="Container">
-                    <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex flex-col gap-[2px] items-start relative size-full">
-                      <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container">
-                        <div className="[word-break:break-word] flex flex-col font-['Inter:Bold'] font-bold justify-center leading-[0] not-italic relative shrink-0 text-[#0f172a] text-[24px] tracking-[-0.6px] w-full">
-                          <p className="leading-[32px]">96%</p>
-                        </div>
-                      </div>
-                      <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container">
-                        <div className="[word-break:break-word] flex flex-col font-['Inter:Regular'] font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#64748b] text-[12px] w-full">
-                          <p className="leading-[16px]">Học viên có việc làm</p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              <HomeStats/>
             </div>
             <div className="col-[7/span_6] content-stretch flex flex-col items-start justify-self-stretch relative row-1 self-center shrink-0" data-name="Right Column (6 cols: Sleek Light UI Preview Card)">
               <div className="absolute blur-[40px] inset-[-6px_-6px_-5.5px_-6px] opacity-70 rounded-[24px]" style={{ backgroundImage: "linear-gradient(32.999885898651975deg, rgba(209, 250, 229, 0.7) 0%, rgba(240, 253, 250, 0.5) 100%)" }} data-name="Subtle Glow effect" />

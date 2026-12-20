@@ -156,20 +156,16 @@ export default function Profile() {
                     Họ và tên
                   </p>
                   <div className="bg-[#f8fafc] border border-[#e2e8f0] border-solid content-stretch flex h-[48px] items-center overflow-clip px-[16px] relative rounded-[12px] shrink-0 w-full" data-name="Input">
-                    <p className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[normal] not-italic relative shrink-0 text-[#0f172a] text-[15px] whitespace-nowrap">
-                      Nguyễn Văn A
-                    </p>
-                  <FieldControl field={"name"} label={"Họ và tên"} hint={"Nguyễn Văn A"} /></div>
+                    <FieldControl field={"name"} label={"Họ và tên"} hint="Nhập họ và tên" />
+                  </div>
                 </div>
                 <div className="content-stretch flex flex-[1_0_0] flex-col gap-[8px] items-start min-w-px overflow-clip relative" data-name="Field - Số điện thoại">
                   <p className="[word-break:break-word] font-['Inter:Medium'] font-medium leading-[normal] not-italic relative shrink-0 text-[#64748b] text-[14px] whitespace-nowrap">
                     Số điện thoại
                   </p>
                   <div className="bg-[#f8fafc] border border-[#e2e8f0] border-solid content-stretch flex h-[48px] items-center overflow-clip px-[16px] relative rounded-[12px] shrink-0 w-full" data-name="Input">
-                    <p className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[normal] not-italic relative shrink-0 text-[#0f172a] text-[15px] whitespace-nowrap">
-                      0901 234 567
-                    </p>
-                  <FieldControl field={"phone"} label={"Số điện thoại"} hint={"0901 234 567"} /></div>
+                    <FieldControl field={"phone"} label={"Số điện thoại"} hint="Nhập số điện thoại" />
+                  </div>
                 </div>
               </div>
               <div className="content-stretch flex gap-[20px] items-start overflow-clip relative shrink-0 w-full" data-name="Frame">
@@ -178,20 +174,16 @@ export default function Profile() {
                     Email
                   </p>
                   <div className="bg-[#f8fafc] border border-[#e2e8f0] border-solid content-stretch flex h-[48px] items-center overflow-clip px-[16px] relative rounded-[12px] shrink-0 w-full" data-name="Input">
-                    <p className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[normal] not-italic relative shrink-0 text-[#0f172a] text-[15px] whitespace-nowrap">
-                      user123@gmail.com
-                    </p>
-                  <FieldControl field={"email"} label={"Email"} hint={"user123@gmail.com"} /></div>
+                    <FieldControl field={"email"} label={"Email"} hint="Nhập email" />
+                  </div>
                 </div>
                 <div className="content-stretch flex flex-[1_0_0] flex-col gap-[8px] items-start min-w-px overflow-clip relative" data-name="Field - Ngày sinh">
                   <p className="[word-break:break-word] font-['Inter:Medium'] font-medium leading-[normal] not-italic relative shrink-0 text-[#64748b] text-[14px] whitespace-nowrap">
                     Ngày sinh
                   </p>
                   <div className="bg-[#f8fafc] border border-[#e2e8f0] border-solid content-stretch flex h-[48px] items-center overflow-clip px-[16px] relative rounded-[12px] shrink-0 w-full" data-name="Input">
-                    <p className="[word-break:break-word] font-['Inter:Regular'] font-normal leading-[normal] not-italic relative shrink-0 text-[#0f172a] text-[15px] whitespace-nowrap">
-                      01/01/2003
-                    </p>
-                  <FieldControl field={"birthday"} label={"Ngày sinh"} hint={"01/01/2003"} /></div>
+                    <FieldControl field={"birthday"} label={"Ngày sinh"} />
+                  </div>
                 </div>
               </div>
               <div className="content-stretch flex gap-[12px] items-start justify-end overflow-clip relative shrink-0 w-full" data-name="Actions">

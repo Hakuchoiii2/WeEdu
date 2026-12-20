@@ -88,3 +88,17 @@ export function validatePayment(values, {card=true,now=new Date()} = {}) {
   }
   return errors
 }
+
+export function authErrorsFor(mode, values) {
+  const errors = {}
+  if (mode === 'Register' && !values.name) errors.name = 'Vui lòng nhập họ và tên.'
+  if (!values.email || !values.validEmail) errors.email = 'Vui lòng nhập email hợp lệ.'
+  if (mode !== 'Recover' && !values.password) errors.password = 'Vui lòng nhập mật khẩu.'
+  if (mode === 'Register') {
+    if (values.password && values.password.length < 8) errors.password = 'Mật khẩu cần ít nhất 8 ký tự.'
+    if (!values.confirm) errors.confirm = 'Vui lòng xác nhận mật khẩu.'
+    else if (values.password !== values.confirm) errors.confirm = 'Mật khẩu xác nhận không khớp.'
+    if (!values.terms) errors.terms = 'Vui lòng đồng ý với điều khoản sử dụng.'
+  }
+  return errors
+}
